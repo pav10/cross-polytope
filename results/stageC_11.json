@@ -1,10 +1,9 @@
 {
  "stratum": 11,
- "b2": "../../../tmp/claude-0/s/358094116632/scratchpad/b2in/stageB2_11.json",
+ "b2": "results/stageB2_11.json",
  "totals": {
   "zeta": 2,
-  "closed": 72,
-  "open": 3
+  "closed": 90
  },
  "leaves": [
   {
@@ -347,7 +346,7 @@
    "values": [
     "2.9419520961086403257 (15103893254045347560554496*D**13 - 7614121831125029675184384*D**12 + 2025098638080569432490280032*D**11 + 9306393983723785966367498451*D**10 + 250608698831682970425292295862*D**9 - 2526276169156386070688396784921*D**8 + 70946793351170995977044866923264*D**7 + 688658174819478664141543336566144*D**6 + 2325629979796129418949725949327360*D**5 + 31518853767359355965293279960502272*D**4 + 188742770654928877238697971057819648*D**3 + 50217140980915077956098490366427136*D**2 - 1850805515448391976083296627814563840*D - 3241738998324786543868491075078324224)"
    ],
-   "verdict": "open",
+   "verdict": "closed",
    "trail": [
     {
      "verdict": "open",
@@ -359,20 +358,18 @@
      "open_min_norms": []
     },
     {
-     "verdict": "open",
-     "error": "TypeError('keywords must be strings')"
-    },
-    {
-     "verdict": "open",
-     "step": "cover(400000)",
-     "pieces": 400000,
-     "closed_pieces": 199995,
-     "open": 0,
-     "unexplored": 11,
-     "open_min_norms": []
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "2.9419520961086403257",
+       "outside cell",
+       "strict sign row = -1.45274"
+      ]
+     ]
     }
    ],
-   "seconds": 7785
+   "seconds": 334
   },
   {
    "set": 219,
@@ -776,7 +773,7 @@
    "values": [
     "2.8470073367479876486 (89973669888000*D**16 - 454193384758292224*D**15 + 31533306427812133385*D**14 - 2046379611137979729910*D**13 - 250962860388421220417203*D**12 + 1909299922278135735708464*D**11 + 155685880907961167692384324*D**10 - 2258960762944398756266252160*D**9 + 11101047196163891600082144832*D**8 - 16302436708011684329206276096*D**7 - 29548620364332139805694222336*D**6 + 79669255809777981460797177856*D**5 + 59545142660677200257828388864*D**4 - 157677264019591728617603727360*D**3 - 53039791989848156441411584000*D**2 - 5036812891273640253254008832*D - 166887670399279839475400704)"
    ],
-   "verdict": "open",
+   "verdict": "closed",
    "trail": [
     {
      "verdict": "open",
@@ -788,20 +785,18 @@
      "open_min_norms": []
     },
     {
-     "verdict": "open",
-     "error": "TypeError('keywords must be strings')"
-    },
-    {
-     "verdict": "open",
-     "step": "cover(400000)",
-     "pieces": 400000,
-     "closed_pieces": 199995,
-     "open": 0,
-     "unexplored": 11,
-     "open_min_norms": []
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "2.8470073367479876486",
+       "outside cell",
+       "strict sign row = -0.058735"
+      ]
+     ]
     }
    ],
-   "seconds": 7797
+   "seconds": 715
   },
   {
    "set": 689,
@@ -1597,23 +1592,19 @@
    "values": [
     "3.2274495908281465013 (16*D**2 + 107*D - 512)"
    ],
-   "verdict": "open",
+   "verdict": "closed",
    "trail": [
     {
-     "verdict": "open",
-     "error": "TypeError(\"argument of type 'int' is not iterable\")"
-    },
-    {
-     "verdict": "open",
-     "step": "fibres",
-     "note": "algebraic value on a positive-dimensional ideal: 3.2274495908281465013 (16*D**2 + 107*D -"
-    },
-    {
-     "verdict": "open",
-     "error": "TypeError(\"argument of type 'int' is not iterable\")"
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
     }
    ],
-   "seconds": 3
+   "seconds": 317
   },
   {
    "set": 867,
@@ -1880,6 +1871,358 @@
     }
    ],
    "seconds": 4687
+  },
+  {
+   "set": 1300,
+   "leaf": 202,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9989,
+     "open": 0,
+     "unexplored": 23,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "-3.0",
+       "outside cell",
+       "strict sign row = -1.4838e-58"
+      ]
+     ]
+    }
+   ],
+   "seconds": 669
+  },
+  {
+   "set": 1300,
+   "leaf": 204,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9989,
+     "open": 0,
+     "unexplored": 23,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "3.0",
+       "outside cell",
+       "strict sign row = -1.4838e-58"
+      ]
+     ]
+    }
+   ],
+   "seconds": 453
+  },
+  {
+   "set": 1327,
+   "leaf": 4472,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 1
+  },
+  {
+   "set": 1327,
+   "leaf": 4473,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 1
+  },
+  {
+   "set": 1327,
+   "leaf": 4515,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 1
+  },
+  {
+   "set": 1327,
+   "leaf": 4516,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 1
+  },
+  {
+   "set": 1328,
+   "leaf": 20565,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 1328,
+   "leaf": 20566,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 6
+  },
+  {
+   "set": 1328,
+   "leaf": 20583,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 11,
+     "closed_pieces": 6,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 6
+  },
+  {
+   "set": 1328,
+   "leaf": 20584,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 21,
+     "closed_pieces": 11,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 6
+  },
+  {
+   "set": 1328,
+   "leaf": 21883,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 1328,
+   "leaf": 21884,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (3 - D)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 6
+  },
+  {
+   "set": 1331,
+   "leaf": 25967,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.6708364920418862178 (829263769950637522944*D**14 + 2752538269822725390336*D**13 - 15044427311313389010944*D**12 - 63455739330602177766656*D**11 + 265116414209435344301136*D**10 + 193022222660617137947384*D**9 - 2632988971609266559481347*D**8 + 6267567860113252121865414*D**7 - 7495339502181629271863528*D**6 + 4972568735763922906596406*D**5 - 1719686553840823419236040*D**4 + 367562943008901861575616*D**3 - 52954977224248695394560*D**2 + 3683746012001802849792*D - 24254358278953052160)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 35,
+     "closed_pieces": 18,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 10
+  },
+  {
+   "set": 1468,
+   "leaf": 1267,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.7178945180599676144 (21158324305920000000*D**14 + 22446308330725593600000*D**13 + 1922261567804434082549200*D**12 + 126967464643251639926323816*D**11 + 3878501163713361848492172165*D**10 + 49350437057912332033870078864*D**9 + 169245457788033250881147293936*D**8 + 314950066590152407140511123248*D**7 + 27517067946976643038647610317120*D**6 + 13887494542633438004104010883584*D**5 - 3087323891641227964646004748274880*D**4 - 2064136507016686692081378939371520*D**3 + 69664370702750319946098714309820416*D**2 - 168437903779324152336255546571096064*D + 138603997224155144244826995276382208)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 15,
+     "closed_pieces": 8,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 3
+  },
+  {
+   "set": 1468,
+   "leaf": 1269,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.7178945180599676144 (21158324305920000000*D**14 + 22446308330725593600000*D**13 + 1922261567804434082549200*D**12 + 126967464643251639926323816*D**11 + 3878501163713361848492172165*D**10 + 49350437057912332033870078864*D**9 + 169245457788033250881147293936*D**8 + 314950066590152407140511123248*D**7 + 27517067946976643038647610317120*D**6 + 13887494542633438004104010883584*D**5 - 3087323891641227964646004748274880*D**4 - 2064136507016686692081378939371520*D**3 + 69664370702750319946098714309820416*D**2 - 168437903779324152336255546571096064*D + 138603997224155144244826995276382208)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 9,
+     "closed_pieces": 5,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 2
   }
  ]
 }

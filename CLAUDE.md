@@ -115,13 +115,17 @@ yet certified (THEORY_REVIEW §4).
     accepted LP cells are float noise around the 10⁻⁹ threshold (STATUS §4). This is Pavlo's call; the exact
     alternative is an exact LP for borderline cells.
 
+* **Stage C** (`scripts/stageC_stratum.py`, gate G10): all 92 B2-flagged leaves (84 window, 8 zeta) of the first
+  cluster B2 run are decided [Num]: 90 closed (no admissible lattice with contacts S at a window critical point), 2 = ζ
+  (set 200, contacts exactly S). Sets 201–203 reach ζ's lattice with extra contacts.
+
 **Next work:**
 * **Stratum-11 B1 is complete** (Pavlo's cluster: 1 469 sets, 9.9·10⁸ nodes, ≈ 3 000 CPU-h, 637 555 leaves; ζ
   found). Next: the B2 array for the 47 830 leaves of dim ≤ 3 (`slurm_stageB2_stratum.sbatch`).
 * The 589 725 leaves of dim 4–6: the two-sided eutaxy pre-filter in B2 (Lemma B.6′) dropped 97 % of them on set
   #1468; the B2 array now reports how many survive as `pending`; msolve for those (PLAN §3).
 * Equality classification: one critical point over p·D* in every `zeta` leaf (shown for ζ's own S, G5S).
-* Stage C for any window root.
+* Stage C for window roots of the 35 resubmitted B2 sets and of the msolve leaves; exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
 * Theory: stratum 17 (COMMON_FACET §6.3) and the fiber-offset argument for strata 1, 8, 9, 10, 15.
