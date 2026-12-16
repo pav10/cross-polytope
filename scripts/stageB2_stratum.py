@@ -13,7 +13,9 @@ For every leaf (affine family x0 + span(basis), dim d):
                       each component of the critical locus, so R is still nonzero; STATUS §3);
   d > max_dim         'pending' (needs msolve; PLAN §3).
 Before that, every leaf goes through the two-sided eutaxy LP (STATUS §3 Lemma B.6'; status 'eutaxy2' = no critical
-point in the leaf; --no-eutaxy2 to skip it).
+point in the leaf; --no-eutaxy2 to skip it).  Each elimination runs in a child process capped at --leaf-mem-gb (3)
+and --leaf-seconds (1800); a leaf that exceeds either is 'deferred' (to msolve, with the 'pending' ones), so one
+heavy leaf cannot kill the task (it used to: OOM kills on the cluster, December 2026).
 Every real root of R(D) and of R(-D) (the window concerns |det X|; det may be negative on the family) and
 |det x0| is compared EXACTLY with the window [2p/3, p*D*), by exact isolating intervals against the CRootOf p*D*
 (64 D^3 - 1920 D^2 + 13584 D - 26011 for p = 4, rescaled for other p).  A root equal to p*D* is reported as
@@ -39,6 +41,8 @@ ap.add_argument('--ntasks', type=int, default=1)
 ap.add_argument('--seconds', type=float)
 ap.add_argument('--merge', action='store_true')
 ap.add_argument('--no-eutaxy2', action='store_true')
+ap.add_argument('--leaf-mem-gb', type=float, default=3.0)
+ap.add_argument('--leaf-seconds', type=float, default=1800.0)
 a = ap.parse_args()
 p = json.load(open(os.path.join(root, 'data', 'strata.json')))[a.sid]['p']
 D = sp.Symbol('D')
@@ -79,6 +83,41 @@ def family_key(L):
         f = x[piv] / r[piv]
         x = [u - f * w for u, w in zip(x, r)]
     return (tuple(Rm), tuple(x))
+
+
+def b2_leaf_isolated(L):
+    """b2_leaf in a forked child with an address-space cap (--leaf-mem-gb) and a time limit (--leaf-seconds).  A
+    leaf whose elimination exceeds either is recorded as 'deferred' (to be decided with msolve, like 'pending')
+    instead of killing the whole task (sympy Groebner bases can blow up, e.g. in the lex fallback)."""
+    if L['dim'] == 0 or L['dim'] > a.max_dim:
+        return b2_leaf(L)
+    import multiprocessing as mp, resource
+    ctx = mp.get_context('fork')
+    rd, wr = ctx.Pipe(duplex=False)
+
+    def child():
+        lim = int(a.leaf_mem_gb * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+        try:
+            wr.send(b2_leaf(L))
+        except MemoryError:
+            wr.send({'status': 'deferred', 'reason': 'memory', 'values': []})
+        except Exception as e:  # noqa
+            wr.send({'status': 'error', 'error': repr(e)[:300], 'values': []})
+    pr = ctx.Process(target=child)
+    pr.start(); wr.close()
+    out, reason = None, 'time'
+    if rd.poll(a.leaf_seconds):
+        try:
+            out = rd.recv()
+        except EOFError:
+            reason = 'child died (memory?)'
+    if pr.is_alive():
+        pr.kill()
+    pr.join()
+    if out is None:
+        out = {'status': 'deferred', 'reason': reason, 'values': []}
+    return out
 
 
 def b2_leaf(L):
@@ -140,9 +179,9 @@ def run_file(f, cache, prev=None, save=None, deadline=None):
                 continue
         key = family_key(L)
         if key not in cache:
-            cache[key] = b2_leaf(L)
+            cache[key] = b2_leaf_isolated(L)
         res.append(dict(cache[key], leaf=k, dim=L['dim']))
-        if save and len(res) % 25 == 0:
+        if save and (len(res) % 25 == 0 or cache[key]['status'] in ('deferred', 'error')):
             save({'file': os.path.basename(f), 'set': R.get('set'), 'leaves': len(R['leaves']), 'results': res,
                   'complete': False})
     return {'file': os.path.basename(f), 'set': R.get('set'), 'leaves': len(R['leaves']), 'results': res,
@@ -153,7 +192,7 @@ def digest(r):
     rs = r.get('results', [])
     return {'file': r['file'], 'set': r.get('set'), 'leaves': r.get('leaves'), 'complete': r.get('complete'),
             'skipped': r.get('skipped'), 'status': dict(Counter(x['status'] for x in rs)),
-            'flagged': [x for x in rs if x['status'] in ('window', 'zeta', 'error')]}
+            'flagged': [x for x in rs if x['status'] in ('window', 'zeta', 'error', 'deferred')]}
 
 
 t0 = time.time()

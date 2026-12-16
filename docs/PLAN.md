@@ -208,6 +208,10 @@ This is complete, because THEORY Thms 5.1–5.2 hold for every choice of support
    the leaves, 47 830 have dim ≤ 3 (sympy, a few hundred CPU-h) and 589 725 have dim 4–6.
    * Positive-dimensional critical ideals are handled by lex elimination (STATUS §3); they no longer stop B2.
    * Every `zeta` leaf records its equality fibre (`zeta_fibre`: one critical point over p·D* or not).
+   * **First cluster B2 run (15 Dec 2026):** 1 434 of 1 469 sets done. Totals: eutaxy2 595 306, clear 2 115,
+     pending 8 613, above 71, below 4, zeta 8, **window 84**. The other 35 sets' tasks were OOM-killed by sympy
+     Gröbner blow-ups. Each elimination now runs in a capped child process; over-limit leaves are `deferred` and go
+     to msolve with the pending ones. The 84 window roots are Stage C candidates.
    * Dim 0: exact |det x0|. Dim 1–3: sympy eliminant. Dim ≥ 4: *pending* (msolve).
    * The window [2p/3, p·D*) is checked exactly, by isolating intervals, against the CRootOf p·D*, for the roots of
      R(D) **and** R(−D), since det may be negative on a family.
