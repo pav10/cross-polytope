@@ -1,0 +1,166 @@
+{
+ "stratum": 11,
+ "b2": "results/stageB2_11.json",
+ "totals": {
+  "open": 1,
+  "closed": 5
+ },
+ "leaves": [
+  {
+   "set": 204,
+   "leaf": 17,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "open",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9995,
+     "open": 0,
+     "unexplored": 11,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "open",
+     "step": "cover(400000)",
+     "pieces": 400000,
+     "closed_pieces": 199996,
+     "open": 0,
+     "unexplored": 9,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 7110
+  },
+  {
+   "set": 204,
+   "leaf": 21,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9997,
+     "open": 0,
+     "unexplored": 7,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "cover(400000)",
+     "pieces": 185505,
+     "closed_pieces": 92753,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 3844
+  },
+  {
+   "set": 204,
+   "leaf": 118,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 3153,
+     "closed_pieces": 1577,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 362
+  },
+  {
+   "set": 204,
+   "leaf": 119,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 3153,
+     "closed_pieces": 1577,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 59
+  },
+  {
+   "set": 204,
+   "leaf": 190,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9995,
+     "open": 0,
+     "unexplored": 11,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "cover(400000)",
+     "pieces": 133071,
+     "closed_pieces": 66536,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 2498
+  },
+  {
+   "set": 204,
+   "leaf": 204,
+   "dim": 3,
+   "status": "deferred",
+   "values": [],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9995,
+     "open": 0,
+     "unexplored": 11,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "cover(400000)",
+     "pieces": 69741,
+     "closed_pieces": 34871,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 1591
+  }
+ ]
+}
