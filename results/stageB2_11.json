@@ -4,17 +4,18 @@
  "window": "[8/3, p*D*)",
  "max_dim": 3,
  "totals": {
-  "above": 71,
-  "clear": 2115,
-  "eutaxy2": 595306,
-  "pending": 8613,
+  "above": 74,
+  "clear": 3361,
+  "eutaxy2": 621844,
+  "pending": 12048,
   "zeta": 8,
-  "window": 84,
+  "deferred": 100,
+  "window": 116,
   "below": 4,
-  "sets_done": 1434,
+  "sets_done": 1469,
   "sets_total": 1469
  },
- "seconds": 3,
+ "seconds": 20,
  "sets": [
   {
    "file": "set_00000.pkl",
@@ -2068,6 +2069,126 @@
    ]
   },
   {
+   "file": "set_00204.pkl",
+   "set": 204,
+   "leaves": 396,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 373,
+    "deferred": 15,
+    "clear": 6,
+    "pending": 2
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 17,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 21,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 118,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 119,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 190,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 204,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 206,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 212,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 213,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 221,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 223,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 224,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 225,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 227,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 268,
+     "dim": 3
+    }
+   ]
+  },
+  {
    "file": "set_00205.pkl",
    "set": 205,
    "leaves": 649,
@@ -2107,14 +2228,58 @@
    "file": "set_00208.pkl",
    "set": 208,
    "leaves": 1380,
-   "complete": false,
+   "complete": true,
    "skipped": null,
    "status": {
-    "eutaxy2": 449,
-    "pending": 72,
-    "clear": 4
+    "eutaxy2": 1230,
+    "pending": 116,
+    "clear": 28,
+    "deferred": 6
    },
-   "flagged": []
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 776,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 872,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 951,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 996,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 1146,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1321,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_00209.pkl",
@@ -2313,13 +2478,14 @@
    "file": "set_00219.pkl",
    "set": 219,
    "leaves": 13850,
-   "complete": false,
+   "complete": true,
    "skipped": null,
    "status": {
-    "eutaxy2": 11117,
-    "pending": 227,
-    "clear": 5,
-    "window": 1
+    "eutaxy2": 13579,
+    "pending": 252,
+    "clear": 15,
+    "window": 1,
+    "deferred": 3
    },
    "flagged": [
     {
@@ -2329,6 +2495,27 @@
      ],
      "zero_dimensional": false,
      "leaf": 10452,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 13167,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 13168,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 13250,
      "dim": 3
     }
    ]
@@ -4214,6 +4401,15 @@
    "flagged": []
   },
   {
+   "file": "set_00404.pkl",
+   "set": 404,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_00405.pkl",
    "set": 405,
    "leaves": 0,
@@ -4234,6 +4430,15 @@
   {
    "file": "set_00407.pkl",
    "set": 407,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_00408.pkl",
+   "set": 408,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -4324,6 +4529,15 @@
   {
    "file": "set_00418.pkl",
    "set": 418,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_00419.pkl",
+   "set": 419,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -6089,6 +6303,15 @@
    "flagged": []
   },
   {
+   "file": "set_00604.pkl",
+   "set": 604,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_00605.pkl",
    "set": 605,
    "leaves": 0,
@@ -6109,6 +6332,15 @@
   {
    "file": "set_00607.pkl",
    "set": 607,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_00608.pkl",
+   "set": 608,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -6211,6 +6443,15 @@
    "status": {
     "clear": 2
    },
+   "flagged": []
+  },
+  {
+   "file": "set_00619.pkl",
+   "set": 619,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
    "flagged": []
   },
   {
@@ -8105,6 +8346,41 @@
    "flagged": []
   },
   {
+   "file": "set_00804.pkl",
+   "set": 804,
+   "leaves": 73,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 63,
+    "deferred": 3,
+    "clear": 7
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 11,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 12,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 13,
+     "dim": 3
+    }
+   ]
+  },
+  {
    "file": "set_00805.pkl",
    "set": 805,
    "leaves": 670,
@@ -8191,6 +8467,91 @@
     "clear": 4
    },
    "flagged": []
+  },
+  {
+   "file": "set_00808.pkl",
+   "set": 808,
+   "leaves": 1202,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 1129,
+    "pending": 56,
+    "deferred": 10,
+    "clear": 7
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 250,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 253,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 426,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 427,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 468,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 660,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 690,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 725,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1082,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1122,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_00809.pkl",
@@ -8324,6 +8685,18 @@
     "eutaxy2": 2441,
     "pending": 149,
     "clear": 26
+   },
+   "flagged": []
+  },
+  {
+   "file": "set_00819.pkl",
+   "set": 819,
+   "leaves": 4800,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 4793,
+    "pending": 7
    },
    "flagged": []
   },
@@ -8490,14 +8863,689 @@
    "file": "set_00832.pkl",
    "set": 832,
    "leaves": 13069,
-   "complete": false,
+   "complete": true,
    "skipped": null,
    "status": {
-    "pending": 326,
-    "eutaxy2": 578,
-    "clear": 21
+    "pending": 3512,
+    "eutaxy2": 8290,
+    "clear": 1179,
+    "deferred": 57,
+    "window": 30,
+    "above": 1
    },
-   "flagged": []
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 960,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "memory",
+     "values": [],
+     "leaf": 977,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.7993780019923313332 (243*D**2 + 440*D - 3136)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 1453,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1998,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 2055,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 2132,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 2143,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 2928,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "memory",
+     "values": [],
+     "leaf": 2941,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.7527090346215462555 (1444408272617472*D**14 - 132064234661560320*D**13 + 8192895033125505024*D**12 - 321886701057479628816*D**11 + 7750409421814346372823*D**10 - 119413659894538532200100*D**9 + 1230383614232565833120432*D**8 - 8731879720974567139125440*D**7 + 43313547442673968073398016*D**6 - 150275691518866939445697536*D**5 + 359594426710026743151857664*D**4 - 574538001154136089222791168*D**3 + 577036550705909748162232320*D**2 - 324992576845194489690587136*D + 78182413258795833945489408)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 2983,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 3001,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 3244,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 4125,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 4781,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 4818,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2052019218201351243 (281474976710656*D**16 + 2481238536448114688*D**15 + 8131301836029200011264*D**14 + 217266854344014667915648*D**13 + 2091580198288159929079665*D**12 + 7653750559990271383878511*D**11 - 3154255206081993891684788*D**10 - 90083251861591101228803704*D**9 - 170221111192409801849089588*D**8 + 31427455944522076933010960*D**7 - 57907168390286604835252096*D**6 - 1481287233691405472949330432*D**5 - 2237611580019846215108144384*D**4 - 476823359853380971623481344*D**3 - 329688534690174757514723328*D**2 - 781414290921538070249472*D + 151290395809803141120000)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 5291,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 5576,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 7312,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 7368,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0698362266519076925 (11664000000*D**16 - 46353620192652*D**15 + 2908742299457248*D**14 - 22913556137125839*D**13 - 3541223787658070783*D**12 + 171615824769439610483*D**11 - 4182201837967874304634*D**10 + 66126849262066718306136*D**9 - 735434917910890979109632*D**8 + 5955557611530210585665280*D**7 - 35593510554121034637024256*D**6 + 156946116067851429221007360*D**5 - 504043375514477307655618560*D**4 + 1145909927050706591971803136*D**3 - 1747172114175723761437769728*D**2 + 1602933121580003476086194176*D - 669276864148111220430340096)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 7370,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 7415,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 7428,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.1760435894903965002 (-45349632*D**5 + 628884243*D**4 - 3283381440*D**3 + 7042825728*D**2 - 2314534912*D - 7835156480)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 7867,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.6666666666666666667 (3*D - 8)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8000,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.6666666666666666667 (8 - 3*D)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8001,
+     "dim": 2
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8608,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.7257601265177269371 (23887872*D**12 + 1594612224*D**11 + 41021512128*D**10 + 162041594688*D**9 - 5387471419500*D**8 - 4175757666682*D**7 + 365454684909281*D**6 - 2338114329149740*D**5 + 7587098011919904*D**4 - 15450991518071808*D**3 + 22308962552881152*D**2 - 23338752992608256*D + 12585409039040512)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8617,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.1486888382417531912 (-6834375*D**9 - 2089367596516*D**8 + 24896698548512*D**7 - 226767728015488*D**6 + 1462176281627904*D**5 - 6174476615062528*D**4 + 20115250875564032*D**3 - 48600579359637504*D**2 + 90255905479720960*D - 111135835553792000)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8684,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "memory",
+     "values": [],
+     "leaf": 8685,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8687,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8692,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8694,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0700192287175915609 (-128*D**3 - 743*D**2 + 15431*D - 36667)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8705,
+     "dim": 2
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8707,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.1265803279985687386 (-172186884*D**9 + 9891573552*D**8 - 234788534153*D**7 + 2995858493188*D**6 - 22423264388680*D**5 + 100784896637760*D**4 - 263279423372800*D**3 + 325244610252800*D**2 - 86099853312000*D + 6876037120000)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8727,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8788,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8789,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8814,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8815,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.1465317704300842543 (93312*D**12 + 217622457*D**11 - 34000487072*D**10 - 980704841600*D**9 + 271600670831104*D**8 - 13485848718445568*D**7 + 443233386692800512*D**6 - 4208620615125041152*D**5 + 20917936523215110144*D**4 - 63199116037430706176*D**3 + 101169264111321612288*D**2 - 64032485619305283584*D + 24748758477712654336)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 8859,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 8895,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9104,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9112,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9120,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9153,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9436,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.9711934156378600823 (243*D - 722)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 9447,
+     "dim": 1
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9467,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9472,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9507,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9540,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9551,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9572,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9573,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9574,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9583,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 9629,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.1722241171218594078 (243*D**2 + 364*D - 3600)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 9678,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2300062448521226425 (2048*D**3 + 38549*D**2 + 251672*D - 1284096)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 9930,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2191362487415865193 (4*D**3 + 4*D**2 - 36*D - 59)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10075,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2191362487415865193 (4*D**3 + 4*D**2 - 36*D - 59)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10076,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2190318320147856882 (179864592187392*D**14 - 3438915714164736*D**13 + 29699411566247248*D**12 - 110681176498483267*D**11 - 39210271378344088*D**10 - 1261305231705705698*D**9 + 19386208110274782124*D**8 - 23600576035712759211*D**7 - 88535708170364784164*D**6 - 213249764529304560480*D**5 + 482616778345789587328*D**4 + 1306252955634806380800*D**3 + 637627933287666527232*D**2 - 23380554477041123328*D + 952650632346992640)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10077,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10078,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0000000000000000000 (D - 3)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10101,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10132,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10179,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "time",
+     "values": [],
+     "leaf": 10281,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2059073180007022471 (128*D**2 - 197*D - 684)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10293,
+     "dim": 1
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.8848403691142827512 (221184*D**5 - 7290304*D**4 + 33572632*D**3 - 4932033*D**2 - 60798536*D - 128851264)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10301,
+     "dim": 2
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10304,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10323,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.9707031250000000000 (1521 - 512*D)",
+      "2.9686630774716564732 (27*D**2 - 576*D + 1472)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10346,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10364,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.9706828665310215320 (1811939328*D**7 - 66197452480*D**6 + 1340512551060*D**5 - 15031722010102*D**4 + 94528582956315*D**3 - 333519966404640*D**2 + 617818036685760*D - 467888029074432)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10384,
+     "dim": 2
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.9707031250000000000 (512*D - 1521)",
+      "2.9686630774716564732 (27*D**2 - 576*D + 1472)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 10389,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10868,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10869,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10889,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 10897,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 11116,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0000000000000000000 (D - 3)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 11129,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0323024659641429930 (27*D**2 - 70*D - 36)"
+     ],
+     "zero_dimensional": false,
+     "leaf": 11202,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 11285,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.9509575244728094024 (27*D**2 - 752*D + 1984)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 12466,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.2061403509474613728 (-36*D**5 - 28806*D**4 + 192677*D**3 - 307024*D**2 - 40192*D - 9216)"
+     ],
+     "zero_dimensional": false,
+     "leaf": 12758,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0116169310199319140 (27*D**4 - 2884*D**3 + 144448*D**2 - 366080*D - 131072)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 12914,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "3.0116169310199319140 (27*D**4 - 2884*D**3 + 144448*D**2 - 366080*D - 131072)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 12915,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_00833.pkl",
@@ -8607,13 +9655,30 @@
    "file": "set_00841.pkl",
    "set": 841,
    "leaves": 3255,
-   "complete": false,
+   "complete": true,
    "skipped": null,
    "status": {
-    "eutaxy2": 268,
-    "pending": 7
+    "eutaxy2": 3214,
+    "pending": 36,
+    "deferred": 2,
+    "clear": 3
    },
-   "flagged": []
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 494,
+     "dim": 3
+    },
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 884,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_00842.pkl",
@@ -10484,6 +11549,15 @@
    "flagged": []
   },
   {
+   "file": "set_01004.pkl",
+   "set": 1004,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_01005.pkl",
    "set": 1005,
    "leaves": 0,
@@ -10504,6 +11578,15 @@
   {
    "file": "set_01007.pkl",
    "set": 1007,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01008.pkl",
+   "set": 1008,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -10594,6 +11677,15 @@
   {
    "file": "set_01018.pkl",
    "set": 1018,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01019.pkl",
+   "set": 1019,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -10744,6 +11836,15 @@
    "flagged": []
   },
   {
+   "file": "set_01032.pkl",
+   "set": 1032,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_01033.pkl",
    "set": 1033,
    "leaves": 0,
@@ -10817,6 +11918,15 @@
   {
    "file": "set_01040.pkl",
    "set": 1040,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01041.pkl",
+   "set": 1041,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -10982,13 +12092,24 @@
    "file": "set_01058.pkl",
    "set": 1058,
    "leaves": 156,
-   "complete": false,
+   "complete": true,
    "skipped": null,
    "status": {
-    "pending": 42,
-    "clear": 58
+    "pending": 67,
+    "clear": 80,
+    "deferred": 1,
+    "eutaxy2": 7,
+    "above": 1
    },
-   "flagged": []
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 116,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_01059.pkl",
@@ -12374,6 +13495,15 @@
    "flagged": []
   },
   {
+   "file": "set_01204.pkl",
+   "set": 1204,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_01205.pkl",
    "set": 1205,
    "leaves": 0,
@@ -12394,6 +13524,15 @@
   {
    "file": "set_01207.pkl",
    "set": 1207,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01208.pkl",
+   "set": 1208,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -12490,6 +13629,15 @@
   {
    "file": "set_01218.pkl",
    "set": 1218,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01219.pkl",
+   "set": 1219,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -12605,6 +13753,15 @@
    "flagged": []
   },
   {
+   "file": "set_01232.pkl",
+   "set": 1232,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
    "file": "set_01233.pkl",
    "set": 1233,
    "leaves": 32,
@@ -12676,6 +13833,15 @@
   {
    "file": "set_01240.pkl",
    "set": 1240,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
+   "flagged": []
+  },
+  {
+   "file": "set_01241.pkl",
+   "set": 1241,
    "leaves": 0,
    "complete": true,
    "skipped": null,
@@ -12757,6 +13923,27 @@
     "eutaxy2": 79
    },
    "flagged": []
+  },
+  {
+   "file": "set_01250.pkl",
+   "set": 1250,
+   "leaves": 1388,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 1383,
+    "pending": 4,
+    "deferred": 1
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 296,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_01251.pkl",
@@ -12860,6 +14047,17 @@
      "dim": 3
     }
    ]
+  },
+  {
+   "file": "set_01258.pkl",
+   "set": 1258,
+   "leaves": 438,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 438
+   },
+   "flagged": []
   },
   {
    "file": "set_01259.pkl",
@@ -14451,6 +15649,18 @@
    "flagged": []
   },
   {
+   "file": "set_01404.pkl",
+   "set": 1404,
+   "leaves": 10,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "clear": 2,
+    "eutaxy2": 8
+   },
+   "flagged": []
+  },
+  {
    "file": "set_01405.pkl",
    "set": 1405,
    "leaves": 12,
@@ -14481,6 +15691,18 @@
    "status": {
     "eutaxy2": 19,
     "clear": 4,
+    "above": 1
+   },
+   "flagged": []
+  },
+  {
+   "file": "set_01408.pkl",
+   "set": 1408,
+   "leaves": 57,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 56,
     "above": 1
    },
    "flagged": []
@@ -14581,6 +15803,18 @@
    "skipped": null,
    "status": {
     "eutaxy2": 7
+   },
+   "flagged": []
+  },
+  {
+   "file": "set_01419.pkl",
+   "set": 1419,
+   "leaves": 102,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "pending": 29,
+    "eutaxy2": 73
    },
    "flagged": []
   },
@@ -14706,6 +15940,17 @@
    "flagged": []
   },
   {
+   "file": "set_01432.pkl",
+   "set": 1432,
+   "leaves": 71,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 71
+   },
+   "flagged": []
+  },
+  {
    "file": "set_01433.pkl",
    "set": 1433,
    "leaves": 0,
@@ -14782,6 +16027,15 @@
    "status": {
     "eutaxy2": 51
    },
+   "flagged": []
+  },
+  {
+   "file": "set_01441.pkl",
+   "set": 1441,
+   "leaves": 0,
+   "complete": true,
+   "skipped": null,
+   "status": {},
    "flagged": []
   },
   {
@@ -14863,6 +16117,39 @@
    "flagged": []
   },
   {
+   "file": "set_01450.pkl",
+   "set": 1450,
+   "leaves": 165,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 157,
+    "pending": 5,
+    "clear": 1,
+    "window": 2
+   },
+   "flagged": [
+    {
+     "status": "window",
+     "values": [
+      "2.8769774589407064965 (6298560*D**6 - 37713600*D**5 - 163152576*D**4 + 148088208*D**3 - 2103828485*D**2 + 9521122728*D + 1534018500)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 118,
+     "dim": 3
+    },
+    {
+     "status": "window",
+     "values": [
+      "2.8769774589407064965 (6298560*D**6 - 37713600*D**5 - 163152576*D**4 + 148088208*D**3 - 2103828485*D**2 + 9521122728*D + 1534018500)"
+     ],
+     "zero_dimensional": true,
+     "leaf": 120,
+     "dim": 3
+    }
+   ]
+  },
+  {
    "file": "set_01451.pkl",
    "set": 1451,
    "leaves": 1,
@@ -14934,6 +16221,27 @@
    "flagged": []
   },
   {
+   "file": "set_01458.pkl",
+   "set": 1458,
+   "leaves": 1718,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 1711,
+    "pending": 6,
+    "deferred": 1
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1658,
+     "dim": 3
+    }
+   ]
+  },
+  {
    "file": "set_01459.pkl",
    "set": 1459,
    "leaves": 2615,
@@ -14967,6 +16275,28 @@
    "skipped": null,
    "status": {},
    "flagged": []
+  },
+  {
+   "file": "set_01462.pkl",
+   "set": 1462,
+   "leaves": 2399,
+   "complete": true,
+   "skipped": null,
+   "status": {
+    "eutaxy2": 2375,
+    "pending": 17,
+    "deferred": 1,
+    "clear": 6
+   },
+   "flagged": [
+    {
+     "status": "deferred",
+     "reason": "child died (memory?)",
+     "values": [],
+     "leaf": 1985,
+     "dim": 3
+    }
+   ]
   },
   {
    "file": "set_01463.pkl",

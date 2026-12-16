@@ -9,12 +9,15 @@ For each flagged leaf (B1 pickle in --pkl-dir), in this order, until one step de
   4. positive-dimensional ideal: for each rational flagged value v and sign, the fibre V(grad f, f - v):
      its points (zero-dimensional) or a cover restricted to the fibre's generators;
   5. cover again with --big-budget.
-Each step runs in a child process with --step-seconds.  Verdicts per leaf:
+Leaves B2 left 'deferred' (its elimination exceeded the memory/time cap) can be decided with --status deferred:
+steps 2 and 5 only; the cover does not need B2's eliminant (gradient and window tests are interval evaluations).
+Each step runs in a child process with --step-seconds and an address-space cap --mem-gb.  Verdicts per leaf:
   closed      no admissible lattice with contacts S at a window critical point (which step, with data);
   zeta        the equality case (set 200 for stratum 11);
   SURVIVES    a checked point is admissible with contacts S and |det| in the window (alarm: a counterexample);
   open        undecided (manual).
 Usage: stageC_stratum.py SID [--b2 F] [--pkl-dir DIR] [--out F] [--only SET[/LEAF]] [--jobs N] [--resume]
+       [--status window,zeta|deferred] [--mem-gb G]
 """
 import sys, os, json, pickle, time, argparse, multiprocessing as mp
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -30,6 +33,8 @@ ap.add_argument('sid', type=int)
 ap.add_argument('--b2'); ap.add_argument('--pkl-dir'); ap.add_argument('--out')
 ap.add_argument('--only'); ap.add_argument('--jobs', type=int, default=3); ap.add_argument('--resume', action='store_true')
 ap.add_argument('--budget', type=int, default=20000); ap.add_argument('--big-budget', type=int, default=400000)
+ap.add_argument('--mem-gb', type=float, default=4.0)
+ap.add_argument('--status', default='window,zeta', help="B2 statuses to decide; 'deferred' leaves get the cover only")
 ap.add_argument('--step-seconds', type=float, default=1800); ap.add_argument('--big-seconds', type=float, default=14400)
 a = ap.parse_args()
 B2F = a.b2 or f'{ROOT}/results/stageB2_{a.sid}.json'
@@ -118,6 +123,9 @@ def step_fibres(k, li, row):
 
 
 def _child(q, fn, args):
+    import resource
+    cap = int(a.mem_gb * 2 ** 30)
+    resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
     try:
         q.put(fn(*args))
     except Exception as e:  # noqa
@@ -138,20 +146,21 @@ def decide(item):
         steps = [(step_zeta, (k, li, row), a.step_seconds)]
     else:
         steps = [(step_cover, (k, li, row, a.budget), a.step_seconds)]
-        steps.append((step_points if row.get('zero_dimensional') else step_fibres, (k, li, row), a.step_seconds))
+        if row['status'] != 'deferred':          # deferred: B2's elimination blew up, so cover only
+            steps.append((step_points if row.get('zero_dimensional') else step_fibres, (k, li, row), a.step_seconds))
         steps.append((step_cover, (k, li, row, a.big_budget), a.big_seconds))
     for fn, args, secs in steps:
         print(f"  {k}/{li}: {fn.__name__}{'' if len(args) < 4 else f'({args[3]})'} ...", flush=True)
         r = isolated(fn, args, secs); trail.append(r)
         if r['verdict'] in ('closed', 'zeta', 'SURVIVES'):
             break
-    return {'set': k, 'leaf': li, 'dim': row['dim'], 'status': row['status'], 'values': row['values'],
+    return {'set': k, 'leaf': li, 'dim': row['dim'], 'status': row['status'], 'values': row.get('values', []),
             'verdict': trail[-1]['verdict'], 'trail': trail, 'seconds': round(time.time() - t0)}
 
 
 if __name__ == '__main__':
     B2 = json.load(open(B2F))
-    todo = [(s['set'], r) for s in B2['sets'] for r in s.get('flagged', []) if r['status'] in ('window', 'zeta')]
+    todo = [(s['set'], r) for s in B2['sets'] for r in s.get('flagged', []) if r['status'] in a.status.split(',')]
     if a.only:
         ks = a.only.split('/')
         todo = [(k, r) for k, r in todo if k == int(ks[0]) and (len(ks) == 1 or r['leaf'] == int(ks[1]))]
