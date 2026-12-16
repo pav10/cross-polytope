@@ -159,6 +159,36 @@ def g10():
     return "Stage C on zeta's set 200: leaves 4, 6 -> zeta (one admissible point at +-4D*, contacts S); perturbed frames rejected"
 
 gate('G10 Stage C known answers (zeta set 200)', g10)
+def g11():
+    from cp4.msolve_backend import msolve_path, critical_value_polynomial_msolve
+    f, ref = 'results/stageB_11/set_00200.pkl', 'results/stageB2_11/set_00200.json'
+    if not (os.path.exists(f) and os.path.exists(ref)):
+        return f'SKIPPED ({f} or {ref} absent)'
+    if msolve_path() is None:
+        return 'SKIPPED (msolve not installed: apt-get install msolve)'
+    import sympy as sp
+    from cp4.critical import critical_value_polynomial_any
+    R = pickle.load(open(f, 'rb')); D = sp.Symbol('D')
+    fac = lambda fl: {sp.Poly(g, D).monic() for g, _ in fl[1] if sp.Poly(g, D).degree() > 0}
+    for L in R['leaves']:                  # (a) the eliminants agree (factor sets) on all 9 leaves (dims 1-3)
+        assert fac(critical_value_polynomial_any(L['x0'], L['basis'])[0]) == \
+            fac(critical_value_polynomial_msolve(L['x0'], L['basis'])[0]), L['dim']
+    want = [x['status'] for x in json.load(open(ref))['results']]
+    got = {}
+    with tempfile.TemporaryDirectory() as d:  # (b) B2 verdicts, sympy and msolve paths, root classification as installed
+        for mode in ([], ['--msolve']):
+            run(['scripts/stageB2_stratum.py', '11', '--pkl', f, '--out', f'{d}/b.json'] + mode)
+            got[bool(mode)] = json.load(open(f'{d}/b.json'))['sets'][0]['status']
+    from collections import Counter
+    assert got[False] == got[True] == dict(Counter(want)), (got, Counter(want))
+    try:
+        import flint  # noqa
+        how = 'Arb root isolation'
+    except ImportError:
+        how = 'sympy intervals (python-flint absent)'
+    return f"zeta's set 200: msolve eliminants = sympy's on 9 leaves; B2 verdicts {got[True]} both ways ({how})"
+
+gate('G11 msolve B2 backend = sympy (zeta set 200)', g11)
 gate('G7a merged-search zeta witness path', lambda: (run(['scripts/merged_witness_zeta.py']).strip().endswith('WITNESS OK') or (_ for _ in ()).throw(AssertionError('merged witness'))) and 'zeta labels survive all merged-search prunes')
 print('ALL PASS' if ok_all else 'SOME GATES FAILED')
 sys.exit(0 if ok_all else 1)

@@ -14,6 +14,9 @@
 # than 4e5 boxes.  A leaf left 'open' with 'unexplored' > 0 ran out of budget: resubmit those tasks with a larger BIG
 # (and BIGSEC); --resume skips only decided leaves.  'open' entries with open boxes at min width, or any 'SURVIVES',
 # are for manual inspection.  Memory: each step runs in a child capped at 4 GB (--mem-gb).
+# Window leaves of the msolve B2 pass (scripts/slurm_stageB2m_stratum.sbatch): STATUS=window,zeta
+#   B2=results/stageB2m_<SID>.json; the output directory is then results/stageC_<SID>_window_zeta (merge with
+#   --status window,zeta --b2 results/stageB2m_<SID>.json --merge results/stageC_<SID>_window_zeta --out results/stageC_<SID>_m.json).
 #SBATCH --partition=ffa
 #SBATCH --mem=6G
 #SBATCH --time=12:00:00
@@ -22,9 +25,10 @@
 SID=${SID:-11}
 STATUS=${STATUS:-deferred}
 NT=${NTASKS:-$SLURM_ARRAY_TASK_COUNT}
-DIR=results/stageC_${SID}_${STATUS}
+DIR=results/stageC_${SID}_${STATUS//,/_}
 mkdir -p $DIR
 OUT=$(printf '%s/task_%04d.json' $DIR $SLURM_ARRAY_TASK_ID)
-python3 -u scripts/stageC_stratum.py $SID --status $STATUS --task $SLURM_ARRAY_TASK_ID --ntasks $NT --jobs 1 \
+B2=${B2:-results/stageB2_${SID}.json}
+python3 -u scripts/stageC_stratum.py $SID --b2 $B2 --status $STATUS --task $SLURM_ARRAY_TASK_ID --ntasks $NT --jobs 1 \
     --resume --out $OUT --budget ${BUDGET:-20000} --step-seconds 1800 \
     --big-budget ${BIG:-2000000} --big-seconds ${BIGSEC:-36000} --mem-gb 4
