@@ -157,7 +157,7 @@ if __name__ == '__main__':
         todo = [(k, r) for k, r in todo if k == int(ks[0]) and (len(ks) == 1 or r['leaf'] == int(ks[1]))]
     done = {}
     if a.resume and os.path.exists(OUT):
-        done = {(x['set'], x['leaf']): x for x in json.load(open(OUT))['leaves']}
+        done = {(x['set'], x['leaf']): x for x in json.load(open(OUT))['leaves'] if x['verdict'] in ('closed', 'zeta')}
     todo = [it for it in todo if (it[0], it[1]['leaf']) not in done]
     print(f'stage C, stratum {a.sid}: {len(todo)} flagged leaves to decide ({len(done)} done)', flush=True)
     res = dict(done)

@@ -110,6 +110,14 @@ def interval_fns(f, t):
     return [iv(sp.diff(f, v)) for v in t], iv(f)
 
 
+def _has0(v):
+    return (0 in v) if isinstance(v, mpm.ctx_iv.ivmpf) else v == 0
+
+
+def _ends(v):
+    return (mpm.mpf(v.a), mpm.mpf(v.b)) if isinstance(v, mpm.ctx_iv.ivmpf) else (mpm.mpf(v), mpm.mpf(v))
+
+
 def cover(leaf, box, grad=None, fdet=None, min_width=1e-5, budget=20000, ncand=12):
     """Returns (closed, open boxes, unexplored boxes, pieces)."""
     lo_w, hi_w = window(leaf.p)
@@ -120,10 +128,10 @@ def cover(leaf, box, grad=None, fdet=None, min_width=1e-5, budget=20000, ncand=1
         if x is None:
             closed += 1; continue
         ivs = [mpm.iv.mpf([lo, hi]) for lo, hi in b]
-        if grad is not None and any(0 not in g(*ivs) for g in grad):
+        if grad is not None and any(not _has0(g(*ivs)) for g in grad):
             closed += 1; continue
         if fdet is not None:
-            fv = fdet(*ivs); a, c = mpm.mpf(fv.a), mpm.mpf(fv.b)
+            a, c = _ends(fdet(*ivs))
             if (c < lo_w or a >= hi_w) and (-a < lo_w or -c >= hi_w):
                 closed += 1; continue
         norms = np.abs(leaf.gpa @ leaf.X(np.array(x))).sum(1); norms[~leaf.mask] = np.inf
@@ -165,7 +173,7 @@ def critical_points(f, t):
                         shape[v] = sp.lambdify(D, -P.all_coeffs()[1] / P.LC(), 'mpmath'); break
         if len(shape) == len(t):
             uni = [g for g in ex if g.free_symbols <= {D}][0]
-            return [dict({D: r}, **{v: shape[v](r) for v in t}) for r in _real_roots(uni, D)]
+            return [{D: r, **{v: shape[v](r) for v in t}} for r in _real_roots(uni, D)]
         sols = [dict()]
         for var in [D] + list(reversed(t)):
             new = []

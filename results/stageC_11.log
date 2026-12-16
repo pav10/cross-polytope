@@ -13,3 +13,70 @@ stage C, stratum 11: 92 flagged leaves to decide (0 done)
 209/63 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 10}
 209/602 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 11}
 209/604 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 12}
+217/2387 dim 3 window: open via cover(400000) [7785s]  totals {'zeta': 2, 'closed': 12, 'open': 1}
+219/10452 dim 3 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 13, 'open': 1}
+227/300 dim 1 window: closed via fibres [0s]  totals {'zeta': 2, 'closed': 14, 'open': 1}
+227/301 dim 1 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 15, 'open': 1}
+228/2461 dim 1 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 16, 'open': 1}
+228/2462 dim 1 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 17, 'open': 1}
+232/2859 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 18, 'open': 1}
+232/2860 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 19, 'open': 1}
+232/2861 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 20, 'open': 1}
+232/2862 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 21, 'open': 1}
+232/2872 dim 2 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 22, 'open': 1}
+232/2880 dim 2 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 23, 'open': 1}
+232/2881 dim 2 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 24, 'open': 1}
+233/22199 dim 2 window: closed via cover(20000) [5s]  totals {'zeta': 2, 'closed': 25, 'open': 1}
+233/22200 dim 2 window: closed via fibres [11s]  totals {'zeta': 2, 'closed': 26, 'open': 1}
+234/1293 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 27, 'open': 1}
+234/1295 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 28, 'open': 1}
+685/80 dim 3 window: open via cover(400000) [7797s]  totals {'zeta': 2, 'closed': 28, 'open': 2}
+689/347 dim 3 window: closed via fibres [335s]  totals {'zeta': 2, 'closed': 29, 'open': 2}
+689/368 dim 3 window: closed via cover(20000) [48s]  totals {'zeta': 2, 'closed': 30, 'open': 2}
+799/1176 dim 2 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 31, 'open': 2}
+805/152 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 32, 'open': 2}
+805/156 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 33, 'open': 2}
+806/35 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 34, 'open': 2}
+806/36 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 35, 'open': 2}
+806/240 dim 3 window: closed via cover(400000) [5638s]  totals {'zeta': 2, 'closed': 36, 'open': 2}
+812/128 dim 3 window: closed via cover(20000) [113s]  totals {'zeta': 2, 'closed': 37, 'open': 2}
+816/78 dim 3 window: closed via cover(20000) [0s]  totals {'zeta': 2, 'closed': 38, 'open': 2}
+830/1700 dim 3 window: closed via cover(20000) [84s]  totals {'zeta': 2, 'closed': 39, 'open': 2}
+845/5368 dim 3 window: closed via cover(20000) [2s]  totals {'zeta': 2, 'closed': 40, 'open': 2}
+845/5388 dim 2 window: closed via cover(20000) [2s]  totals {'zeta': 2, 'closed': 41, 'open': 2}
+855/616 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 42, 'open': 2}
+855/617 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 43, 'open': 2}
+855/1165 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 44, 'open': 2}
+855/1166 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 45, 'open': 2}
+855/1366 dim 2 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 46, 'open': 2}
+855/1367 dim 2 window: closed via cover(20000) [0s]  totals {'zeta': 2, 'closed': 47, 'open': 2}
+855/1423 dim 1 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 48, 'open': 2}
+855/1424 dim 1 window: closed via fibres [1s]  totals {'zeta': 2, 'closed': 49, 'open': 2}
+856/7948 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 50, 'open': 2}
+856/7949 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 51, 'open': 2}
+856/7994 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 52, 'open': 2}
+856/7995 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 53, 'open': 2}
+856/8060 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 54, 'open': 2}
+856/8061 dim 3 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 55, 'open': 2}
+856/11990 dim 2 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 56, 'open': 2}
+856/11991 dim 2 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 57, 'open': 2}
+856/11994 dim 2 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 58, 'open': 2}
+856/11995 dim 2 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 59, 'open': 2}
+856/12561 dim 1 window: closed via fibres [7s]  totals {'zeta': 2, 'closed': 60, 'open': 2}
+856/12562 dim 1 window: closed via fibres [6s]  totals {'zeta': 2, 'closed': 61, 'open': 2}
+865/3474 dim 3 window: open via None [3s]  totals {'zeta': 2, 'closed': 61, 'open': 3}
+867/13171 dim 3 window: closed via cover(20000) [5s]  totals {'zeta': 2, 'closed': 62, 'open': 3}
+867/13172 dim 3 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 63, 'open': 3}
+867/14373 dim 3 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 64, 'open': 3}
+867/14374 dim 3 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 65, 'open': 3}
+867/14426 dim 2 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 66, 'open': 3}
+867/14427 dim 2 window: closed via cover(20000) [4s]  totals {'zeta': 2, 'closed': 67, 'open': 3}
+867/14476 dim 2 window: closed via fibres [8s]  totals {'zeta': 2, 'closed': 68, 'open': 3}
+1025/108 dim 1 window: closed via cover(20000) [0s]  totals {'zeta': 2, 'closed': 69, 'open': 3}
+1025/115 dim 2 window: closed via cover(20000) [0s]  totals {'zeta': 2, 'closed': 70, 'open': 3}
+1257/9185 dim 3 window: closed via cover(20000) [16s]  totals {'zeta': 2, 'closed': 71, 'open': 3}
+1257/9189 dim 3 window: closed via cover(400000) [4687s]  totals {'zeta': 2, 'closed': 72, 'open': 3}
+stage C, stratum 11: 18 flagged leaves to decide (74 done)
+  217/2387: step_cover(20000) ...  685/80: step_cover(20000) ...
+  865/3474: step_cover(20000) ...
+
