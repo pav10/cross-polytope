@@ -217,7 +217,17 @@ This is complete, because THEORY Thms 5.1–5.2 hold for every choice of support
      R(D) **and** R(−D), since det may be negative on a family.
    * Roots in the window are listed for Stage C. On ζ's own S: 10 leaves clear, 3 above, 2 = p·D* (ζ in both
      orientations), 0 in the window (gate G5S).
-4. **Stage C** for listed window roots: not automated yet.
+4. **Stage C** (`src/cp4/stagec.py`, `python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs N]` →
+   `results/stageC_11.json`; gate G10 on ζ's set 200). For each flagged leaf, until one step decides it:
+   * `zeta` leaves: every real critical point with |det| in [2p/3, p·D*] is solved (grevlex + FGLM, shape lemma,
+     mpmath at 60 digits) and checked for cell membership, admissibility (coefficient bound from the inverse) and
+     contact set;
+   * window leaves: a **cover** of the cell in t by bisection. A box closes if it misses the cell (LP), if an
+     interval ∂f/∂tᵢ excludes 0, if interval |f| avoids the window, or if one Γ-vector c ∉ S has
+     max ‖cX‖₁ ≤ 2 on box ∩ cell (16 LPs: a short vector or an extra contact). Then the critical points are
+     checked (zero-dimensional ideals), or the fibres V(∇f, f − v) at rational values v (positive-dimensional
+     ideals), then a larger cover.
+   Every verdict is [Num] (float LPs and mpmath); see STATUS §4 for the run.
 5. **Still open:**
    * **the 589 725 leaves of dim 4–6**: the two-sided eutaxy pre-filter in B2 (Lemma B.6′) dropped 97 % of the
      post-B1 leaves of set #1468, so expect ≈ 2·10⁴ to remain (one set only). The filter runs before the dimension check, so the default B2
@@ -244,7 +254,8 @@ on the cluster. Positive-dimensional critical sets (non-zero-dimensional ideal) 
 handled by restricting to the component (they arise e.g. when A contains a direction along which f is
 constant).
 
-**Stage C** (only for leaves with a root in the band): locate real critical points (msolve), check the
+**Stage C** (only for leaves with a root in the band; implemented for dim ≤ 3 as `cp4.stagec`, see the
+pipeline step 4 above — the original recipe follows): locate real critical points (msolve), check the
 strict sign conditions of the face datum (cell membership), the frame condition (Thm 6.1: all `|cᵢ|≤1`,
 quadruple dets ≤ 1), then exact admissibility of `ΓX` via `cp4.lattice.is_admissible_exact`
 (Fincke–Pohst bound, never fixed coefficient boxes). A surviving critical point below `p·D*` would be a

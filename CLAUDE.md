@@ -39,6 +39,7 @@ src/cp4/faces.py      Stage B1 (face data, LP pruning, ambient-orbit reduction, 
                       eutaxy=True: eutaxy leaf prune, Lemma B.6)
 src/cp4/covectors.py  certified covectors of the contact arrangement; LP-free column pre-filter of B1 (Lemma B.3)
 src/cp4/critical.py   Stage B2 (eliminant of critical values of det on an affine family)
+src/cp4/stagec.py     Stage C (critical points + cell/admissibility/contact checks; cell cover by bisection) [Num]
 src/cp4/merged.py     merged Stage A + B1 search prototype (PLAN §4; infeasible frame-first, DEAD_ENDS B13)
 scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, stageB_critical_zeta, classify_catalog,
                       probe_A6_frame_facets, merged_run (--estimate K = Knuth tree-size estimate), merged_witness_zeta,
@@ -46,6 +47,7 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
                       stageB_witness_supporting (G6s: zeta and D4 paths in supporting mode),
                       stageB_stratum (stratum-wide B1 driver, per-set checkpoints; --summary),
                       stageB2_stratum (B2 window check over B1 leaves; job-array task, --merge),
+                      stageC_stratum (Stage C over the B2-flagged window/zeta leaves -> results/stageC_<sid>.json),
                       slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch (job arrays)
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
@@ -69,6 +71,7 @@ SID=11 sbatch --array=0-299 --export=ALL scripts/slurm_stageB_stratum.sbatch   #
 python3 scripts/stageB_stratum.py 11 --summary   # B1 progress; --only k runs one set locally
 SID=11 sbatch --array=0-199 --export=ALL scripts/slurm_stageB2_stratum.sbatch  # B2 over the leaves (resubmit until done)
 python3 scripts/stageB2_stratum.py 11 --merge    # combine B2 results -> results/stageB2_11.json
+python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs 3] [--resume]   # Stage C -> results/stageC_11.json
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). Recommended to add: `msolve`

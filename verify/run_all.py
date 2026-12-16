@@ -137,6 +137,28 @@ def g9():
     return f'{len(EXCLUDED)} of 39 strata excluded by exact certificates; remaining {REMAINING}'
 
 gate('G9 structural stratum exclusions', g9)
+def g10():
+    if not (os.path.exists('results/stageB2_11.json') and os.path.exists('results/stageB_11/set_00200.pkl')):
+        return 'SKIPPED (results/stageB2_11.json or results/stageB_11/set_00200.pkl absent)'
+    import mpmath as mpm
+    from cp4 import stagec as SC
+    R = pickle.load(open('results/stageB_11/set_00200.pkl', 'rb')); S, L = R['S'], R['leaves'][4]
+    res = json.load(open('data/strata.json'))[11]['residues']
+    f, t = SC.det_poly(L['x0'], L['basis'])
+    top = [s for s in SC.critical_points(f, t) if abs(abs(s[SC.D]) - SC.window(4)[1]) < 1e-15]
+    assert len(top) == 1, top
+    with mpm.workdps(60):
+        x = SC.point_x(L, [top[0][v] for v in t])
+        v = [SC.check_point(S, 4, res, L, [c * mpm.mpf(s) for c in x])[0] for s in ('1', '0.999', '1.001')]
+    assert v == ['admissible with contacts S', 'not admissible', 'contacts != S'], v
+    with tempfile.TemporaryDirectory() as d:
+        run(['scripts/stageC_stratum.py', '11', '--only', '200', '--out', f'{d}/c.json'])
+        C = json.load(open(f'{d}/c.json'))
+    got = {(x['leaf'], x['verdict'], x['trail'][-1].get('equality_points')) for x in C['leaves']}
+    assert got == {(4, 'zeta', 1), (6, 'zeta', 1)}, got
+    return "Stage C on zeta's set 200: leaves 4, 6 -> zeta (one admissible point at +-4D*, contacts S); perturbed frames rejected"
+
+gate('G10 Stage C known answers (zeta set 200)', g10)
 gate('G7a merged-search zeta witness path', lambda: (run(['scripts/merged_witness_zeta.py']).strip().endswith('WITNESS OK') or (_ for _ in ()).throw(AssertionError('merged witness'))) and 'zeta labels survive all merged-search prunes')
 print('ALL PASS' if ok_all else 'SOME GATES FAILED')
 sys.exit(0 if ok_all else 1)
