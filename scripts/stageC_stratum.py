@@ -17,7 +17,7 @@ Each step runs in a child process with --step-seconds.  Verdicts per leaf:
 Usage: stageC_stratum.py SID [--b2 F] [--pkl-dir DIR] [--out F] [--only SET[/LEAF]] [--jobs N] [--resume]
 """
 import sys, os, json, pickle, time, argparse, multiprocessing as mp
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import sympy as sp
@@ -141,6 +141,7 @@ def decide(item):
         steps.append((step_points if row.get('zero_dimensional') else step_fibres, (k, li, row), a.step_seconds))
         steps.append((step_cover, (k, li, row, a.big_budget), a.big_seconds))
     for fn, args, secs in steps:
+        print(f"  {k}/{li}: {fn.__name__}{'' if len(args) < 4 else f'({args[3]})'} ...", flush=True)
         r = isolated(fn, args, secs); trail.append(r)
         if r['verdict'] in ('closed', 'zeta', 'SURVIVES'):
             break
@@ -170,8 +171,8 @@ if __name__ == '__main__':
                   open(OUT, 'w'), indent=1, default=str)
         return tot
     with ThreadPoolExecutor(a.jobs) as pool:
-        for o in pool.map(decide, todo):
-            res[(o['set'], o['leaf'])] = o; tot = save()
+        for fut in as_completed([pool.submit(decide, it) for it in todo]):
+            o = fut.result(); res[(o['set'], o['leaf'])] = o; tot = save()
             print(f"{o['set']}/{o['leaf']} dim {o['dim']} {o['status']}: {o['verdict']} via "
                   f"{o['trail'][-1].get('step')} [{o['seconds']}s]  totals {tot}", flush=True)
     print('STAGE C TOTALS', json.dumps(save()), flush=True)
