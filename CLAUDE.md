@@ -39,6 +39,7 @@ src/cp4/faces.py      Stage B1 (face data, LP pruning, ambient-orbit reduction, 
                       eutaxy=True: eutaxy leaf prune, Lemma B.6)
 src/cp4/covectors.py  certified covectors of the contact arrangement; LP-free column pre-filter of B1 (Lemma B.3)
 src/cp4/critical.py   Stage B2 (eliminant of critical values of det on an affine family)
+src/cp4/msolve_backend.py  B2 eliminant by msolve (dim 4-6; [Num], gate G11)
 src/cp4/stagec.py     Stage C (critical points + cell/admissibility/contact checks; cell cover by bisection) [Num]
 src/cp4/merged.py     merged Stage A + B1 search prototype (PLAN §4; infeasible frame-first, DEAD_ENDS B13)
 scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, stageB_critical_zeta, classify_catalog,
@@ -74,10 +75,13 @@ python3 scripts/stageB2_stratum.py 11 --merge    # combine B2 results -> results
 python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs 3] [--resume]   # Stage C -> results/stageC_11.json
 SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageC_stratum.sbatch   # Stage C, deferred leaves, 1 per task
 python3 scripts/stageC_stratum.py 11 --status deferred --merge results/stageC_11_deferred --out results/stageC_11_deferred.json
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2m_stratum.sbatch   # B2 by msolve on pending/deferred leaves
+python3 scripts/stageB2_stratum.py 11 --msolve --merge  # -> results/stageB2m_11.json; window leaves -> Stage C with
+                                       # STATUS=window,zeta B2=results/stageB2m_11.json (slurm_stageC_stratum.sbatch)
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
-installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). Recommended to add: `msolve`
-(B2 for dim A = 5, 6).
+installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
+`apt-get install msolve`) and `python-flint` (certified root isolation in B2).
 
 ## Environment
 * Pavlo's cluster: SLURM, partition `ffa`, 5–10 GB RAM, 12 h wall time. Pavlo runs cluster jobs; Claude writes
