@@ -228,7 +228,8 @@ This is complete, because THEORY Thms 5.1–5.2 hold for every choice of support
      checked (zero-dimensional ideals), or the fibres V(∇f, f − v) at rational values v (positive-dimensional
      ideals), then a larger cover.
    Every verdict is [Num] (float LPs and mpmath). **Run (16 Dec 2026): all 92 flagged leaves decided, 90 closed,
-   2 = ζ (set 200); no survivor** (STATUS §4).
+   2 = ζ (set 200); no survivor. After the complete B2 (16 Dec): 124 flagged
+   leaves, 122 closed, 2 = ζ** (STATUS §4).
 5. **Still open:**
    * **the 589 725 leaves of dim 4–6**: the two-sided eutaxy pre-filter in B2 (Lemma B.6′) dropped 97 % of the
      post-B1 leaves of set #1468, so expect ≈ 2·10⁴ to remain (one set only). The filter runs before the dimension check, so the default B2

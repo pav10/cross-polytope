@@ -3,7 +3,7 @@
  "b2": "results/stageB2_11.json",
  "totals": {
   "zeta": 2,
-  "closed": 98
+  "closed": 122
  },
  "leaves": [
   {
@@ -1095,6 +1095,39 @@
   },
   {
    "set": 832,
+   "leaf": 2983,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.7527090346215462555 (1444408272617472*D**14 - 132064234661560320*D**13 + 8192895033125505024*D**12 - 321886701057479628816*D**11 + 7750409421814346372823*D**10 - 119413659894538532200100*D**9 + 1230383614232565833120432*D**8 - 8731879720974567139125440*D**7 + 43313547442673968073398016*D**6 - 150275691518866939445697536*D**5 + 359594426710026743151857664*D**4 - 574538001154136089222791168*D**3 + 577036550705909748162232320*D**2 - 324992576845194489690587136*D + 78182413258795833945489408)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9993,
+     "open": 0,
+     "unexplored": 15,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "2.7527090346215462555",
+       "outside cell",
+       "strict sign row = -1.18833"
+      ]
+     ]
+    }
+   ],
+   "seconds": 360
+  },
+  {
+   "set": 832,
    "leaf": 5291,
    "dim": 3,
    "status": "window",
@@ -1227,6 +1260,39 @@
   },
   {
    "set": 832,
+   "leaf": 8684,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.1486888382417531912 (-6834375*D**9 - 2089367596516*D**8 + 24896698548512*D**7 - 226767728015488*D**6 + 1462176281627904*D**5 - 6174476615062528*D**4 + 20115250875564032*D**3 - 48600579359637504*D**2 + 90255905479720960*D - 111135835553792000)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9993,
+     "open": 0,
+     "unexplored": 15,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "-3.1486888382417531912",
+       "outside cell",
+       "strict sign row = -0.193745"
+      ]
+     ]
+    }
+   ],
+   "seconds": 333
+  },
+  {
+   "set": 832,
    "leaf": 8705,
    "dim": 2,
    "status": "window",
@@ -1246,6 +1312,459 @@
     }
    ],
    "seconds": 3
+  },
+  {
+   "set": 832,
+   "leaf": 8727,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.1265803279985687386 (-172186884*D**9 + 9891573552*D**8 - 234788534153*D**7 + 2995858493188*D**6 - 22423264388680*D**5 + 100784896637760*D**4 - 263279423372800*D**3 + 325244610252800*D**2 - 86099853312000*D + 6876037120000)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "open",
+     "step": "cover(20000)",
+     "pieces": 20000,
+     "closed_pieces": 9995,
+     "open": 0,
+     "unexplored": 11,
+     "open_min_norms": []
+    },
+    {
+     "verdict": "closed",
+     "step": "points",
+     "points": [
+      [
+       "-3.1265803279985687386",
+       "outside cell",
+       "strict sign row = -1.04359"
+      ]
+     ]
+    }
+   ],
+   "seconds": 383
+  },
+  {
+   "set": 832,
+   "leaf": 8859,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.1465317704300842543 (93312*D**12 + 217622457*D**11 - 34000487072*D**10 - 980704841600*D**9 + 271600670831104*D**8 - 13485848718445568*D**7 + 443233386692800512*D**6 - 4208620615125041152*D**5 + 20917936523215110144*D**4 - 63199116037430706176*D**3 + 101169264111321612288*D**2 - 64032485619305283584*D + 24748758477712654336)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 4
+  },
+  {
+   "set": 832,
+   "leaf": 9447,
+   "dim": 1,
+   "status": "window",
+   "values": [
+    "2.9711934156378600823 (243*D - 722)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 5,
+     "closed_pieces": 3,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 3
+  },
+  {
+   "set": 832,
+   "leaf": 9678,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.1722241171218594078 (243*D**2 + 364*D - 3600)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 101,
+     "closed_pieces": 51,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 7
+  },
+  {
+   "set": 832,
+   "leaf": 9930,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.2300062448521226425 (2048*D**3 + 38549*D**2 + 251672*D - 1284096)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 9,
+     "closed_pieces": 5,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 4
+  },
+  {
+   "set": 832,
+   "leaf": 10075,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.2191362487415865193 (4*D**3 + 4*D**2 - 36*D - 59)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 23,
+     "closed_pieces": 12,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 4
+  },
+  {
+   "set": 832,
+   "leaf": 10076,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "3.2191362487415865193 (4*D**3 + 4*D**2 - 36*D - 59)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 23,
+     "closed_pieces": 12,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 832,
+   "leaf": 10077,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.2190318320147856882 (179864592187392*D**14 - 3438915714164736*D**13 + 29699411566247248*D**12 - 110681176498483267*D**11 - 39210271378344088*D**10 - 1261305231705705698*D**9 + 19386208110274782124*D**8 - 23600576035712759211*D**7 - 88535708170364784164*D**6 - 213249764529304560480*D**5 + 482616778345789587328*D**4 + 1306252955634806380800*D**3 + 637627933287666527232*D**2 - 23380554477041123328*D + 952650632346992640)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 479,
+     "closed_pieces": 240,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 15
+  },
+  {
+   "set": 832,
+   "leaf": 10101,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 37,
+     "closed_pieces": 19,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 4
+  },
+  {
+   "set": 832,
+   "leaf": 10293,
+   "dim": 1,
+   "status": "window",
+   "values": [
+    "3.2059073180007022471 (128*D**2 - 197*D - 684)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 3,
+     "closed_pieces": 2,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 3
+  },
+  {
+   "set": 832,
+   "leaf": 10301,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "2.8848403691142827512 (221184*D**5 - 7290304*D**4 + 33572632*D**3 - 4932033*D**2 - 60798536*D - 128851264)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 23,
+     "closed_pieces": 12,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 832,
+   "leaf": 10346,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.9707031250000000000 (1521 - 512*D)",
+    "2.9686630774716564732 (27*D**2 - 576*D + 1472)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 4719,
+     "closed_pieces": 2360,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 95
+  },
+  {
+   "set": 832,
+   "leaf": 10384,
+   "dim": 2,
+   "status": "window",
+   "values": [
+    "2.9706828665310215320 (1811939328*D**7 - 66197452480*D**6 + 1340512551060*D**5 - 15031722010102*D**4 + 94528582956315*D**3 - 333519966404640*D**2 + 617818036685760*D - 467888029074432)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 19,
+     "closed_pieces": 10,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 832,
+   "leaf": 10389,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.9707031250000000000 (512*D - 1521)",
+    "2.9686630774716564732 (27*D**2 - 576*D + 1472)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 4665,
+     "closed_pieces": 2333,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 96
+  },
+  {
+   "set": 832,
+   "leaf": 11129,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0000000000000000000 (D - 3)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 33,
+     "closed_pieces": 17,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 3
+  },
+  {
+   "set": 832,
+   "leaf": 11202,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0323024659641429930 (27*D**2 - 70*D - 36)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 53,
+     "closed_pieces": 27,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 4
+  },
+  {
+   "set": 832,
+   "leaf": 12466,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.9509575244728094024 (27*D**2 - 752*D + 1984)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 2585,
+     "closed_pieces": 1293,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 51
+  },
+  {
+   "set": 832,
+   "leaf": 12758,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.2061403509474613728 (-36*D**5 - 28806*D**4 + 192677*D**3 - 307024*D**2 - 40192*D - 9216)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 137,
+     "closed_pieces": 69,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 5
+  },
+  {
+   "set": 832,
+   "leaf": 12914,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0116169310199319140 (27*D**4 - 2884*D**3 + 144448*D**2 - 366080*D - 131072)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 389,
+     "closed_pieces": 195,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 9
+  },
+  {
+   "set": 832,
+   "leaf": 12915,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "3.0116169310199319140 (27*D**4 - 2884*D**3 + 144448*D**2 - 366080*D - 131072)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 389,
+     "closed_pieces": 195,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 9
   },
   {
    "set": 845,
@@ -2355,6 +2874,50 @@
     }
    ],
    "seconds": 10
+  },
+  {
+   "set": 1450,
+   "leaf": 118,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.8769774589407064965 (6298560*D**6 - 37713600*D**5 - 163152576*D**4 + 148088208*D**3 - 2103828485*D**2 + 9521122728*D + 1534018500)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 0
+  },
+  {
+   "set": 1450,
+   "leaf": 120,
+   "dim": 3,
+   "status": "window",
+   "values": [
+    "2.8769774589407064965 (6298560*D**6 - 37713600*D**5 - 163152576*D**4 + 148088208*D**3 - 2103828485*D**2 + 9521122728*D + 1534018500)"
+   ],
+   "verdict": "closed",
+   "trail": [
+    {
+     "verdict": "closed",
+     "step": "cover(20000)",
+     "pieces": 1,
+     "closed_pieces": 1,
+     "open": 0,
+     "unexplored": 0,
+     "open_min_norms": []
+    }
+   ],
+   "seconds": 0
   },
   {
    "set": 1468,
