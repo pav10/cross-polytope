@@ -48,7 +48,7 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
                       stageB_stratum (stratum-wide B1 driver, per-set checkpoints; --summary),
                       stageB2_stratum (B2 window check over B1 leaves; job-array task, --merge),
                       stageC_stratum (Stage C over the B2-flagged window/zeta leaves -> results/stageC_<sid>.json),
-                      slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch (job arrays)
+                      slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch / slurm_stageC_stratum.sbatch (job arrays)
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
@@ -72,6 +72,8 @@ python3 scripts/stageB_stratum.py 11 --summary   # B1 progress; --only k runs on
 SID=11 sbatch --array=0-199 --export=ALL scripts/slurm_stageB2_stratum.sbatch  # B2 over the leaves (resubmit until done)
 python3 scripts/stageB2_stratum.py 11 --merge    # combine B2 results -> results/stageB2_11.json
 python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs 3] [--resume]   # Stage C -> results/stageC_11.json
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageC_stratum.sbatch   # Stage C, deferred leaves, 1 per task
+python3 scripts/stageC_stratum.py 11 --status deferred --merge results/stageC_11_deferred --out results/stageC_11_deferred.json
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). Recommended to add: `msolve`

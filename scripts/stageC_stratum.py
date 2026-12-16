@@ -17,7 +17,10 @@ Each step runs in a child process with --step-seconds and an address-space cap -
   SURVIVES    a checked point is admissible with contacts S and |det| in the window (alarm: a counterexample);
   open        undecided (manual).
 Usage: stageC_stratum.py SID [--b2 F] [--pkl-dir DIR] [--out F] [--only SET[/LEAF]] [--jobs N] [--resume]
-       [--status window,zeta|deferred] [--mem-gb G]
+       [--status window,zeta|deferred] [--mem-gb G] [--task I --ntasks N] [--merge DIR]
+Job array (scripts/slurm_stageC_stratum.sbatch): --task I --ntasks N takes the leaves j = I (mod N) of the todo list
+sorted by (set, leaf); --merge DIR combines DIR/task_*.json (and the existing --out, if any) into --out, keeping a
+decided verdict (closed / zeta / SURVIVES) over 'open' for the same leaf.
 """
 import sys, os, json, pickle, time, argparse, multiprocessing as mp
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -36,6 +39,8 @@ ap.add_argument('--budget', type=int, default=20000); ap.add_argument('--big-bud
 ap.add_argument('--mem-gb', type=float, default=4.0)
 ap.add_argument('--status', default='window,zeta', help="B2 statuses to decide; 'deferred' leaves get the cover only")
 ap.add_argument('--step-seconds', type=float, default=1800); ap.add_argument('--big-seconds', type=float, default=14400)
+ap.add_argument('--task', type=int); ap.add_argument('--ntasks', type=int)
+ap.add_argument('--merge', help='directory of per-task json files to merge into --out')
 a = ap.parse_args()
 B2F = a.b2 or f'{ROOT}/results/stageB2_{a.sid}.json'
 PKL = a.pkl_dir or f'{ROOT}/results/stageB_{a.sid}'
@@ -158,9 +163,46 @@ def decide(item):
             'verdict': trail[-1]['verdict'], 'trail': trail, 'seconds': round(time.time() - t0)}
 
 
+RANK = {'SURVIVES': 3, 'zeta': 2, 'closed': 2, 'open': 0}
+
+
+def merge(d):
+    files = sorted(f'{d}/{f}' for f in os.listdir(d) if f.startswith('task_') and f.endswith('.json'))
+    if os.path.exists(OUT):
+        files.insert(0, OUT)
+    res = {}
+    for f in files:
+        for x in json.load(open(f))['leaves']:
+            key = (x['set'], x['leaf']); old = res.get(key)
+            if old is None or RANK.get(x['verdict'], 1) > RANK.get(old['verdict'], 1) or \
+                    (x['verdict'] == old['verdict'] == 'open' and x['seconds'] > old['seconds']):
+                res[key] = x
+    return res, len(files)
+
+
+def todo_list(B2):
+    todo = [(s['set'], r) for s in B2['sets'] for r in s.get('flagged', []) if r['status'] in a.status.split(',')]
+    return sorted(todo, key=lambda it: (it[0], it[1]['leaf']))
+
+
 if __name__ == '__main__':
     B2 = json.load(open(B2F))
-    todo = [(s['set'], r) for s in B2['sets'] for r in s.get('flagged', []) if r['status'] in a.status.split(',')]
+    todo = todo_list(B2)
+    if a.merge:
+        res, nf = merge(a.merge)
+        want = {(k, r['leaf']) for k, r in todo}
+        missing = sorted(want - set(res))
+        rows = sorted(res.values(), key=lambda x: (x['set'], x['leaf']))
+        tot = {}
+        for x in rows:
+            tot[x['verdict']] = tot.get(x['verdict'], 0) + 1
+        json.dump({'stratum': a.sid, 'b2': os.path.relpath(B2F, ROOT), 'totals': tot, 'leaves': rows},
+                  open(OUT, 'w'), indent=1, default=str)
+        print(f'merged {nf} files -> {OUT}: {len(rows)} leaves, totals {tot}; '
+              f'{len(missing)} of {len(want)} {a.status} leaves missing {missing[:20]}', flush=True)
+        sys.exit(0)
+    if a.task is not None:
+        todo = todo[a.task::a.ntasks]
     if a.only:
         ks = a.only.split('/')
         todo = [(k, r) for k, r in todo if k == int(ks[0]) and (len(ks) == 1 or r['leaf'] == int(ks[1]))]
