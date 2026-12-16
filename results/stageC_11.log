@@ -1,0 +1,15 @@
+stage C, stratum 11: 92 flagged leaves to decide (0 done)
+200/4 dim 3 zeta: zeta via points [23s]  totals {'zeta': 1}
+200/6 dim 3 zeta: zeta via points [23s]  totals {'zeta': 2}
+201/65 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 1}
+201/69 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 2}
+202/40 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 3}
+202/42 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 4}
+203/141 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 5}
+203/146 dim 3 zeta: closed via points [1s]  totals {'zeta': 2, 'closed': 6}
+209/58 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 7}
+209/60 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 8}
+209/62 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 9}
+209/63 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 10}
+209/602 dim 3 window: closed via cover(20000) [3s]  totals {'zeta': 2, 'closed': 11}
+209/604 dim 3 window: closed via cover(20000) [1s]  totals {'zeta': 2, 'closed': 12}
