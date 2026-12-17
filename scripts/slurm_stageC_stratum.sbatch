@@ -17,6 +17,9 @@
 # Window leaves of the msolve B2 pass (scripts/slurm_stageB2m_stratum.sbatch): STATUS=window,zeta
 #   B2=results/stageB2m_<SID>.json; the output directory is then results/stageC_<SID>_window_zeta (merge with
 #   --status window,zeta --b2 results/stageB2m_<SID>.json --merge results/stageC_<SID>_window_zeta --out results/stageC_<SID>_m.json).
+# A second round after more B2 leaves arrive: SKIP=<merged Stage C json of the first round> leaves its decided
+#   leaves out before the task split (otherwise the round-robin split shifts and tasks redo them), and use a new
+#   directory with ROUND=2 (results/stageC_<SID>_<STATUS>_r2); merge with --out the same json to fold both rounds.
 #SBATCH --partition=ffa
 #SBATCH --mem=6G
 #SBATCH --time=12:00:00
@@ -25,10 +28,10 @@
 SID=${SID:-11}
 STATUS=${STATUS:-deferred}
 NT=${NTASKS:-$SLURM_ARRAY_TASK_COUNT}
-DIR=results/stageC_${SID}_${STATUS//,/_}
+DIR=results/stageC_${SID}_${STATUS//,/_}${ROUND:+_r$ROUND}
 mkdir -p $DIR
 OUT=$(printf '%s/task_%04d.json' $DIR $SLURM_ARRAY_TASK_ID)
 B2=${B2:-results/stageB2_${SID}.json}
 python3 -u scripts/stageC_stratum.py $SID --b2 $B2 --status $STATUS --task $SLURM_ARRAY_TASK_ID --ntasks $NT --jobs 1 \
-    --resume --out $OUT --budget ${BUDGET:-20000} --step-seconds 1800 \
+    --resume --out $OUT ${SKIP:+--skip $SKIP} --budget ${BUDGET:-20000} --step-seconds 1800 \
     --big-budget ${BIG:-2000000} --big-seconds ${BIGSEC:-36000} --mem-gb 4

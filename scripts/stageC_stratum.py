@@ -41,6 +41,8 @@ ap.add_argument('--status', default='window,zeta', help="B2 statuses to decide; 
 ap.add_argument('--step-seconds', type=float, default=1800); ap.add_argument('--big-seconds', type=float, default=14400)
 ap.add_argument('--task', type=int); ap.add_argument('--ntasks', type=int)
 ap.add_argument('--merge', help='directory of per-task json files to merge into --out')
+ap.add_argument('--skip', help='a Stage C json (e.g. a merge of an earlier round): its decided leaves are left out '
+                               'before the task split')
 a = ap.parse_args()
 B2F = a.b2 or f'{ROOT}/results/stageB2_{a.sid}.json'
 PKL = a.pkl_dir or f'{ROOT}/results/stageB_{a.sid}'
@@ -201,6 +203,9 @@ if __name__ == '__main__':
         print(f'merged {nf} files -> {OUT}: {len(rows)} leaves, totals {tot}; '
               f'{len(missing)} of {len(want)} {a.status} leaves missing {missing[:20]}', flush=True)
         sys.exit(0)
+    if a.skip:
+        dec = {(x['set'], x['leaf']) for x in json.load(open(a.skip))['leaves'] if x['verdict'] in ('closed', 'zeta')}
+        todo = [it for it in todo if (it[0], it[1]['leaf']) not in dec]
     if a.task is not None:
         todo = todo[a.task::a.ntasks]
     if a.only:
