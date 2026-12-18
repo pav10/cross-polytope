@@ -54,8 +54,9 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
 docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
+docs/STRATEGY_REVIEW.md   18 Dec 2026 whole-strategy review (engine triage, certification gap, route ranking)
 scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
-scripts/mas/          prototypes of the 18 Dec tracks: rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
+scripts/mas/          prototypes of the 18 Dec tracks (strategy_review/: the whole-strategy review, stratum 8 in frontA/verA/verB): rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
                       heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
@@ -105,6 +106,14 @@ BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET 
 STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026).
 **12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
+
+**Whole-strategy review (18 Dec 2026, `docs/STRATEGY_REVIEW.md` — read §0 and §2 before any cluster run).**
+* Stratum 8 is excluded by a certified box B&B [P+C candidate, three exact checkers]; it is recorded once a gate is
+  in `verify/` and the normalisation proof is written. Then 11 strata remain.
+* Engine per stratum: box B&B for 8, 17, 9, 10 (and 14 if a ≤ 100 CPU-h experiment says so); certified pipeline
+  for 0, 2, 3, 5, 11 (ζ frames, zero margin) and 1, 4 (degenerate relaxations, DEAD_ENDS A18).
+* No search output is yet a proof: B1 must emit exact Farkas checks on the fly (the stratum-11 float run becomes
+  the known answer for a certified rerun). Do not launch more float-only proof runs.
 
 **Stratum 11 (ζ's)** is now a search problem of cluster size:
 * **Conjecture 11.A is false.** An exact frame of det 115/144 satisfies the 7-point and cube constraints; its short
@@ -160,7 +169,8 @@ yet certified (THEORY_REVIEW §4).
   under the 27 vectors and run a pilot sub-box.
 * Conjectures 14.R and 9.R (docs/HEAVY_STRATA.md): finite vector relaxations that would delete strata 14 (≈ 90 % of
   the remaining B1 estimate) and 9. The engine of STRATUM15_BB may prove them if the row faces can be fixed.
-* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally; D₅ ≤ 0.40575).
+* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally); D₅ ≤ 781/2000 and
+  D₆ ≤ 1591/9604 by Cools–Govaert circulants, strict local minima [P+C] (STRATEGY_REVIEW §4).
 
 The original full B1 on ζ's S (G6, 46 leaves, incomplete) is superseded by G6S; its cluster job
 (`scripts/slurm_stageB_zeta.sbatch`) is no longer needed.

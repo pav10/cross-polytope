@@ -8,6 +8,12 @@ index p, Λ = ΓX admissible (‖v‖₁ ≥ 2 on Λ∖0), det Λ = |det X|/p, D
 
 ## 0. Summary
 
+> **Superseded bound (18 Dec 2026, STRATEGY_REVIEW §4).** The Cools–Govaert circulant circ(−1,−4,4,5,6) gives
+> **D₅ ≤ 781/2000 = 0.3905** [P+C], 3.8 % below the 0.4057546 below. It is a strict local minimum: 25 contact
+> pairs, contact rank 25 = n², exact positive multipliers; its max-det index is 3. circ(−3,−4,5,4,9,3) gives
+> D₆ ≤ 1591/9604 [P+C], a strict local minimum by an exact second-order certificate. Scripts:
+> `scripts/mas/strategy_review/{frontD,verD}/`. The block rule at the new threshold leaves 700 strata (213 excluded).
+
 * Almost every structural lemma of the n = 4 campaign is dimension-free (§1). The determinant *bounds* split
   into two kinds:
   * the **arithmetic/inductive** ones keep their strength: forced-shell blocks with the lower-dimensional optima

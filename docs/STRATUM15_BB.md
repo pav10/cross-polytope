@@ -217,7 +217,7 @@ Knuth estimates (11 vectors, 200 probes; heavy-tailed):
 
 At about 300–600 nodes/s per core (4 096 vertices plus one LP per node) that is roughly 1–15 CPU-hours per pattern,
 so cluster-sized but small: 3 patterns as a job array, plus the exact check. With 27 vectors: §5.1.
-The margin is larger than in stratum 15: the best frame known has det ≈ 0.945, so |det X| ≈ 5.67 against 4.86.
+The margin is larger than in stratum 15: the best frame known has det ≈ 0.945, so |det X| ≈ 5.67 against 4.86. *(Correction, STRATEGY_REVIEW §1.2: descent with 41 vectors of norm ≤ 2 finds relaxed det 15/16 = 0.9375, attained by an exact admissible lattice; the margin is 15.7 %.)*
 
 ### 5.1 Measurements (27 vectors of norm ≤ 2; 150 Knuth probes each; heavy-tailed)
 | pattern | mean | median | max probe |
@@ -280,7 +280,7 @@ An independent verifier agent tried to refute every claim above, with its own co
 original scratch locations; the scripts that matter were copied to `scripts/mas/` and `scripts/stratum15_bb/`).
 Where it disagrees, its correction is authoritative and has been applied in the text where marked.
 
-**Overall.** Theorem 15 survived every attack: all 317 775 leaves pass an independent exact re-check. Stratum 15 can be recorded as excluded [P+C], conditional only on the STRATUM15 §1/§4d set-up, which is [P] in the repo. I re-derived that set-up and found no hole.
+**Overall.** Theorem 15 survived every attack: all 318 275 leaves pass an independent exact re-check. Stratum 15 can be recorded as excluded [P+C], conditional only on the STRATUM15 §1/§4d set-up, which is [P] in the repo. I re-derived that set-up and found no hole.
 
 What I checked independently (own code in scratch:adv1517/, summary in scratch:adv-core15-17.md):
 - **Gamma and vectors.** I rebuilt Gamma from data/strata.json id 15 with the relabelling (3,1,2,4)->(1,2,3,4). It matches. All 9 core vectors and all 39 axis vectors lie in Gamma. Dropping vectors is only a relaxation, so a smaller list is always sound.
@@ -315,7 +315,7 @@ Before recording in STATUS: port bbcert15.py / cert15axis.py / bbcertgen.py, plu
 - a y >= 0 combination of valid inequalities gives a valid lower bound.
 
 **Independent exact replay** (adv1517/indep.py: own X(v), own Bareiss det, own rows, own Gamma membership test):
-- every one of the 317 775 leaves passes, 0 failures;
+- every one of the 318 275 leaves passes, 0 failures;
 - an independent cover replay plus an exact volume sum gives True for all 5 roots;
 - negative control: the leaves containing 544/625 pass at TH = 4.86 and fail at TH = 5.3.
 

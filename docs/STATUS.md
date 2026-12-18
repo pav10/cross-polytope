@@ -64,11 +64,37 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
+scripts in `scripts/mas/strategy_review/`).
+* **Stratum 8 excluded [P+C candidate].** Every admissible realization has |det X| > 81/25, i.e. det Λ > 81/100 > D*.
+  Certified box B&B, 112 cases × 4 parameters (disjoint supports forced by the unit shell), the 52 vectors of Γ₈ of
+  norm ≤ 2. Three exact checkers agree: the repo's Farkas checker (38 618 leaves, 0 failures, cover 112/112), a third
+  independent checker on all leaves, and an LP-free integer checker on dyadic boxes (867 516 nodes, 33 s; rerun from
+  the repo copy `scripts/mas/strategy_review/verB/s8ind.py`). Negative control at 17/5 > 4·68/81: 8 cases stay
+  open, as they must. **Not yet counted as excluded**: it needs the written normalisation proof and a gate in
+  `verify/`; then 11 strata remain (0, 1, 2, 3, 4, 5, 9, 10, 11, 14, 17). Excluding 8 does not change stratum 11's
+  1 469 Stage-A sets.
+* **Triage [P+C]/[Num].** A realization-wide bound cannot exist for strata 0, 2, 3, 5, 11 (they contain frames of
+  Λ_ζ: 831/80/24/9/1 of its 945) [P+C]; the fixed-list relaxation degenerates on stratum 1 (exact singular frame
+  satisfying every Γ₁ vector of norm ≤ 7/2) and needs norm ≤ 5/2 on stratum 10 (exact frame of det 115/144
+  satisfying all vectors of norm ≤ 9/4) [P+C, DEAD_ENDS A18]. Strata 17, 9, 10 are box-B&B candidates [Num]; 14 is
+  undecided between engines.
+* **Certification gap.** No search output is yet part of a proof. B1 stores leaves, not dead nodes, so the
+  stratum-11 B1 must be rerun with on-the-fly exact Farkas checks to become [P+C]. `cp4/lp.py` maps a non-optimal
+  solver status to "infeasible"; this must not count as a rejection in a certified run.
+* **Local facts at ζ.** The closed cell of ζ is a tetrahedron with vertices (z,u,v) = (½,±½,0), (⅔,0,±⅔) and
+  |det| 53/64, 70/81; every lattice in it is admissible with contact set exactly S [P+C].
+* **Higher dimensions.** The Cools–Govaert circulant circ(−1,−4,4,5,6) gives **D₅ ≤ 781/2000 = 0.3905** [P+C], a
+  strict local minimum (25 pairs, contact rank 25, positive exact multipliers); circ(−3,−4,5,4,9,3) gives
+  D₆ ≤ 1591/9604, a strict local minimum by an exact second-order certificate [P+C]. The lattices are
+  Cools–Govaert's; the certificates are new.
+* Errata fixed: stratum-15 leaf total 318 275 (was 317 775); `cp4.lattice.B_of_z` now exact on integer entries.
+
 **Multi-agent theory pass, 18 December 2026 (five tracks, each adversarially verified).** Summary; the details,
 the verdicts and the scripts are in the docs named.
 * **Stratum 15 excluded [P+C]** (STRATUM15 §6, `docs/STRATUM15_BB.md`, `scripts/stratum15_bb/`). Every admissible
   realization has det Λ > 81/100 > D*. The proof is a certified box branch-and-bound over the five 8-parameter
-  cases of STRATUM15 §4d: 317 775 leaves, every one checked in exact arithmetic by two independent checkers,
+  cases of STRATUM15 §4d: 318 275 leaves, every one checked in exact arithmetic by two independent checkers,
   and the cover replayed exactly. **27 of 39 strata are excluded; 12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17.**
   `cp4.strata.EXCLUDED` does not yet contain 15. Adding it would make the frame-swap rule (A6) cut swaps into stratum
   15, and that changes the Stage-A set counts the gates check (G4: 1 469 sets for stratum 11) and the cluster runs
