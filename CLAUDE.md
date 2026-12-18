@@ -55,6 +55,7 @@ results/              outputs + logs of runs
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
+                      verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests) - all in G9
 ```
 
@@ -136,7 +137,8 @@ yet certified (THEORY_REVIEW §4).
 * Stage C for the 12 048 pending dim 4–6 leaves (msolve, or the cover); exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
-* Theory: stratum 17 (COMMON_FACET §6.3) and the fiber-offset argument for strata 1, 8, 9, 10, 15.
+* Theory: stratum 15 (docs/STRATUM15.md: axis case done, candidate minimum 544/625; general case open),
+  stratum 17 (COMMON_FACET §6.3) and the fiber-offset argument for strata 1, 8, 9, 10, 15.
 
 The original full B1 on ζ's S (G6, 46 leaves, incomplete) is superseded by G6S; its cluster job
 (`scripts/slurm_stageB_zeta.sbatch`) is no longer needed.

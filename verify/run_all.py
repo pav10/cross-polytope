@@ -129,6 +129,7 @@ def g9():
                         ('verify/verify_coordinate_sections.py', 'COORDINATE SECTIONS PASS'),
                         ('verify/verify_frame_swap.py', 'FRAME SWAP PASS'),
                         ('verify/verify_stratum11.py', 'STRATUM11 PASS'),
+                        ('verify/verify_stratum15.py', 'STRATUM15 PASS'),
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])

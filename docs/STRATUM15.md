@@ -1,0 +1,139 @@
+# Stratum 15: common facet plus a disjoint pair
+
+18 December 2026. §§1–3 are proved [P] (finite facts checked exactly by `verify/verify_stratum15.py`, gate G9);
+§4 is numerical [Num]; §5 is the plan. Conventions as in `THEORY_REVIEW.md` and `COMMON_FACET.md`: Γ ⊇ ℤ⁴ of
+index p, frame rows X_i of ℓ¹ norm 2, Λ = ΓX admissible (nonzero vectors of ℓ¹ norm ≥ 2). Nothing here uses
+local optimality or the max-det property of the frame, so every bound covers every admissible realization.
+
+**Status.** The axis case is settled: det ≥ 8/9, and this is attained [P+C]. The general case is open. An exact
+admissible lattice of the stratum has det 544/625 = 0.8704 [P+C] (§4b), and numerically this is the stratum's
+infimum [Num]. It is 7.7 % above D*.
+
+## 1. Set-up [P]
+
+`data/strata.json` gives p = 6 and Γ = ℤ⁴ + ℤ(0,0,½,½) + ℤ(⅓,⅓,0,⅓). Relabel the frame coordinates
+(3,1,2,4) → (1,2,3,4), which is a signed permutation of frame coordinates (STATUS §0). Then
+
+    Γ = ℤ⁴ + ℤ(0,⅓,⅓,⅓) + ℤ(½,0,0,½),
+
+which is stratum 17's group with its order-2 generator (½,0,½,½) replaced by (½,0,0,½). Both c₁ ↦ −c₁ and the
+swap c₂ ↔ c₃ preserve Γ. So X₁ ↦ −X₁ and X₂ ↔ X₃ are frame symmetries. Row 4 is special.
+
+*Unit shell.* The vectors of frame norm 1 other than ±eᵢ are (0,⅓,⅓,⅓) and (½,0,0,±½). By the forced-shell
+lemma (THEORY_REVIEW §2, equality in the triangle inequality):
+* rows 2, 3, 4 lie on one closed facet (COMMON_FACET §1). After ambient sign changes,
+  **X₂, X₃, X₄ ≥ 0 entrywise, each with coordinate sum 2**;
+* ‖X₁ ± X₄‖₁ = 4 for both signs, so **X₁ and X₄ have disjoint supports**. Write S₄ = supp X₄; then x := X₁
+  vanishes on S₄.
+
+Put Pᵣ = Xᵣ (r = 2, 3, 4) and Q = P₂ + P₃. Then det Λ = |det X|/6, and the target 81/100 is |det X| ≥ 4.86.
+
+## 2. Short vectors and their per-coordinate form [P]
+
+Vectors of Γ of frame norm ≤ 2, up to sign and without ±eᵢ. The cancellation budget is 2‖c‖₁ − 2 (COMMON_FACET §2).
+
+| norm | budget | count | vectors |
+|---|---|---|---|
+| 1 | 0 | 3 | (0,⅓,⅓,⅓), (½,0,0,±½) |
+| 4/3 | ⅔ | 5 | **A_ε = (ε½, ⅓, ⅓, −⅙)**, ε = ±1; **D_r** = ⅓·(sum of the other two facet rows) − ⅔·row r |
+| 5/3 | 4/3 | 7 | (0,⅓,−⅔,−⅔), (0,⅔,−⅓,⅔), (0,⅔,⅔,−⅓); (½,−⅔,⅓,−⅙), (½,⅔,−⅓,⅙), (½,−⅓,⅔,⅙), (½,⅓,−⅔,−⅙) |
+| 2 | 2 | 38 | c₁ = 0: 13; c₁ = ½: 14; c₁ = 1: 8; c₁ = 3/2: 2; c₁ = 2: 1 |
+
+*Near-shell vectors A_ε.* 6A_εX = 3εx + 2Q − P₄. Admissibility, in the per-coordinate form of COMMON_FACET §3c,
+reads Σ_k min(Pos_k, Neg_k) ≤ 2. Since x = 0 on S₄, the cost at k is
+* min(2Q_k, P₄(k)) for k ∈ S₄;
+* min(2Q_k, 3|x_k|) for k ∉ S₄ with εx_k < 0;
+* 0 otherwise.
+
+So
+
+    (A_ε)   Σ_{k∈S₄} min(2Q_k, P₄(k)) + Σ_{k: εx_k<0} min(2Q_k, 3|x_k|) ≤ 2.                      (1)
+
+Adding the two signs gives **2Σ_{S₄} min(2Q, P₄) + Σ_k min(2Q_k, 3|x_k|) ≤ 4**. Since Σ_k 3|x_k| = 6, this means
+**Σ_k (3|x_k| − 2Q_k)⁺ ≥ 2**: X₁ must put weight where rows 2 and 3 are light. This is the analogue of
+COMMON_FACET's column sums (Lemma 17.1).
+
+*Row vectors D_r.* 3D_rX = P_a + P_b − 2P_r ({a,b,r} = {2,3,4}) gives Σ_k min(P_a(k) + P_b(k), 2P_r(k)) ≤ 1.
+Hence every pair of facet rows has overlap Σ_k min(P_a(k), P_b(k)) ≤ 1. Stratum 30 had ½.
+
+## 3. The axis case: det ≥ 8/9, sharp [P] / [P+C]
+
+Suppose X₂, X₃, X₄ are axis rows 2e_{k₂}, 2e_{k₃}, 2e_{k₄}; they are positive by §1. Let t be the fourth
+coordinate, y_r = x(k_r) and ξ = x_t. Then y₄ = 0 by disjointness, |y₂| + |y₃| + |ξ| = 2, and
+|det X| = 8|ξ|. Put u = y₂/2, v = y₃/2 ∈ [−1, 1]. Then
+
+    A_εX = (εu + ⅔, εv + ⅔, −⅓, εξ/2)   on (k₂, k₃, k₄, t).
+
+Its norm is ≥ 2 iff |εu + ⅔| + |εv + ⅔| ≥ ⅔ + |u| + |v|, using |ξ|/2 = 1 − |u| − |v|.
+* If u, v ≥ 0 (or both ≤ 0), the A_ε with ε = −1 (resp. +1) gives |⅔ − |u|| + |⅔ − |v|| ≥ ⅔ + |u| + |v|.
+  This forces |u| + |v| ≤ ⅓ when both are ≤ ⅔, and is impossible otherwise.
+* If u ≥ 0 ≥ v = −s (the reverse is symmetric), A₊ reads (u + ⅔) + |⅔ − s| ≥ ⅔ + u + s, i.e. s ≤ ⅓, and A₋ reads
+  |⅔ − u| + (s + ⅔) ≥ ⅔ + u + s, i.e. u ≤ ⅓. So u + s ≤ ⅔.
+
+So |y₂| + |y₃| ≤ 4/3 and |ξ| ≥ ⅔. **In the axis case |det X| ≥ 16/3, i.e. det Λ ≥ 8/9.** Equality holds at
+X₁ = (⅔, −⅔, 0, ±⅔), X₂ = 2e₁, X₃ = 2e₂, X₄ = 2e₃. That lattice is admissible, with λ₁ = 2, 16 minimal pairs
+and det 8/9, by the exact short-vector test [P+C]. Only the two vectors A_ε are used. (The verifier also
+rechecks |y₂| + |y₃| ≤ 4/3 on an exact grid.)
+
+Corollary 2 of COORDINATE_SECTIONS covers the sub-case with X₁ and X₄ both axis rows, det ≥ 1. Here, though,
+it is the facet rows that are axis rows.
+
+## 4. Numerics [Num]
+
+*Full admissibility* (`scripts/probe_stratum15.py`, original labelling, Nelder–Mead with λ₁ penalty): best
+det 0.960 after a few restarts.
+
+*Relaxed searches* (`scripts/probe_stratum15_relax.py BOUND`). These impose only ‖cX‖₁ ≥ 2 for the c with
+‖c‖₁ ≤ BOUND, together with the facet signs. In each case the true λ₁ of the minimiser was checked afterwards.
+
+| BOUND | vectors | best relaxed det | true λ₁ of the minimiser |
+|---|---|---|---|
+| 4/3, 3/2 | 8 | 0.40 | 0.70 (degenerate frame) |
+| 5/3 | 15 | **0.885** | 2.000 (admissible) |
+| 2 | 53 | 0.9065 | 2.000 (admissible) |
+
+So vectors of norm 5/3 are needed, and they appear to suffice. The best frame, det 0.885:
+
+    X₁ ≈ (1.568, −0.432, 0, 0),  X₂ ≈ (0.051, 0.070, 1.872, 0.007),
+    X₃ ≈ (0.542, 1.018, 0.311, 0.128),  X₄ ≈ (0, 0, 0.432, 1.568).
+
+X₁ and X₄ mirror each other on disjoint supports. X₂ is near an axis row, and X₃ is split between X₁'s two
+coordinates. As in stratum 17, the low configurations are not near-axis: one facet row splits, and that is
+what takes the minimum below the axis value 8/9.
+
+### 4b. The exact candidate 544/625 [P+C]
+
+The 0.885 frame has 9 tight pairs plus 3 within 3·10⁻⁴ of 2. Imposing those 12 contacts, the zero pattern and
+the facet signs leaves a 3-parameter affine family. Det has no real critical point on it (the two critical
+points are complex, value −14/27 ± 8√2 i/27). Minimising det on the family under full λ₁ (Nelder–Mead) runs to
+the boundary X₂₁ = X₂₄ = 0, at the rational frame
+
+    X₁ = (8/5, −2/5, 0, 0),  X₂ = (0, 1/5, 9/5, 0),  X₃ = (3/5, 1, 1/5, 1/5),  X₄ = (0, 0, 2/5, 8/5).
+
+Exactly (`verify/verify_stratum15.py`, by `exact_short_vectors`):
+* Λ = ΓX is admissible, λ₁ = 2, with **14 minimal pairs**: the 4 frame rows; the 3 norm-1 shell vectors
+  (½,0,0,±½) and (0,⅓,⅓,⅓); 5 vectors of norm 4/3: (½,⅓,⅓,−⅙), (−½,⅓,⅓,−⅙), (0,−⅓,⅔,−⅓), (0,⅔,−⅓,−⅓)
+  and (0,⅓,⅓,−⅔); 1 vector of norm 5/3, (½,⅓,−⅔,−⅙); and 1 of norm 2, (−½,0,1,−½);
+* det Λ = |det X|/6 = **544/625 = 0.8704**;
+* every quadruple of minimal vectors has |det| ≤ 1 in frame coordinates, so X is a max-det frame and Λ lies in
+  stratum 15.
+
+So inf(stratum 15) ≤ 544/625. With 14 pairs it is plausibly a vertex, i.e. the true minimum [Num, not proved].
+
+## 5. Plan
+
+The programme of COMMON_FACET §3c / §4:
+
+1. **Structure** [P]. From (1) and the norm-5/3 vectors, show that each facet row has a main coordinate with
+   entry > ½, on distinct coordinates, and bound X₁ on them. Then bound the leaks. The column-sum form
+   Σ(3|x| − 2Q)⁺ ≥ 2 and the S₄/S₁ disjointness should replace stratum 30's "X₁ small on row coordinates".
+2. **Exact-structure MILP** [Num] over the norm-≤5/3 vectors, as for stratum 17. Its purpose is to find the
+   extremal leak patterns and to confirm 544/625 as the minimum. Its 14 contacts (§4b) are the target structure.
+3. **Linearization and the determinant lemma**: the analogue of the Lemma in COMMON_FACET §3b, with failure
+   branches certified exactly, aiming at |det X| ≥ 4.86. The margin is ≈ 7.7 % (0.8704 vs 0.8082), less than
+   stratum 30's but more than stratum 17's.
+4. If (3) is hard, use the max-det frame condition. Every 4 independent minimal vectors have |det| ≤ |det X|.
+   It excludes degenerate frames, which the relaxed searches (BOUND ≤ 3/2) exploit.
+
+Stratum 17 (COMMON_FACET §4) shares the group's order-3 part and the facet. A structure lemma proved here should
+transfer, which would settle both strata with one programme.
