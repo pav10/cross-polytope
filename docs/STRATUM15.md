@@ -179,6 +179,58 @@ Two remarks:
 
 Proposition 4.1 is local. Whether 544/625 is the global minimum of the stratum is open.
 
+## 4d. Towards the global bound: case split and a determinant expansion
+
+**Case split [P].** X₁ and X₄ have disjoint supports (§1), so |S₄| ∈ {1, 2, 3}:
+* |S₄| = 3: X₁ = ±2e_t is an axis row (WLOG X₁ = 2e₁, by c₁ ↦ −c₁ and a coordinate permutation). Then
+  |det X| = 2·det M, where M is the 3×3 block of rows 2–4 on S₄;
+* |S₄| = 1: X₄ = 2e_m is an axis row;
+* |S₄| = 2: X₁ and X₄ live on complementary coordinate pairs, say {1,2} and {3,4}. This is the core case, and it
+  contains the candidate 544/625.
+
+In both axis cases the coordinate section of the axis row is 2ℤe (its Γ-coefficients are forced as in
+COORDINATE_SECTIONS §1). So they are exactly the "one axis row" fiber-offset problems named in COORDINATE_SECTIONS
+§6. In the core case, ‖(u, v)‖₁ = max(|u + v|, |u − v|) on each pair turns the ℓ¹ norm into ℓ∞ ⊕₁ ℓ∞ in rotated
+coordinates (s, r | s′, r′). In those coordinates X₁ = (s_x, r_x | 0, 0) with max(|s_x|, |r_x|) = 2,
+X₄ = (0, 0 | 2, r₄), and the facet rows satisfy s + s′ = 2, |r| ≤ s, |r′| ≤ s′.
+
+**Margins per case [Num]** (Nelder–Mead with all constraints of norm ≤ 2, 25–50 restarts, λ₁ checked):
+
+| case | best det found | admissible | margin over D* |
+|---|---|---|---|
+| X₁ axis (|S₄| = 3) | 0.930 | yes | 15 % |
+| X₄ axis (|S₄| = 1) | 0.889 (= 8/9, the §3 axis frame) | yes | 10 % |
+| core (|S₄| = 2) | 544/625 = 0.8704 (§4b–4c) | yes | 7.7 % |
+
+**Laplacian expansion [P].** Let M be any nonnegative 3×3 matrix with row sums s_i, and choose any diagonal
+(a permutation). Write d_i for the diagonal entries, e_ij ≥ 0 for the others, and ℓ_i = s_i − d_i for the leaks.
+Then M = diag(s) − ℒ, where ℒ has zero row sums and off-diagonal entries −e_ij. Expanding det(diag(s) − ℒ) over
+principal minors,
+
+    det M = s₂s₃s₄ − Σ_i ℓ_i ∏_{j≠i} s_j + Σ_i s_i (ℓ_jℓ_k − e_jk e_kj),     {i, j, k} = {2, 3, 4},       (3)
+
+with det ℒ = 0. Each bracket is ≥ 0, since ℓ_j ≥ e_jk and ℓ_k ≥ e_kj. So
+det M ≥ s₂s₃s₄ − Σ_i ℓ_i ∏_{j≠i} s_j. This is the identity behind COMMON_FACET §3b(b), for unequal row sums.
+
+[Num] In the X₁-axis case the first-order bound alone is **not** enough. Its minimum over the case, with the
+best diagonal, is ≈ 0.78 (as det Λ, i.e. 2·bound/6), against a true det ≈ 0.93 at the same frame. So a proof must
+keep the second-order terms of (3), or bound the leaks more tightly than the overlap constraints do.
+
+**What a hand proof of the X₁-axis case needs.** Constraints, in the case's own coordinates
+(p = P₂(1), q = P₃(1)):
+* A₋ gives 2(p + q) + Σ_{k≥2} min(2Q_k, P₄(k)) ≤ 2;
+* the D_r give O₂₄ + O₃₄ ≤ 1, O₂₃ + O₂₄ ≤ 1 − min(q, 2p) and O₂₃ + O₃₄ ≤ 1 − min(p, 2q), where O_ab is the
+  overlap on {2,3,4};
+* α_± and β_± (§2b (2)) give the remaining coupling.
+
+The steps are:
+1. a main-coordinate lemma: distinct main coordinates for P₂, P₃, P₄ on {2,3,4};
+2. a leak budget from these inequalities;
+3. (3) with its second-order terms.
+
+At the best frame found the rows are (0.04, 1.82, 0.14, 0.00), (0.59, 0.24, 1.02, 0.16) and (0, 0.39, 0.03, 1.58).
+P₃ loses 0.59 to X₁'s coordinate, and the leaks onto the other rows' main coordinates are 0.14–0.39.
+
 ## 5. Plan
 
 The programme of COMMON_FACET §3c / §4:
