@@ -1,0 +1,3 @@
+x41 vectors 39 all in Gamma; norms<= 2
+leaves 83293
+COVER {'vol_ok': True, 'inside': True, 'used': 83293, 'n': 83293} 3s

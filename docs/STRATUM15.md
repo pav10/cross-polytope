@@ -284,6 +284,10 @@ Full account: `docs/STRATUM15_BB.md` (§1–4); code `scripts/stratum15_bb/`; re
    X(v), its own determinant, its own relaxation rows and its own Γ membership (from `data/strata.json`), and
    replayed the cover with an exact volume sum (`scripts/stratum15_bb/indep15.py`).
 
+*Reproduced in the repository* (18 Dec 2026, `run_cert.sh`, 26 min on 4 cores): identical leaf counts for all 5 cases.
+Both exact checkers report 0 failures on all 317 775 leaves, and both cover replays pass, the independent one with an
+exact volume sum. Logs: `results/stratum15_bb/*.log`.
+
 *What it does not use:* local optimality, the max-det frame property, any vector of norm > 2.
 
 *Negative controls* [Num]:

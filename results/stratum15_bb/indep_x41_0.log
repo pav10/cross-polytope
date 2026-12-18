@@ -1,0 +1,3 @@
+x41 vectors 39 all in Gamma; norms<= 2
+leaves 83293
+SAMPLE x41 {'lpinf': 31102, 'vinf': 5332, 'lpdet': 4877, 'vdet': 336} failed 0 [] 242s
