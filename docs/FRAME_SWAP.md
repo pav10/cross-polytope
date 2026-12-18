@@ -58,15 +58,19 @@ The candidate is then
 | 3 | 2 | 48 | 8 | 0 | 28 (1, 2) |
 | 4 | 3 | 64 | 9 | 0 | 18 (5) |
 | 5 | 3 | 56 | 9 | 0 | 21 (4) |
-| 8 | 4 | 84 | 12 | 32 | 24 (9, 10) |
-| 9 | 4 | 82 | 10 | 18 | 32 (8, 10, 11) |
-| 10 | 4 | 74 | 10 | 22 | 16 (8, 9, 11) |
+| 8 | 4 | 84 | 12 | 32 | 24 (9, 10) — stratum 8 is now excluded (STRATUM8) |
+| 9 | 4 | 82 | 10 | 18 → 26 | 32 → 24 (10, 11) |
+| 10 | 4 | 74 | 10 | 22 → 26 | 16 → 12 (9, 11) |
 | 11 | 4 | 68 | 14 | 15 | 9 (9, 10) |
 | 14 | 5 | 72 | 16 | 18 | 0 |
 | 15 | 6 | 98 | 21 | 24 | 8 (17) |
 | 17 | 6 | 92 | 27 | 12 | 7 (15) |
 
 Stratum 0 (p = 1) is unaffected, since every swap stays in Γ = ℤ⁴.
+
+*Update, 19 Dec 2026.* With stratum 8 in `cp4.strata.EXCLUDED`, the 8 (stratum 9) and 4 (stratum 10) swaps into
+stratum 8 count as "into excluded" (arrows above; `verify/verify_frame_swap.py`). The Stage-A root exclusions do
+not change: rule (c) already removed them, since 8 precedes 9 and 10.
 
 **Stratum 11.** Its 68 candidates fall into 19 classes under the stabiliser (order 24). ζ's S uses 5 classes:
 the frame, A and B (5/4), C − X_r (3/2) and A − X_r, B − X_r (7/4), 15 vectors in all. Of the other 53:

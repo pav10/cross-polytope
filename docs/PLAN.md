@@ -2,7 +2,7 @@
 
 **Strategy review, 18 December 2026 (`docs/STRATEGY_REVIEW.md`; read §0 and §2 before launching any cluster run).**
 Keep the skeleton (frames → strata → per-stratum argument), but choose the engine per stratum:
-* certified realization-wide box B&B for **8** (done, [P+C] candidate), **17, 9, 10** (pilots first; stratum 10 with
+* certified realization-wide box B&B for **8** (done: excluded [P+C], docs/STRATUM8.md), **17, 9, 10** (pilots first; stratum 10 with
   the vectors of norm ≤ 5/2), and **14** only if a ≤ 100 CPU-h decision experiment forecasts ≤ 5·10³ CPU-h;
 * the contact-set pipeline, with certificates emitted on the fly, for **0, 2, 3, 5, 11** (ζ frames) and **1, 4**
   (degenerate relaxations). The finished float stratum-11 B1 is the known answer for its certified rerun.

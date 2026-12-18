@@ -56,6 +56,7 @@ results/              outputs + logs of runs
 docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
 docs/STRATEGY_REVIEW.md   18 Dec 2026 whole-strategy review (engine triage, certification gap, route ranking)
 scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
+scripts/stratum8_bb/  Theorem 8 certificate checkers: run_cert.sh (~10 min; the gate verify_stratum8.py is the third)
 scripts/mas/          prototypes of the 18 Dec tracks (strategy_review/: the whole-strategy review, stratum 8 in frontA/verA/verB): rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
                       heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
@@ -63,7 +64,7 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
-                      of Theorem 15) - all in G9
+                      of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s) - all in G9
 ```
 
 ## Commands
@@ -101,15 +102,14 @@ installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `m
   see DEAD_ENDS A1–A4 before using any of them).
 
 ## Where we are (18 Dec 2026)
-**Theory first:** 27 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
+**Theory first:** 28 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
 BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225),
-STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026).
-**12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
+STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026), STRATUM8 (8, same engine; 19 Dec).
+**11 remain: 0, 1, 2, 3, 4, 5, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
 
 **Whole-strategy review (18 Dec 2026, `docs/STRATEGY_REVIEW.md` — read §0 and §2 before any cluster run).**
-* Stratum 8 is excluded by a certified box B&B [P+C candidate, three exact checkers]; it is recorded once a gate is
-  in `verify/` and the normalisation proof is written. Then 11 strata remain.
+* **Stratum 8 is excluded** [P+C] (docs/STRATUM8.md; gate G9 `verify/verify_stratum8.py`; in `cp4.strata.EXCLUDED`).
 * Engine per stratum: box B&B for 8, 17, 9, 10 (and 14 if a ≤ 100 CPU-h experiment says so); certified pipeline
   for 0, 2, 3, 5, 11 (ζ frames, zero margin) and 1, 4 (degenerate relaxations, DEAD_ENDS A18).
 * No search output is yet a proof: B1 must emit exact Farkas checks on the fly (the stratum-11 float run becomes

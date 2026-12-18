@@ -61,7 +61,7 @@ constraints = the 52 vectors of Γ₈ of norm ≤ 2. Claim: |det X| > 81/25 on e
 | Negative control at TH = 17/5 (> 4·68/81) | A, verifier A, verifier B, synthesis | exactly 8 of 112 cases stay open, as they must |
 | Bound not vacuous: admissible stratum-8 lattice of det 68/81 | verifier A | exact, λ₁ = 2, 16 minimal pairs |
 
-Front B closed the same stratum independently in float with 56 cases (it also uses the swap c₃ ↔ c₄); the two case
+**Recorded 19 Dec 2026** (`docs/STRATUM8.md`, gate G9, `cp4.strata.EXCLUDED`). Front B closed the same stratum independently in float with 56 cases (it also uses the swap c₃ ↔ c₄); the two case
 lists are consistent. **Remaining before STATUS records it:** a written proof of the normalisation, the two checkers
 in `verify/` as a gate, 8 added to `cp4.strata.EXCLUDED`. Excluding 8 does not change the 1 469 stratum-11 Stage-A
 sets (8 precedes 11 in the frame-swap order; excluding 15 does change them) [verified in `frameswap.py`].

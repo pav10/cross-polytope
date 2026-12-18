@@ -62,8 +62,11 @@ def classify(sid):
     return out, sorted(targets)
 
 
+# Stratum 8 excluded (STRATUM8, 19 Dec 2026): its row is gone, and for 9 / 10 the swaps into 8 (8 resp. 4
+# candidates) moved from 'cross' to 'excluded' (was 9: (82, 10, 18, 32), 10: (74, 10, 22, 16)).  Stage-A root
+# exclusions are unchanged, since 8 precedes 9 and 10 in the canonical order.
 EXPECTED = {1: (58, 2, 0, 24), 2: (52, 4, 0, 20), 3: (48, 8, 0, 28), 4: (64, 9, 0, 18), 5: (56, 9, 0, 21),
-            8: (84, 12, 32, 24), 9: (82, 10, 18, 32), 10: (74, 10, 22, 16), 11: (68, 14, 15, 9),
+            9: (82, 10, 26, 24), 10: (74, 10, 26, 12), 11: (68, 14, 15, 9),
             14: (72, 16, 18, 0), 15: (98, 21, 24, 8), 17: (92, 27, 12, 7)}
 
 
