@@ -203,6 +203,36 @@ Everything in §§1-4 is dimension-free (n x n matrices, contacts on facets of t
   det-preserving facet-parallel shear along their exact faces; this "shear rigidity" is a necessary condition worth
   imposing in any n.
 
+
+## 8. Implementation in the pipeline (18 Dec 2026)
+
+* `src/cp4/rankone.py`:
+  - `flats(S, p)` returns the flats of the contact arrangement; compute it once per set.
+  - `rank_one_span(S, p, leaf, FL)` returns r and a basis of R in t-coordinates. Every generator is checked exactly
+    to lie in V.
+  - `reduced_ideal` builds I_L.
+  - `reduced_b2` returns 'empty' (msolve, then confirmed by an exact sympy grevlex basis [1]) or the msolve
+    eliminant.
+
+  msolve sometimes returns the unit ideal as the constant `[1]` rather than `[-1]`. Both count as empty, and both
+  go through the exact confirmation.
+* `scripts/stageB2_stratum.py <sid> --rankone`:
+  - It is a third pass after the sympy and msolve passes, over every leaf they left 'pending', 'deferred', 'window'
+    or 'zeta'.
+  - Statuses:
+    * 'flat-empty' [P+C];
+    * 'clear' / 'window' / 'zeta' with `reduced: true` [Num];
+    * 'r0': no rank-one direction, so the earlier verdict is carried as `prev_status`.
+  - Results go to `results/stageB2r_<sid>/`; `--merge` writes `results/stageB2r_<sid>.json`.
+  - Cluster: `scripts/slurm_stageB2r_stratum.sbatch`.
+  - Stage C reads the merged file (`--b2`). Its 'r0' rows are decided with their earlier verdict.
+* Gate G12 (`verify/verify_rankone.py` plus the pass on ζ's set 200, 2 s):
+  - ζ's set has r = 0 on all 9 leaves, and leaves 4 and 6 keep 'zeta'.
+  - Fixture `data/rankone_fixture.pkl` (six leaves of set 832): 4 'flat-empty', the eliminant (D − 6)(27D − 98),
+    and no window root.
+* Validation against the prototype on all 248 leaves of set 832: identical r and verdicts (214 'flat-empty',
+  34 'clear', 0 window), in 58 s. Stage C on the pass's output for set 200 returns ζ on leaves 4 and 6.
+
 ## 7. Adversarial verification (18 Dec 2026)
 
 An independent verifier agent tried to refute every claim above, with its own code (paths below are the

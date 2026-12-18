@@ -9,6 +9,9 @@ For each flagged leaf (B1 pickle in --pkl-dir), in this order, until one step de
   4. positive-dimensional ideal: for each rational flagged value v and sign, the fibre V(grad f, f - v):
      its points (zero-dimensional) or a cover restricted to the fibre's generators;
   5. cover again with --big-budget.
+--b2 may also be the reduced-B2 file results/stageB2r_<sid>.json (--rankone pass, docs/RANK_ONE.md): its 'r0' rows
+are decided with their earlier B2 verdict (prev_status/prev_values); its window/zeta rows carry roots of the reduced
+eliminant, which are critical values of det on the full family, so the same steps apply.
 Leaves B2 left 'deferred' (its elimination exceeded the memory/time cap) can be decided with --status deferred:
 steps 2 and 5 only; the cover does not need B2's eliminant (gradient and window tests are interval evaluations).
 Each step runs in a child process with --step-seconds and an address-space cap --mem-gb.  Verdicts per leaf:
@@ -183,7 +186,11 @@ def merge(d):
 
 
 def todo_list(B2):
-    todo = [(s['set'], r) for s in B2['sets'] for r in s.get('flagged', []) if r['status'] in a.status.split(',')]
+    def eff(r):        # --rankone rows: an 'r0' leaf (no rank-one direction) keeps its earlier B2 verdict
+        if r['status'] == 'r0':
+            return dict(r, status=r.get('prev_status'), values=r.get('prev_values', []))
+        return r
+    todo = [(s['set'], eff(r)) for s in B2['sets'] for r in s.get('flagged', []) if eff(r)['status'] in a.status.split(',')]
     return sorted(todo, key=lambda it: (it[0], it[1]['leaf']))
 
 

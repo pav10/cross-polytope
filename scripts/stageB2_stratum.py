@@ -6,6 +6,18 @@ Usage (from the campaign root):
   python3 scripts/stageB2_stratum.py <sid> --pkl F [F ...] [--out F] # single B1 outputs (gates)
   python3 scripts/stageB2_stratum.py <sid> --msolve [--task i --ntasks N]   # msolve pass over 'pending'/'deferred'
   python3 scripts/stageB2_stratum.py <sid> --msolve --merge         # -> results/stageB2m_<sid>.json
+  python3 scripts/stageB2_stratum.py <sid> --rankone [--task i --ntasks N]  # reduced B2 (docs/RANK_ONE.md Thm 4)
+  python3 scripts/stageB2_stratum.py <sid> --rankone --merge        # -> results/stageB2r_<sid>.json
+--rankone (docs/RANK_ONE.md Theorem 4 [P]): the leaves the earlier passes left 'pending', 'deferred', 'window' or
+'zeta' (sympy pass results/stageB2_<sid>/, msolve pass results/stageB2m_<sid>/ when present).  For each, R = span of
+the rank-one matrices in the leaf's direction space (cp4.rankone; every generator checked exactly to lie in V).
+  r = 0:  status 'r0' with the earlier verdict carried as prev_status/prev_values (if the leaf has no verdict yet,
+          e.g. an unfinished msolve set, the full msolve B2 is run and recorded in the same way);
+  r > 0:  the reduced ideal I_L on a (d - r)-slice; 'flat-empty' if I_L = (1) (msolve, confirmed by an exact sympy
+          grevlex basis [1]: [P+C]); otherwise its eliminant (msolve, [Num]) is classified exactly as below,
+          giving 'clear' / 'window' / 'zeta' with reduced=true.
+With --pkl, --rankone runs on every leaf that passes the eutaxy LP (r = 0 leaves get the ordinary B2).
+Stage C input after this pass: rows with status window/zeta, and 'r0' rows whose prev_status is window/zeta.
 --msolve (PLAN §3, [Num]: msolve's eliminant over Q is multi-modular, correct with high probability, no certificate;
 validated against sympy, gate G11): reads the per-set results results/stageB2_<sid>/set_*.json of the sympy pass,
 takes the leaves recorded there as 'pending' (dim > max_dim, past the eutaxy LP) or 'deferred' (sympy over its
@@ -38,6 +50,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 from cp4.exact import det as exact_det, rref
 from cp4.critical import critical_value_polynomial_any, fibre_point_count
 from cp4.msolve_backend import critical_value_polynomial_msolve
+from cp4.rankone import flats, rank_one_span, reduced_b2
 import subprocess
 from cp4.faces import leaf_cell, eutaxy_residual, EUTAXY_TOL
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -54,6 +67,7 @@ ap.add_argument('--no-eutaxy2', action='store_true')
 ap.add_argument('--leaf-mem-gb', type=float, default=3.0)
 ap.add_argument('--leaf-seconds', type=float, default=1800.0)
 ap.add_argument('--msolve', action='store_true', help="msolve pass over the 'pending'/'deferred' leaves")
+ap.add_argument('--rankone', action='store_true', help='reduced B2 (RANK_ONE Thm 4) over the open leaves')
 a = ap.parse_args()
 p = json.load(open(os.path.join(root, 'data', 'strata.json')))[a.sid]['p']
 D = sp.Symbol('D')
@@ -151,12 +165,13 @@ def family_key(L):
     return (tuple(Rm), tuple(x))
 
 
-def b2_leaf_isolated(L):
+def b2_leaf_isolated(L, fn=None):
     """b2_leaf in a forked child with an address-space cap (--leaf-mem-gb) and a time limit (--leaf-seconds).  A
     leaf whose elimination exceeds either is recorded as 'deferred' (to be decided with msolve, like 'pending')
     instead of killing the whole task (sympy Groebner bases can blow up, e.g. in the lex fallback)."""
-    if L['dim'] == 0 or L['dim'] > a.max_dim or a.msolve:
+    if fn is None and (L['dim'] == 0 or L['dim'] > a.max_dim or a.msolve):
         return b2_leaf(L)
+    fn = fn or b2_leaf
     import multiprocessing as mp, resource
     ctx = mp.get_context('fork')
     rd, wr = ctx.Pipe(duplex=False)
@@ -165,7 +180,7 @@ def b2_leaf_isolated(L):
         lim = int(a.leaf_mem_gb * 2**30)
         resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
         try:
-            wr.send(b2_leaf(L))
+            wr.send(fn(L))
         except MemoryError:
             wr.send({'status': 'deferred', 'reason': 'memory', 'values': []})
         except Exception as e:  # noqa
@@ -208,6 +223,10 @@ def b2_leaf(L):
         R, _, _, zerodim = critical_value_polynomial_any(L['x0'], L['basis'])
       except ValueError as e:
         return {'status': 'error', 'error': str(e), 'values': []}
+    return classify_eliminant(R, L, zerodim)
+
+
+def classify_eliminant(R, L, zerodim):
     hits, st = [], 'clear'
     fibres = []
     for fac0, _ in R[1]:
@@ -232,6 +251,23 @@ def b2_leaf(L):
     return out
 
 
+def b2_leaf_rankone(L, S=None, FL=None):
+    """Reduced B2 (RANK_ONE Thm 4) for one leaf; r = 0 leaves get {'status': 'r0'} (decided by the caller)."""
+    tm = time.time()
+    r, Rt = rank_one_span(S, p, L, FL)
+    if r == 0:
+        return {'status': 'r0', 'values': [], 'r': 0}
+    try:
+        kind, R = reduced_b2(L, Rt, timeout=a.leaf_seconds, mem_gb=a.leaf_mem_gb)
+    except subprocess.TimeoutExpired:
+        return {'status': 'deferred', 'reason': 'reduced msolve time', 'values': [], 'r': r}
+    nv = L['dim'] - r
+    if kind == 'empty':
+        return {'status': 'flat-empty', 'values': [], 'r': r, 'nvars': nv, 'sec': round(time.time() - tm, 2)}
+    out = classify_eliminant(R, L, None)
+    return dict(out, r=r, nvars=nv, reduced=True, sec=round(time.time() - tm, 2))
+
+
 def run_file(f, cache, prev=None, save=None, deadline=None, only=None):
     """B2 on one B1 output file; `prev` = partial result to resume, `save(res)` called every 25 leaves.  `only`:
     the leaf indices to process (--msolve: the sympy pass's 'pending'/'deferred' leaves; no eutaxy LP again)."""
@@ -242,6 +278,7 @@ def run_file(f, cache, prev=None, save=None, deadline=None, only=None):
     S = R.get('S') or [tuple(c) for c in json.load(open(os.path.join(root, 'data', 'zeta.json')))[
         'S_frame_numerators_over_p_canonical_stratum_coords']]          # G6S pickles predate the 'S' field
     targets = list(range(len(R['leaves']))) if only is None else list(only)
+    FL = flats(S, p) if a.rankone else None
     for k in targets[len(res):]:
         if deadline and time.time() > deadline:
             break
@@ -252,9 +289,27 @@ def run_file(f, cache, prev=None, save=None, deadline=None, only=None):
                 res.append({'status': 'eutaxy2', 'values': [], 'leaf': k, 'dim': L['dim']})
                 continue
         key = family_key(L)
-        if key not in cache:
-            cache[key] = b2_leaf_isolated(L)
-        res.append(dict(cache[key], leaf=k, dim=L['dim']))
+        if a.rankone and L['dim'] > 0:
+            if key not in cache:
+                cache[key] = b2_leaf_isolated(L, lambda L_: b2_leaf_rankone(L_, S, FL))
+            row = dict(cache[key], leaf=k, dim=L['dim'])
+            if row['status'] == 'r0':                   # no rank-one direction: the ordinary B2 verdict stands
+                pv = (rankone_prev or {}).get(k)
+                if pv is None:                          # no earlier verdict: run the ordinary B2 now
+                    pk = ('full',) + key
+                    if pk not in cache:
+                        old = a.msolve; a.msolve = L['dim'] > a.max_dim
+                        try:
+                            cache[pk] = b2_leaf_isolated(L)
+                        finally:
+                            a.msolve = old
+                    pv = cache[pk]
+                row.update(prev_status=pv['status'], prev_values=pv.get('values', []))
+            res.append(row)
+        else:
+            if key not in cache:
+                cache[key] = b2_leaf_isolated(L)
+            res.append(dict(cache[key], leaf=k, dim=L['dim']))
         if save and (len(res) % 25 == 0 or cache[key]['status'] in ('deferred', 'error')):
             save({'file': os.path.basename(f), 'set': R.get('set'), 'leaves': len(R['leaves']), 'results': res,
                   'complete': False})
@@ -266,7 +321,9 @@ def digest(r):
     rs = r.get('results', [])
     return {'file': r['file'], 'set': r.get('set'), 'leaves': r.get('leaves'), 'complete': r.get('complete'),
             'skipped': r.get('skipped'), 'status': dict(Counter(x['status'] for x in rs)),
-            'flagged': [x for x in rs if x['status'] in ('window', 'zeta', 'error', 'deferred')]}
+            'flagged': [x for x in rs if x['status'] in ('window', 'zeta', 'error', 'deferred')
+                        or (x['status'] == 'r0' and x.get('prev_status') in ('window', 'zeta', 'error', 'deferred',
+                                                                             'pending'))]}
 
 
 t0 = time.time()
@@ -274,6 +331,33 @@ outdir = os.path.join(root, 'results', f'stageB2_{a.sid}')
 indir = outdir                                # --msolve: the sympy pass's per-set results
 if a.msolve:
     outdir = os.path.join(root, 'results', f'stageB2m_{a.sid}')
+if a.rankone:
+    if a.msolve:
+        sys.exit('--rankone and --msolve are separate passes')
+    outdir = os.path.join(root, 'results', f'stageB2r_{a.sid}')
+rankone_prev = None                           # --rankone: leaf -> earlier verdict, for the current set
+
+
+def rankone_targets(f):
+    """--rankone: (leaf indices, {leaf: earlier verdict}) for B1 output f.  Targets: the sympy pass's
+    'pending'/'deferred'/'window'/'zeta' leaves; the verdict of a pending/deferred leaf is the msolve pass's."""
+    base = os.path.basename(f).replace('.pkl', '.json')
+    src = os.path.join(indir, base)
+    if not os.path.exists(src):
+        sys.exit(f'{src} missing: --rankone needs the per-set results of the sympy B2 pass')
+    r = json.load(open(src))
+    if not r.get('complete'):
+        sys.exit(f'{src}: the sympy B2 pass is not complete for this set')
+    prevd = {x['leaf']: x for x in r['results'] if x['status'] in ('pending', 'deferred', 'window', 'zeta')}
+    msrc = os.path.join(root, 'results', f'stageB2m_{a.sid}', base)
+    if os.path.exists(msrc):
+        for x in json.load(open(msrc)).get('results', []):
+            if x['leaf'] in prevd and x['status'] not in ('deferred', 'error'):
+                prevd[x['leaf']] = x
+    for k in list(prevd):
+        if prevd[k]['status'] in ('pending', 'deferred'):
+            prevd[k] = None                       # no verdict yet
+    return sorted(prevd), {k: v for k, v in prevd.items() if v is not None}
 
 
 def msolve_targets(f):
@@ -298,9 +382,10 @@ elif a.merge:                                # combine the per-set results of a 
         o = digest(json.load(open(f)))
         out.append(o); tot.update(o['status'])
     n_b1 = len(glob.glob(os.path.join(root, 'results', f'stageB_{a.sid}', 'set_*.pkl')))
-    if a.msolve:                             # only the sets with pending/deferred leaves have an msolve file
+    if a.msolve or a.rankone:                # only the sets with open leaves have a file in this pass
         n_b1 = sum(1 for f in glob.glob(os.path.join(indir, 'set_*.json'))
-                   if any(x['status'] in ('pending', 'deferred') for x in json.load(open(f)).get('results', [])))
+                   if any(x['status'] in (('pending', 'deferred') + (('window', 'zeta') if a.rankone else ()))
+                          for x in json.load(open(f)).get('results', [])))
     tot['sets_done'] = sum(1 for o in out if o['complete']); tot['sets_total'] = n_b1
 else:                                        # job-array task: sets k = task (mod ntasks), resumable per set
     os.makedirs(outdir, exist_ok=True)
@@ -311,7 +396,9 @@ else:                                        # job-array task: sets k = task (mo
         if i % a.ntasks != a.task:
             continue
         only = msolve_targets(f) if a.msolve else None
-        if a.msolve and not only:
+        if a.rankone:
+            only, rankone_prev = rankone_targets(f)
+        if (a.msolve or a.rankone) and not only:
             continue
         dst1 = os.path.join(outdir, os.path.basename(f).replace('.pkl', '.json'))
         prev = json.load(open(dst1)) if os.path.exists(dst1) else None
@@ -333,9 +420,11 @@ else:                                        # job-array task: sets k = task (mo
         o = digest(r); out.append(o); tot.update(o['status'])
         print(f"{o['file']}: {o['leaves']} leaves {o['status']} complete={o['complete']} "
               f"[{time.time()-t0:.0f}s, {len(cache)} families]", flush=True)
-summary = {'stratum': a.sid, 'p': p, 'window': f'[{LO}, p*D*)', 'max_dim': a.max_dim, 'msolve': a.msolve, 'totals': dict(tot),
+summary = {'stratum': a.sid, 'p': p, 'window': f'[{LO}, p*D*)', 'max_dim': a.max_dim, 'msolve': a.msolve,
+           'rankone': a.rankone, 'totals': dict(tot),
            'seconds': round(time.time() - t0), 'sets': out}
-dst = a.out or (os.path.join(root, 'results', f"stageB2{'m' if a.msolve else ''}_{a.sid}.json") if (a.pkl or a.merge)
+sfx = 'm' if a.msolve else ('r' if a.rankone else '')
+dst = a.out or (os.path.join(root, 'results', f"stageB2{sfx}_{a.sid}.json") if (a.pkl or a.merge)
                 else os.path.join(outdir, f'task_{a.task:04d}.json'))
 json.dump(summary, open(dst, 'w'), indent=1)
 print('B2 totals:', dict(tot), '->', dst, flush=True)

@@ -40,6 +40,7 @@ src/cp4/faces.py      Stage B1 (face data, LP pruning, ambient-orbit reduction, 
 src/cp4/covectors.py  certified covectors of the contact arrangement; LP-free column pre-filter of B1 (Lemma B.3)
 src/cp4/critical.py   Stage B2 (eliminant of critical values of det on an affine family)
 src/cp4/msolve_backend.py  B2 eliminant by msolve (dim 4-6; [Num], gate G11)
+src/cp4/rankone.py    reduced B2: rank-one directions of a leaf, I_L on a (d-r)-slice (RANK_ONE Thm 4; gate G12)
 src/cp4/stagec.py     Stage C (critical points + cell/admissibility/contact checks; cell cover by bisection) [Num]
 src/cp4/merged.py     merged Stage A + B1 search prototype (PLAN §4; infeasible frame-first, DEAD_ENDS B13)
 scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, stageB_critical_zeta, classify_catalog,
@@ -84,6 +85,9 @@ python3 scripts/stageC_stratum.py 11 --status deferred --merge results/stageC_11
 SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2m_stratum.sbatch   # B2 by msolve on pending/deferred leaves
 python3 scripts/stageB2_stratum.py 11 --msolve --merge  # -> results/stageB2m_11.json; window leaves -> Stage C with
                                        # STATUS=window,zeta B2=results/stageB2m_11.json (slurm_stageC_stratum.sbatch)
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2r_stratum.sbatch   # reduced B2 (RANK_ONE Thm 4) on open leaves
+python3 scripts/stageB2_stratum.py 11 --rankone --merge # -> results/stageB2r_11.json (flat-empty / r0 / window ...);
+                                       # then Stage C with B2=results/stageB2r_11.json (r0 rows keep their old verdict)
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
@@ -143,7 +147,8 @@ yet certified (THEORY_REVIEW §4).
 * Stage C for the 12 048 pending dim 4–6 leaves (msolve, or the cover); exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
-* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: integrate it into `stageB2_stratum.py` and run it on the cluster pickles.
+* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: implemented (`--rankone`, `slurm_stageB2r_stratum.sbatch`, G12); next: the
+  cluster array on stratum 11's ~13 500 open leaves, then Stage C on `results/stageB2r_11.json`.
   - A leaf whose direction space contains rank-one matrices can hold a critical lattice only on a whole flat of
     constant det.
   - I_L = (1) closes the leaf with an exact certificate: 87 % of a local sample of pending dim-4–6 leaves, and all

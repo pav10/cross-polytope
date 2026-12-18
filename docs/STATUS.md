@@ -87,6 +87,9 @@ the verdicts and the scripts are in the docs named.
   - Also proved: Lemma 5 (pencils force σ·Λ = 2Z, then det ≥ 5/6) and Lemma 6 (second-order test: G = tr(X⁻¹N_kX⁻¹N_l)
     must be NSD; it is a Stage-C filter).
   - A leaf with r > 0 never holds a strict local minimum, hence never ζ.
+  - **Implemented** (18 Dec 2026): `cp4.rankone` and `stageB2_stratum.py --rankone` (RANK_ONE §8), gate G12. Next
+    step: run the cluster array `slurm_stageB2r_stratum.sbatch` on stratum 11's open leaves, then Stage C on
+    `results/stageB2r_11.json`.
 * **Axis fibers [P] / [P+C]** (`docs/AXIS_FIBER.md`).
   - Lemma F: an admissible Λ containing 2e₁ has det Λ = 2 det π(Λ), with a fiber criterion. Lemma P: the pair
     inequality.

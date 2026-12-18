@@ -1,7 +1,8 @@
 # PLAN — the computation that proves Theorem Z
 
 **Update, 18 December 2026.** Stratum 15 is excluded (STRATUM15 §6, [P+C]); 12 strata remain. New tools:
-* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4), next to integrate into `stageB2_stratum.py`;
+* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4): `stageB2_stratum.py --rankone` (G12), run after
+  the sympy and msolve B2 passes and before Stage C;
 * the certified multilinear box branch-and-bound (STRATUM15_BB), next for stratum 17.
 
 See STATUS §3, "Multi-agent theory pass".
