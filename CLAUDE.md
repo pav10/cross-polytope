@@ -52,11 +52,16 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
                       slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch / slurm_stageC_stratum.sbatch (job arrays)
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
+docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
+scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
+scripts/mas/          prototypes of the 18 Dec tracks: rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
+                      heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
-                      verify_common_descent (index one: 35 admissibility tests) - all in G9
+                      verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
+                      of Theorem 15) - all in G9
 ```
 
 ## Commands
@@ -90,10 +95,11 @@ installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `m
 * The claude.ai Project "Cross-polytopes" holds the literature PDFs and older scripts (several superseded —
   see DEAD_ENDS A1–A4 before using any of them).
 
-## Where we are (23 Nov 2026)
-**Theory first:** 26 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
-BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225).
-**13 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17** (STATUS §3). Search rejections by float LPs are not
+## Where we are (18 Dec 2026)
+**Theory first:** 27 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
+BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225),
+STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026).
+**12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
 
 **Stratum 11 (ζ's)** is now a search problem of cluster size:
@@ -137,8 +143,19 @@ yet certified (THEORY_REVIEW §4).
 * Stage C for the 12 048 pending dim 4–6 leaves (msolve, or the cover); exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
-* Theory: stratum 15 (docs/STRATUM15.md: axis case done, candidate minimum 544/625; general case open),
-  stratum 17 (COMMON_FACET §6.3) and the fiber-offset argument for strata 1, 8, 9, 10, 15.
+* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: integrate it into `stageB2_stratum.py` and run it on the cluster pickles.
+  - A leaf whose direction space contains rank-one matrices can hold a critical lattice only on a whole flat of
+    constant det.
+  - I_L = (1) closes the leaf with an exact certificate: 87 % of a local sample of pending dim-4–6 leaves, and all
+    10 of its window leaves.
+  - Lemma 6, the Hessian test, filters Stage-C points.
+  - The prototype is in `scripts/mas/rankone/`.
+* **Stratum 17 by the stratum-15 engine** (docs/STRATUM15_BB.md §5, `scripts/mas/core15_17/bb17.py`): 12
+  parameters, 3 sign patterns, ≈ 1.6·10⁷ nodes, ≈ 15–20 CPU-h [Num forecast]. First check the relaxed minimum
+  under the 27 vectors and run a pilot sub-box.
+* Conjectures 14.R and 9.R (docs/HEAVY_STRATA.md): finite vector relaxations that would delete strata 14 (≈ 90 % of
+  the remaining B1 estimate) and 9. The engine of STRATUM15_BB may prove them if the row faces can be fixed.
+* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally; D₅ ≤ 0.40575).
 
 The original full B1 on ζ's S (G6, 46 leaves, incomplete) is superseded by G6S; its cluster job
 (`scripts/slurm_stageB_zeta.sbatch`) is no longer needed.

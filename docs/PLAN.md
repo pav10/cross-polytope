@@ -1,5 +1,11 @@
 # PLAN — the computation that proves Theorem Z
 
+**Update, 18 December 2026.** Stratum 15 is excluded (STRATUM15 §6, [P+C]); 12 strata remain. New tools:
+* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4), next to integrate into `stageB2_stratum.py`;
+* the certified multilinear box branch-and-bound (STRATUM15_BB), next for stratum 17.
+
+See STATUS §3, "Multi-agent theory pass".
+
 **Theory update, 9 November 2026.** Before using the original campaign plan
 below, read `THEORY_REVIEW.md`, `BLOCK_COUPLING.md`, `FACET_LAYERS.md` and
 `COORDINATE_SECTIONS.md`: their proved reductions exclude 25 of the 39 strata,

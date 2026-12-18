@@ -1,3 +1,7 @@
 __pycache__/
 results/stageA_15.log
 results/stageA_17.log
+results/stratum15_bb/*.pkl
+scripts/mas/**/*.pkl
+scripts/mas/**/*.jsonl
+scripts/mas/**/*.log

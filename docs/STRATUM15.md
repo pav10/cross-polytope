@@ -198,8 +198,8 @@ X₄ = (0, 0 | 2, r₄), and the facet rows satisfy s + s′ = 2, |r| ≤ s, |r�
 
 | case | best det found | admissible | margin over D* |
 |---|---|---|---|
-| X₁ axis (|S₄| = 3) | 0.930 | yes | 15 % |
-| X₄ axis (|S₄| = 1) | 0.889 (= 8/9, the §3 axis frame) | yes | 10 % |
+| X₁ axis (|S₄| = 3) | (928 − 79√79)/243 = 0.92935 (AXIS_FIBER; exact admissible, 13 pairs, max-det) | yes | 15 % |
+| X₄ axis (|S₄| = 1) | 22/25 = 0.88 (AXIS_FIBER; corrects the earlier 8/9 entry) | yes | 8.9 % |
 | core (|S₄| = 2) | 544/625 = 0.8704 (§4b–4c) | yes | 7.7 % |
 
 **Laplacian expansion [P].** Let M be any nonnegative 3×3 matrix with row sums s_i, and choose any diagonal
@@ -231,7 +231,9 @@ The steps are:
 At the best frame found the rows are (0.04, 1.82, 0.14, 0.00), (0.59, 0.24, 1.02, 0.16) and (0, 0.39, 0.03, 1.58).
 P₃ loses 0.59 to X₁'s coordinate, and the leaks onto the other rows' main coordinates are 0.14–0.39.
 
-## 5. Plan
+## 5. Plan (superseded by §6: stratum 15 is excluded)
+
+The plan below is kept for the record; §6 settles the stratum by a certified box branch-and-bound instead.
 
 The programme of COMMON_FACET §3c / §4:
 
@@ -251,3 +253,52 @@ The programme of COMMON_FACET §3c / §4:
 
 Stratum 17 (COMMON_FACET §4) shares the group's order-3 part and the facet. A structure lemma proved here should
 transfer, which would settle both strata with one programme.
+
+## 6. Stratum 15 is excluded [P+C] (18 December 2026)
+
+**Theorem 15.** Every admissible realization Λ = ΓX of stratum 15 has |det X| > 486/100, so
+det Λ = |det X|/6 > 81/100 > D*. Stratum 15 is excluded.
+
+Full account: `docs/STRATUM15_BB.md` (§1–4); code `scripts/stratum15_bb/`; rerun `bash scripts/stratum15_bb/run_cert.sh`
+(≈ 10 CPU-min build + ≈ 60 CPU-min exact checks; results in `results/stratum15_bb/`).
+
+*Proof outline.*
+1. The case split of §4d (|S₄| ∈ {1, 2, 3}) [P] and the symmetries of §1 (c₁ ↦ −c₁, X₂ ↔ X₃, coordinate
+   permutations preserving the facet and S₄) reduce to five 8-parameter boxes:
+   * core with x₂ ≥ 0 and core with x₂ ≤ 0;
+   * X₁ axis;
+   * X₄ axis with the sign patterns (+++) and (++−) of X₁.
+2. With each frame row affine on a fixed face of 2C₄, det X is multilinear in the parameters (STRATUM15_BB Lemma 1.2).
+   So its range over a box is its vertex range.
+3. ‖cX‖₁ ≥ 2 is imposed for:
+   * the 9 vectors A±, D₂, D₃, D₄, α±, β± in the core case (norm ≤ 5/3);
+   * the 39 non-automatic vectors of norm ≤ 2 in the axis cases.
+4. Each leaf of a bisection tree carries one of four certificates, each a short lemma checked in exact `Fraction`s:
+   * `vdet`: the vertex dets all exceed 4.86 in absolute value, with the same sign;
+   * `vinf`: one vector is short on the whole box;
+   * `lpinf`: a rational Farkas combination of the sign-fixed relaxation rows proves the leaf infeasible;
+   * `lpdet`: a tangent-plane bound with a multilinear remainder, plus the relaxation rows, gives |det| > 4.86.
+
+   An exact replay of the bisection rule shows that the leaves tile each root box.
+5. Totals over the 5 cases: 317 775 leaves, 0 failures. An independent verifier re-checked every leaf with its own
+   X(v), its own determinant, its own relaxation rows and its own Γ membership (from `data/strata.json`), and
+   replayed the cover with an exact volume sum (`scripts/stratum15_bb/indep15.py`).
+
+*What it does not use:* local optimality, the max-det frame property, any vector of norm > 2.
+
+*Negative controls* [Num]:
+* the leaves containing the 544/625 candidate pass at TH = 4.86 and fail at TH = 5.3 > 3264/625;
+* runs at thresholds above the known case minima do not terminate.
+
+*Related results.*
+* AXIS_FIBER Theorem X1 [P+C] gives a separate, human-readable proof of the X₁-axis case: det Λ ≥ 89/108
+  (`scripts/stratum15_bb/x1axis_proof.py`, 1 min).
+* STRATUM15_BB Lemma 2.1 [P]: P₂(J) + P₃(J) ≤ 5/2 on the pair J carrying P₄.
+* STRATUM15_BB Lemma 1.1 [P]: the core-case determinant is a 2×2 wedge.
+
+*Numerical picture* [Num]: 544/625 is the minimum of the core case, so the stratum's infimum is 544/625. The
+exclusion does not depend on this.
+
+*Method for other strata.* The same engine applies to stratum 17, which has 12 parameters and 3 sign patterns. A
+Knuth estimate puts it at about 1.6·10⁷ nodes, roughly 15–20 CPU-h, uncertain by a factor of about 3. This is a
+[Num] forecast: termination needs the relaxed minimum under the 27 vectors to exceed 4.86 (STRATUM15_BB §5).

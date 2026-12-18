@@ -64,6 +64,58 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**Multi-agent theory pass, 18 December 2026 (five tracks, each adversarially verified).** Summary; the details,
+the verdicts and the scripts are in the docs named.
+* **Stratum 15 excluded [P+C]** (STRATUM15 §6, `docs/STRATUM15_BB.md`, `scripts/stratum15_bb/`). Every admissible
+  realization has det Λ > 81/100 > D*. The proof is a certified box branch-and-bound over the five 8-parameter
+  cases of STRATUM15 §4d: 317 775 leaves, every one checked in exact arithmetic by two independent checkers,
+  and the cover replayed exactly. **27 of 39 strata are excluded; 12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17.**
+  `cp4.strata.EXCLUDED` does not yet contain 15. Adding it would make the frame-swap rule (A6) cut swaps into stratum
+  15, and that changes the Stage-A set counts the gates check (G4: 1 469 sets for stratum 11) and the cluster runs
+  built on them. It is sound, since det > 81/100. Do it together with a new Stage A for the strata that are still
+  to run.
+* **Reduced B2 for leaves with rank-one directions [P]**, with per-leaf exact certificates [P+C] (`docs/RANK_ONE.md`).
+  - det is affine along a rank-one direction u vᵀ (a facet-parallel shear). By Thm B.1′, a critical lattice in a
+    leaf whose direction space contains such directions spans a whole flat X + R of critical points of constant det.
+  - So B2 can be run on a (d − r)-dimensional slice with an overdetermined ideal I_L. If I_L = (1), the leaf holds
+    no critical lattice. R is computed exactly from (S, signs) alone.
+  - Sample of 280 pending-type leaves of dim 4–6 from four stratum-11 sets (biased towards #832):
+    * r > 0 in 278;
+    * I_L = (1) in 244 (87.1 %), each confirmed by an exact sympy basis [1];
+    * all 10 full-B2 window leaves of the sample vanish.
+  - The savings on the cluster population are [Num]/[Conj] until it runs there.
+  - Also proved: Lemma 5 (pencils force σ·Λ = 2Z, then det ≥ 5/6) and Lemma 6 (second-order test: G = tr(X⁻¹N_kX⁻¹N_l)
+    must be NSD; it is a Stage-C filter).
+  - A leaf with r > 0 never holds a strict local minimum, hence never ζ.
+* **Axis fibers [P] / [P+C]** (`docs/AXIS_FIBER.md`).
+  - Lemma F: an admissible Λ containing 2e₁ has det Λ = 2 det π(Λ), with a fiber criterion. Lemma P: the pair
+    inequality.
+  - Theorem X1: a hand-structured proof of the X₁-axis case of stratum 15 (det ≥ 89/108) [P+C].
+  - Exact case minima: X₁ axis (928 − 79√79)/243 = 0.92935; X₄ axis ≤ 22/25 (this corrects the 8/9 table entry).
+  - The axis constant c₄ := min det over admissible Λ ∋ 2e₁ is ≈ 0.85235, only 5.5 % above D* [Num/P+C attained].
+    So one-axis-row arguments cannot cheaply close strata 9 and 10.
+* **Heavy strata [P] / [P+C] / [Conj]** (`docs/HEAVY_STRATA.md`).
+  - The frames of Λ_ζ lie only in strata 0, 2, 3, 5 and 11 [P+C, at ζ itself]. So strata 0, 2, 3 and 5 cannot be
+    closed by any bound that ignores the max-det or frame-swap structure.
+  - Exact admissible lattices:
+    * stratum 14: (3214 − 91√91)/2700 = 0.86886;
+    * stratum 9: D₉ ≈ 0.83875, root of 64D³ − 48D² + 93D − 82;
+    * stratum 4: 12468/14641 = 0.85158, which corrects the older 0.891.
+
+    All three are [P+C]. **They are not local minima** (descent directions exist), so they are known answers only
+    for searches without local-minimum prunes.
+  - Stratum-14 structure lemma [P].
+  - Conjectures 14.R and 9.R [Conj]: finite vector relaxations that would delete strata 14 and 9. They are
+    numerically tight and not refuted. 14.R alone is ≈ 90 % of the remaining B1 estimate.
+* **Higher dimensions [P] / [P+C] / [Conj]** (`docs/HIGHER_DIM.md`).
+  - Strata are linear Lee codes. n = 5 has exactly 913 strata [P+C]. The block rule excludes 208 of them
+    unconditionally, using D₄ ≥ 2/3 only.
+  - D₅ ≤ 0.4057545… by an exact admissible lattice [P+C], so δ_L(C₅) ≥ 0.6572.
+  - Facet-layer constant L_n [P]. Stochastic determinant inequality det P ≥ 1 − n + tr P [P].
+  - Index-one theorem in every n: S = A_n, modulo [Cite] Heller and Brylawski–Lucas.
+  - Small-index conjecture [Conj]: it would remove strata 14 and 17 in n = 4.
+  - [Num] The n = 4 pipeline does not scale to n = 5 without new theory.
+
 **Stratum 30 excluded, 10 November 2026 [P] (exact checks: G9). 26 of 39 strata excluded; 13 remain:
 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17.** `docs/COMMON_FACET.md` §3–3c. Every admissible realization of
 stratum 30 has **det Λ ≥ 196/225 = 0.871 > 81/100 > D***; 8/9 is attained (sharp axis lattice, 16 minimal pairs).
@@ -104,7 +156,7 @@ STRATUM11 §3, DEAD_ENDS A14). Programme to settle stratum 11 without search (it
 * a local configuration theorem on ζ's face-datum region, extending audit Prop 3.2;
 * a budget configuration lemma, as for stratum 30.
 
-**Stratum 15: common facet plus a disjoint pair, 18 December 2026 [P] / [P+C] / [Num].** `docs/STRATUM15.md`.
+**Stratum 15: common facet plus a disjoint pair, 18 December 2026 [P] / [P+C] / [Num]. Excluded (STRATUM15 §6) [P+C].** `docs/STRATUM15.md`.
 In relabelled frame coordinates Γ = ℤ⁴ + ℤ(0,⅓,⅓,⅓) + ℤ(½,0,0,½). Rows 2–4 lie on one facet, and
 supp X₁ ∩ supp X₄ = ∅ [P]. The norm-4/3 vectors give a per-coordinate inequality (STRATUM15 (1)) [P].
 *Axis case* (rows 2–4 axis rows): det ≥ 8/9, attained [P] / [P+C].
@@ -113,7 +165,7 @@ det 544/625 = 0.8704 > D* (`verify/verify_stratum15.py`, gate G9). It is a *stri
 only 9 constraints: the 3 shell vectors, the 5 of norm 4/3 and (½,⅓,−⅔,−⅙). Certificate: positive multipliers and
 active rank 16 [P+C] (STRATUM15 §4c). No search found anything lower [Num]. Up to norm 2, the facet rows alone are
 constrained only by the three D_r (facet-functional lemma, STRATUM15 §2b) [P].
-The general case is open (plan: STRATUM15 §5, the COMMON_FACET §3c method; it may transfer to stratum 17).
+The general case is settled by the certified branch-and-bound of STRATUM15 §6 (above); the same engine is the plan for stratum 17.
 
 **Strata 17 and 30: structure and necessary conditions, 9 November 2026 [P].**
 Rows 2–4 lie on one facet, Λ = (ℤc ⊕ Λ''_0) + ℤh, and det Λ = d_V(h)·‖N‖_∞/3.

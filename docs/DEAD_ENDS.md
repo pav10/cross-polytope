@@ -23,6 +23,26 @@
     in 1–3 of every 25–60 random starts (STRATUM11 §3). Any relaxation proof for stratum 11 must include vectors
     outside [−1,1]⁴.
 
+15. **"L14 (stratum 14) and L9(t₀) (stratum 9) are local minima, so B1 must reach them and B2 must report them."**
+    FALSE (18 Dec 2026, [P+C]), from HEAVY_STRATA's verifier. An LP over all facet choices finds a first-order
+    descent direction E:
+    * at L14 the slope is −0.44, and the rational L14 + E/100 is admissible with det 0.86528 < det L14;
+    * at L9 the slope is −0.37, and L9 + E/100 is admissible with det 0.83595 < D₉;
+    * for comparison, the slope at ζ is 0.
+
+    These lattices are exact upper bounds on their strata. They can serve as known answers only for
+    realization-wide searches, i.e. relaxations, or B1/B2 with `eutaxy=False` and no local-minimum prunes.
+16. **"The X₄-axis case of stratum 15 has minimum 8/9."** FALSE (18 Dec 2026, [P+C]). An admissible frame with
+    det 22/25 exists (AXIS_FIBER; STRATUM15 §4d table corrected).
+    The first KKT certificate for 22/25 (`kkt.py`, `kkt_exact.py`) had a bug: sign(0) = 0 in the facet-row
+    equality of X₃. The corrected certificate is in `scripts/mas/axis_fiber/adv_kkt.py`. Stratum 15 is now
+    excluded anyway (STRATUM15 §6).
+17. **Small corrections from the 18 Dec 2026 verifiers.** None of them changes a result.
+    * The N-window pair bound of AXIS_FIBER needs w + ju ≠ 0 throughout the window.
+    * The index-64 group of n = 5 has Lee weights {1, 3/2, 2}, not all 1.
+    * In the core of stratum 15, "x discordant ⇒ ω_a, ω_b ≥ 0" needs x₁ > 0 > x₂.
+    * The bound "p ≤ 19.8 in n = 4" is conditional on Theorem Z. The unconditional bound is p ≤ 24.
+
 ## B. Computational approaches that failed (measured)
 
 1. **Interval branch-and-bound over shape space** (`bnb.py`, `typebnb.py`): non-convergent. Frontier flat or growing for months; cost ~ w⁻⁹ to resolve the 9-dimensional boundary; targets sat 8×10⁻⁵ above the optimum so det-pruning never bit. p12 finished; p22/p13 never would.
@@ -79,6 +99,12 @@
       at 62 000 nodes with only 580 of ~1 700 depth-3 subtrees finished, so roughly 3× worse;
     * a 150-probe Knuth sample of 10 stratum-11 sets is mixed (0.4–3× either way).
     The option stays in `faces.py`; the default and the stratum driver use the static order.
+
+21. **"Push the minimiser to the boundary": the leaf-level test of RANK_ONE Prop. 7** (18 Dec 2026). Sound but
+    inert. The test asks for a "good" rank-one direction (v_j = 0 on all closed coordinates of the moved contacts).
+    No leaf has one: 0 of 646 dim-4–6 leaves of set #832, and none of ζ's leaves. The reason is that the tie side
+    puts most σ_j = +1 coordinates on the closed side, and then σ·v = 0 kills v. Use Theorem 4 of RANK_ONE (reduced
+    B2) instead, which needs no such test.
 
 ## C. Process rules learned the hard way
 
