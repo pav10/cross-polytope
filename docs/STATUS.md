@@ -109,7 +109,10 @@ In relabelled frame coordinates Γ = ℤ⁴ + ℤ(0,⅓,⅓,⅓) + ℤ(½,0,0,½
 supp X₁ ∩ supp X₄ = ∅ [P]. The norm-4/3 vectors give a per-coordinate inequality (STRATUM15 (1)) [P].
 *Axis case* (rows 2–4 axis rows): det ≥ 8/9, attained [P] / [P+C].
 *Upper bound* [P+C]: an exact admissible lattice of the stratum (max-det frame, 14 minimal pairs) has
-det 544/625 = 0.8704 > D* (`verify/verify_stratum15.py`, gate G9). Numerically it is the stratum's minimum [Num].
+det 544/625 = 0.8704 > D* (`verify/verify_stratum15.py`, gate G9). It is a *strict local minimum* of |det| under
+only 9 constraints: the 3 shell vectors, the 5 of norm 4/3 and (½,⅓,−⅔,−⅙). Certificate: positive multipliers and
+active rank 16 [P+C] (STRATUM15 §4c). No search found anything lower [Num]. Up to norm 2, the facet rows alone are
+constrained only by the three D_r (facet-functional lemma, STRATUM15 §2b) [P].
 The general case is open (plan: STRATUM15 §5, the COMMON_FACET §3c method; it may transfer to stratum 17).
 
 **Strata 17 and 30: structure and necessary conditions, 9 November 2026 [P].**

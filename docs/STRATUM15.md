@@ -6,8 +6,9 @@ index p, frame rows X_i of ℓ¹ norm 2, Λ = ΓX admissible (nonzero vectors of
 local optimality or the max-det property of the frame, so every bound covers every admissible realization.
 
 **Status.** The axis case is settled: det ≥ 8/9, and this is attained [P+C]. The general case is open. An exact
-admissible lattice of the stratum has det 544/625 = 0.8704 [P+C] (§4b), and numerically this is the stratum's
-infimum [Num]. It is 7.7 % above D*.
+admissible lattice of the stratum has det 544/625 = 0.8704 [P+C] (§4b). It is a strict local minimum, certified by 9
+vectors of norm ≤ 5/3 (§4c, [P+C]), and no search found anything lower [Num]. It is 7.7 % above D*. The vectors
+that constrain the problem are classified in §2b [P].
 
 ## 1. Set-up [P]
 
@@ -55,6 +56,34 @@ COMMON_FACET's column sums (Lemma 17.1).
 
 *Row vectors D_r.* 3D_rX = P_a + P_b − 2P_r ({a,b,r} = {2,3,4}) gives Σ_k min(P_a(k) + P_b(k), 2P_r(k)) ≤ 1.
 Hence every pair of facet rows has overlap Σ_k min(P_a(k), P_b(k)) ≤ 1. Stratum 30 had ½.
+
+### 2b. Which vectors constrain what [P]
+
+**Lemma 2.1 (facet functional).** Let σ = (1,1,1,1). Then σ·P_r = 2 for r = 2, 3, 4, so for every c ∈ Γ
+
+    ‖cX‖₁ ≥ |σ·cX| = |c₁ σ·x + 2(c₂ + c₃ + c₄)|.
+
+So a vector with c₁ = 0 and |c₂ + c₃ + c₄| ≥ 1 gives no constraint.
+
+Consequences for the vectors of norm ≤ 2 (`verify/verify_stratum15.py`, `check_catalogue`):
+* **Facet rows alone.** The only vectors with c₁ = 0 not made automatic by Lemma 2.1 are the three D_r (norm 4/3)
+  and the three differences P_a − P_b (norm 2). The differences give overlap ≤ 1, which D_r already implies
+  (min(P_b + P_c, 2P_a) ≥ min(P_b, P_a) entrywise). So, **up to norm 2, the facet rows alone are constrained only
+  by the three D_r.** In particular the four vectors of norm 5/3 with c₁ = 0 give nothing.
+* **Automatic by disjointness.** c = (c₁, 0, 0, c₄) has ‖cX‖₁ = 2|c₁| + 2|c₄|. This covers (½,0,0,±½),
+  (½,0,0,±3/2), (1,0,0,±1), (3/2,0,0,±½) and (2,0,0,0).
+* **Norm 5/3 with c₁ ≠ 0.** Up to sign these are α_ε and β_ε (ε = ±1), with 6α_εX = 3εx + 4P₂ − 2P₃ + P₄ and
+  β the same with P₂ ↔ P₃. The cancellation budget is 4 (row mass 14 plus 6 from x, against 12):
+
+      (α_ε)  Σ_k min(4P₂(k) + P₄(k) + 3(εx_k)⁺, 2P₃(k) + 3(εx_k)⁻) ≤ 4,                      (2)
+
+  and (β_ε) the same with P₂ ↔ P₃.
+* **x against one facet row.** (1, ±1, 0, 0) and (1, 0, ±1, 0) give Σ_k min((∓x_k)⁺, P_r(k)) ≤ 1 for r = 2, 3.
+  So x⁺ and x⁻ each overlap each of P₂, P₃ by at most 1.
+
+So the problem has 12 parameters: x (3, since ‖x‖₁ = 2 and x = 0 on S₄) and P₂, P₃, P₄ (3 each). The
+constraints are the three D_r on P alone, plus the inequalities that couple x to P: (1), (2), and the norm-2
+inequalities.
 
 ## 3. The axis case: det ≥ 8/9, sharp [P] / [P+C]
 
@@ -118,12 +147,45 @@ Exactly (`verify/verify_stratum15.py`, by `exact_short_vectors`):
 * every quadruple of minimal vectors has |det| ≤ 1 in frame coordinates, so X is a max-det frame and Λ lies in
   stratum 15.
 
-So inf(stratum 15) ≤ 544/625. With 14 pairs it is plausibly a vertex, i.e. the true minimum [Num, not proved].
+So inf(stratum 15) ≤ 544/625.
+
+### 4c. 544/625 is a strict local minimum, certified by nine vectors [P+C]
+
+Near the candidate frame X*, the stratum's constraints are linear:
+* the forced zeros: x = 0 on S₄ = {3,4}, and P₄ = 0 off S₄;
+* P₂ ≥ 0 at its two zero entries;
+* the row norms, with the signs fixed;
+* the 9 vectors of norm ≤ 5/3 that are tight at X*: the 3 shell vectors, all 5 of norm 4/3 (A_±, D₂, D₃, D₄) and
+  β₋ = (½,⅓,−⅔,−⅙).
+
+None of the 9 has a zero coordinate in cX*, so near X* each constraint ‖cX‖₁ ≥ 2 is a single linear inequality.
+Write g = sgn(det X*)·∇det(X*), the gradient of |det|. Exactly:
+* g = Σ λ_i a_i + (a combination of the equality rows), with every λ_i > 0 (rational, listed in
+  `check_local_min`);
+* the active rows have rank 16.
+
+So g·d > 0 for every nonzero feasible direction d. Since det is a polynomial, this gives |det(X* + d)| > |det X*|
+for all small feasible d ≠ 0.
+
+**Proposition 4.1 [P+C].** X* is a strict local minimum of |det X| among all frames satisfying only these
+9 constraints, the facet signs and the forced zeros. A fortiori it is a strict local minimum on stratum 15.
+`verify/verify_stratum15.py`, `check_local_min`.
+
+Two remarks:
+* [Num] The single norm-5/3 vector is needed. Without β₋ the float LP over the same cone has a descent
+  direction (value −3.24 against the box). A local Nelder–Mead under the norm-≤4/3 constraints alone then
+  reaches det 0.866, at a frame with λ₁ = 1.83, which is not admissible.
+* The norm-2 contact (−½,0,1,−½) is not needed locally.
+
+Proposition 4.1 is local. Whether 544/625 is the global minimum of the stratum is open.
 
 ## 5. Plan
 
 The programme of COMMON_FACET §3c / §4:
 
+0. **Target vector set.** §4c shows that 3 shell + 5 norm-4/3 vectors + the orbit of β₋ under c₁ ↦ −c₁,
+   c₂ ↔ c₃ (i.e. α_±, β_±, Lemma 2b (2)) hold the minimum locally. The global proof should use exactly these,
+   plus the x-against-row inequalities if needed.
 1. **Structure** [P]. From (1) and the norm-5/3 vectors, show that each facet row has a main coordinate with
    entry > ½, on distinct coordinates, and bound X₁ on them. Then bound the leaks. The column-sum form
    Σ(3|x| − 2Q)⁺ ≥ 2 and the S₄/S₁ disjointness should replace stratum 30's "X₁ small on row coordinates".

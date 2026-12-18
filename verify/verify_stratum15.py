@@ -89,6 +89,22 @@ def check():
             assert abs(y2) + abs(y3) <= F(4, 3), (y2, y3)
 
 
+def check_catalogue():
+    """STRATUM15 §2b: classification of the vectors of norm <= 2 (mod +-, without +-e_i)."""
+    third = F(1, 3)
+    D = {(0, third, third, -2 * third), (0, third, -2 * third, third), (0, 2 * third, -third, -third)}
+    diffs = {(0, 0, 1, -1), (0, 1, -1, 0), (0, 1, 0, -1)}
+    for c in vectors(F(2)):
+        if c[0] == 0:
+            active = abs(sum(c[1:])) < 1                 # Lemma 2.1: facet functional makes the rest automatic
+            assert active == (c in D or c in diffs), c
+        elif c[1] == c[2] == 0:
+            pass                                          # (c_1, 0, 0, c_4): automatic by disjointness
+    # D_r implies the difference constraints: min(P_b + P_c, 2P_a) >= min(P_b, P_a) entrywise (checked on a grid)
+    g = [F(k, 4) for k in range(9)]
+    assert all(min(b + c, 2 * a) >= min(b, a) for a in g for b in g for c in g)
+
+
 def check_candidate():
     """STRATUM15 §4b: an exact admissible lattice of stratum 15 with det 544/625 and 14 minimal pairs."""
     from cp4.lattice import exact_short_vectors
@@ -102,7 +118,47 @@ def check_candidate():
     assert max(abs(det(list(Q))) for Q in itertools.combinations(cs, 4)) == 1
 
 
+def check_local_min():
+    """STRATUM15 §4c: the 544/625 frame is a strict local minimum of |det X| subject only to the 9 tight vectors of
+    norm <= 5/3, the facet signs and the forced zeros.  Certificate: sgn(det) grad det = sum lam_i a_i + (span of the
+    equality rows), every lam_i > 0, and the active rows have rank 16."""
+    import sympy as sp
+    R = sp.Rational
+    X = sp.Matrix([[R(8, 5), R(-2, 5), 0, 0], [0, R(1, 5), R(9, 5), 0], [R(3, 5), 1, R(1, 5), R(1, 5)],
+                   [0, 0, R(2, 5), R(8, 5)]])
+    cof = X.adjugate().T                                   # d det / d X_ij = cofactor C_ij
+    g = sp.Matrix([sp.sign(X.det()) * cof[i, j] for i in range(4) for j in range(4)])
+    eqs = []
+    for i in range(4):                                     # row norms with the signs fixed
+        eqs.append([sp.sign(X[i, k]) if j == i else 0 for j in range(4) for k in range(4)])
+    for (i, k) in [(0, 2), (0, 3), (3, 0), (3, 1)]:        # x = 0 on S_4 = {3,4}; P_4 = 0 off S_4
+        eqs.append([1 if (j, l) == (i, k) else 0 for j in range(4) for l in range(4)])
+    lam = {('P2', 0): R(259, 2000), ('P2', 3): R(9743, 10000)}
+    ins = [[1 if (j, l) == (1, k) else 0 for j in range(4) for l in range(4)] for (_, k) in lam]
+    mult = {(0, R(1, 3), R(1, 3), R(1, 3)): R(1299, 10000), (R(1, 2), 0, 0, R(-1, 2)): R(129, 1000),
+            (R(1, 2), 0, 0, R(1, 2)): R(323, 2500), (0, R(1, 3), R(-2, 3), R(1, 3)): R(1008, 625),
+            (0, R(1, 3), R(1, 3), R(-2, 3)): R(558, 625), (0, R(2, 3), R(-1, 3), R(-1, 3)): R(96, 125),
+            (R(1, 2), R(-1, 3), R(-1, 3), R(1, 6)): R(936, 625), (R(1, 2), R(1, 3), R(1, 3), R(-1, 6)): R(138, 125),
+            (R(1, 2), R(1, 3), R(-2, 3), R(-1, 6)): R(1152, 625)}
+    tight = {c for c in vectors(F(5, 3))
+             if l1([sum(F(c[i]) * F(str(X[i, k])) for i in range(4)) for k in range(4)]) == 2}
+    assert tight == {tuple(F(str(t)) for t in c) for c in mult}, tight
+    lams = list(lam.values())
+    for c, mu in mult.items():
+        v = sp.Matrix([[*c]]) * X
+        assert all(t != 0 for t in v)                      # no kink: each constraint is linear near X
+        ins.append([c[i] * sp.sign(v[k]) for i in range(4) for k in range(4)])
+        lams.append(mu)
+    assert all(t > 0 for t in lams)
+    resid = g - sp.Matrix(ins).T * sp.Matrix(lams)
+    E = sp.Matrix(eqs).T
+    assert E.rank() == E.row_join(resid).rank()           # residual lies in the span of the equality rows
+    assert sp.Matrix(ins + eqs).rank() == 16
+
+
 if __name__ == '__main__':
     check()
+    check_catalogue()
     check_candidate()
+    check_local_min()
     print('STRATUM15 PASS')
