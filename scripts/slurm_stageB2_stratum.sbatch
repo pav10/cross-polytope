@@ -8,6 +8,8 @@
 #   python3 scripts/stageB2_stratum.py <SID> --merge        # -> results/stageB2_<SID>.json (sets_done / sets_total)
 # Leaves of dim 0-3 are decided exactly (sympy); dim >= 4 are only recorded as 'pending' (msolve, PLAN §3) unless
 # MAXDIM is raised (dim 4 with sympy is slow; never change MAXDIM between resubmissions - the script refuses).
+# Each leaf's elimination runs in a child capped at 3 GB / 30 min (--leaf-mem-gb, --leaf-seconds); a leaf exceeding
+# either is recorded as 'deferred' (to msolve) instead of OOM-killing the task (December 2026 cluster run).
 # Expected cost, stratum 11: 47 830 leaves of dim <= 3 (41 176 of dim 3 at ~20-50 s), i.e. a few hundred CPU-h.
 #SBATCH --partition=ffa
 #SBATCH --mem=6G

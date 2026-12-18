@@ -1,0 +1,49 @@
+=== stratum 1 19:12:34
+  [heartbeat] nodes=220000 results=604 |S|=12 k=53 {'nodes': 220000, 'dead_det': 188816, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 1253, 'leaves': 14962, 'dead_swap': 0, 'pool_swap_excluded': 2}
+  [heartbeat] nodes=240000 results=605 |S|=9 k=54 {'nodes': 240000, 'dead_det': 206475, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 1415, 'leaves': 16053, 'dead_swap': 0, 'pool_swap_excluded': 2}
+stratum 1 (p=2, frame swap on): 605 contact sets (mod stabilizer, |stab|=64), sizes {10: 176, 11: 228, 12: 152, 13: 49}, 102.2s, stats {'nodes': 249381, 'dead_det': 212513, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 1651, 'leaves': 17609, 'dead_swap': 0, 'pool_swap_excluded': 2}
+rc 0
+=== stratum 2 19:14:17
+  [heartbeat] nodes=40000 results=88 |S|=9 k=48 {'nodes': 40000, 'dead_det': 29744, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 0, 'leaves': 4090, 'dead_swap': 2070, 'pool_swap_excluded': 18}
+  [heartbeat] nodes=60000 results=88 |S|=7 k=51 {'nodes': 60000, 'dead_det': 44489, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 0, 'leaves': 6145, 'dead_swap': 3217, 'pool_swap_excluded': 18}
+stratum 2 (p=2, frame swap on): 88 contact sets (mod stabilizer, |stab|=96), sizes {10: 52, 11: 26, 12: 8, 13: 2}, 18.4s, stats {'nodes': 70959, 'dead_det': 52168, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 0, 'leaves': 7408, 'dead_swap': 3976, 'pool_swap_excluded': 18}
+rc 0
+=== stratum 3 19:14:36
+stratum 3 (p=2, frame swap on): 4 contact sets (mod stabilizer, |stab|=384), sizes {10: 2, 11: 1, 12: 1}, 0.5s, stats {'nodes': 511, 'dead_det': 0, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 0, 'leaves': 256, 'dead_swap': 0, 'pool_swap_excluded': 36}
+rc 0
+=== stratum 4 19:14:37
+  [heartbeat] nodes=640000 results=3767 |S|=10 k=61 {'nodes': 640000, 'dead_det': 541222, 'dead_interior': 26, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 7186, 'leaves': 43943, 'dead_swap': 3674, 'pool_swap_excluded': 9}
+  [heartbeat] nodes=660000 results=3807 |S|=9 k=56 {'nodes': 660000, 'dead_det': 557330, 'dead_interior': 27, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 7941, 'leaves': 45402, 'dead_swap': 3893, 'pool_swap_excluded': 9}
+stratum 4 (p=3, frame swap on): 3807 contact sets (mod stabilizer, |stab|=24), sizes {10: 648, 11: 967, 12: 1059, 13: 768, 14: 309, 15: 55, 16: 1}, 276.2s, stats {'nodes': 665631, 'dead_det': 561132, 'dead_interior': 27, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 8381, 'leaves': 46060, 'dead_swap': 3972, 'pool_swap_excluded': 9}
+rc 0
+=== stratum 5 19:19:14
+  [heartbeat] nodes=40000 results=547 |S|=12 k=34 {'nodes': 40000, 'dead_det': 17677, 'dead_interior': 626, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 3998, 'leaves': 7185, 'dead_swap': 3320, 'pool_swap_excluded': 30}
+  [heartbeat] nodes=60000 results=581 |S|=9 k=28 {'nodes': 60000, 'dead_det': 24683, 'dead_interior': 1970, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 7342, 'leaves': 10890, 'dead_swap': 4219, 'pool_swap_excluded': 30}
+stratum 5 (p=3, frame swap on): 581 contact sets (mod stabilizer, |stab|=48), sizes {10: 141, 11: 149, 12: 129, 13: 88, 14: 49, 15: 19, 16: 5, 17: 1}, 42.6s, stats {'nodes': 70616, 'dead_det': 27946, 'dead_interior': 2948, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 8896, 'leaves': 13088, 'dead_swap': 4651, 'pool_swap_excluded': 30}
+rc 0
+=== stratum 8 19:19:57
+  [heartbeat] nodes=580000 results=1700 |S|=13 k=67 {'nodes': 580000, 'dead_det': 350293, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 17856, 'leaves': 84353, 'dead_swap': 43139, 'pool_swap_excluded': 44}
+  [heartbeat] nodes=600000 results=1700 |S|=14 k=60 {'nodes': 600000, 'dead_det': 358984, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 18206, 'leaves': 89164, 'dead_swap': 44475, 'pool_swap_excluded': 44}
+stratum 8 (p=4, frame swap on): 1700 contact sets (mod stabilizer, |stab|=128), sizes {10: 13, 11: 50, 12: 144, 13: 285, 14: 408, 15: 395, 16: 266, 17: 106, 18: 27, 19: 5, 20: 1}, 608.6s, stats {'nodes': 606670, 'dead_det': 361977, 'dead_interior': 0, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 18374, 'leaves': 90768, 'dead_swap': 44784, 'pool_swap_excluded': 44}
+rc 0
+=== stratum 9 19:30:06
+  [heartbeat] nodes=480000 results=2159 |S|=9 k=61 {'nodes': 480000, 'dead_det': 300748, 'dead_interior': 1064, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 10412, 'leaves': 58136, 'dead_swap': 51500, 'pool_swap_excluded': 36}
+  [heartbeat] nodes=500000 results=2159 |S|=8 k=57 {'nodes': 500000, 'dead_det': 311967, 'dead_interior': 1177, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 11509, 'leaves': 61313, 'dead_swap': 52718, 'pool_swap_excluded': 36}
+stratum 9 (p=4, frame swap on): 2159 contact sets (mod stabilizer, |stab|=64), sizes {10: 176, 11: 328, 12: 491, 13: 499, 14: 385, 15: 191, 16: 71, 17: 14, 18: 4}, 318.1s, stats {'nodes': 503014, 'dead_det': 313493, 'dead_interior': 1190, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 11664, 'leaves': 61952, 'dead_swap': 52764, 'pool_swap_excluded': 36}
+rc 0
+=== stratum 10 19:35:25
+  [heartbeat] nodes=120000 results=1320 |S|=12 k=56 {'nodes': 120000, 'dead_det': 76572, 'dead_interior': 616, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 3714, 'leaves': 16095, 'dead_swap': 6901, 'pool_swap_excluded': 40}
+  [heartbeat] nodes=140000 results=1320 |S|=11 k=59 {'nodes': 140000, 'dead_det': 87332, 'dead_interior': 850, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 4682, 'leaves': 19490, 'dead_swap': 8151, 'pool_swap_excluded': 40}
+stratum 10 (p=4, frame swap on): 1320 contact sets (mod stabilizer, |stab|=32), sizes {10: 104, 11: 184, 12: 267, 13: 297, 14: 253, 15: 150, 16: 55, 17: 10}, 126.4s, stats {'nodes': 141282, 'dead_det': 87932, 'dead_interior': 866, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 4725, 'leaves': 19732, 'dead_swap': 8296, 'pool_swap_excluded': 40}
+rc 0
+=== stratum 14 19:37:32
+  [heartbeat] nodes=1140000 results=16572 |S|=16 k=41 {'nodes': 1140000, 'dead_det': 594236, 'dead_interior': 57994, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 85111, 'leaves': 127014, 'dead_swap': 148618, 'pool_swap_excluded': 34}
+  [heartbeat] nodes=1160000 results=16572 |S|=11 k=48 {'nodes': 1160000, 'dead_det': 601636, 'dead_interior': 59777, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 88234, 'leaves': 129430, 'dead_swap': 151485, 'pool_swap_excluded': 34}
+stratum 14 (p=5, frame swap on): 16572 contact sets (mod stabilizer, |stab|=16), sizes {10: 575, 11: 920, 12: 1409, 13: 1970, 14: 2526, 15: 2774, 16: 2587, 17: 1930, 18: 1158, 19: 524, 20: 199}, 1874.2s, stats {'nodes': 1170766, 'dead_det': 605159, 'dead_interior': 60769, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 90654, 'leaves': 130697, 'dead_swap': 152791, 'pool_swap_excluded': 34}
+rc 0
+=== stratum 15 20:08:47
+  [heartbeat] nodes=2320000 results=64102 |S|=14 k=49 {'nodes': 2320000, 'dead_det': 1267984, 'dead_interior': 57235, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 139612, 'leaves': 192336, 'dead_swap': 470490, 'pool_swap_excluded': 45}
+  [heartbeat] nodes=2340000 results=64126 |S|=15 k=81 {'nodes': 2340000, 'dead_det': 1277108, 'dead_interior': 57740, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 141771, 'leaves': 194202, 'dead_swap': 474969, 'pool_swap_excluded': 45}
+  [heartbeat] nodes=2360000 results=64126 |S|=16 k=52 {'nodes': 2360000, 'dead_det': 1287405, 'dead_interior': 58302, 'dead_volume': 0, 'dead_size': 0, 'dead_excluded_forced': 143083, 'leaves': 195912, 'dead_swap': 479377, 'pool_swap_excluded': 45}
+rc 0
+=== stratum 17 20:48:47

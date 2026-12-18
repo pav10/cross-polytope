@@ -129,14 +129,69 @@ def g9():
                         ('verify/verify_coordinate_sections.py', 'COORDINATE SECTIONS PASS'),
                         ('verify/verify_frame_swap.py', 'FRAME SWAP PASS'),
                         ('verify/verify_stratum11.py', 'STRATUM11 PASS'),
+                        ('verify/verify_stratum15.py', 'STRATUM15 PASS'),
+                        ('verify/verify_stratum15_bb.py', 'STRATUM15BB PASS'),
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
     from cp4.strata import EXCLUDED, REMAINING
     assert EXCLUDED == {20, 21, 22, 23, 24, 26, 27, 29, 32, 33, 34, 35, 36, 37, 38, 28, 31, 12, 13, 16, 18, 19, 6, 7, 25, 30}
-    return f'{len(EXCLUDED)} of 39 strata excluded by exact certificates; remaining {REMAINING}'
+    return (f'{len(EXCLUDED)} of 39 strata excluded by exact certificates (cp4.strata.EXCLUDED); remaining {REMAINING}; '
+            'stratum 15 also excluded by the certified B&B (STRATUM15 §6; fast part checked here, full: scripts/stratum15_bb/run_cert.sh)')
 
 gate('G9 structural stratum exclusions', g9)
+def g10():
+    if not (os.path.exists('results/stageB2_11.json') and os.path.exists('results/stageB_11/set_00200.pkl')):
+        return 'SKIPPED (results/stageB2_11.json or results/stageB_11/set_00200.pkl absent)'
+    import mpmath as mpm
+    from cp4 import stagec as SC
+    R = pickle.load(open('results/stageB_11/set_00200.pkl', 'rb')); S, L = R['S'], R['leaves'][4]
+    res = json.load(open('data/strata.json'))[11]['residues']
+    f, t = SC.det_poly(L['x0'], L['basis'])
+    top = [s for s in SC.critical_points(f, t) if abs(abs(s[SC.D]) - SC.window(4)[1]) < 1e-15]
+    assert len(top) == 1, top
+    with mpm.workdps(60):
+        x = SC.point_x(L, [top[0][v] for v in t])
+        v = [SC.check_point(S, 4, res, L, [c * mpm.mpf(s) for c in x])[0] for s in ('1', '0.999', '1.001')]
+    assert v == ['admissible with contacts S', 'not admissible', 'contacts != S'], v
+    with tempfile.TemporaryDirectory() as d:
+        run(['scripts/stageC_stratum.py', '11', '--only', '200', '--out', f'{d}/c.json'])
+        C = json.load(open(f'{d}/c.json'))
+    got = {(x['leaf'], x['verdict'], x['trail'][-1].get('equality_points')) for x in C['leaves']}
+    assert got == {(4, 'zeta', 1), (6, 'zeta', 1)}, got
+    return "Stage C on zeta's set 200: leaves 4, 6 -> zeta (one admissible point at +-4D*, contacts S); perturbed frames rejected"
+
+gate('G10 Stage C known answers (zeta set 200)', g10)
+def g11():
+    from cp4.msolve_backend import msolve_path, critical_value_polynomial_msolve
+    f, ref = 'results/stageB_11/set_00200.pkl', 'results/stageB2_11/set_00200.json'
+    if not (os.path.exists(f) and os.path.exists(ref)):
+        return f'SKIPPED ({f} or {ref} absent)'
+    if msolve_path() is None:
+        return 'SKIPPED (msolve not installed: apt-get install msolve)'
+    import sympy as sp
+    from cp4.critical import critical_value_polynomial_any
+    R = pickle.load(open(f, 'rb')); D = sp.Symbol('D')
+    fac = lambda fl: {sp.Poly(g, D).monic() for g, _ in fl[1] if sp.Poly(g, D).degree() > 0}
+    for L in R['leaves']:                  # (a) the eliminants agree (factor sets) on all 9 leaves (dims 1-3)
+        assert fac(critical_value_polynomial_any(L['x0'], L['basis'])[0]) == \
+            fac(critical_value_polynomial_msolve(L['x0'], L['basis'])[0]), L['dim']
+    want = [x['status'] for x in json.load(open(ref))['results']]
+    got = {}
+    with tempfile.TemporaryDirectory() as d:  # (b) B2 verdicts, sympy and msolve paths, root classification as installed
+        for mode in ([], ['--msolve']):
+            run(['scripts/stageB2_stratum.py', '11', '--pkl', f, '--out', f'{d}/b.json'] + mode)
+            got[bool(mode)] = json.load(open(f'{d}/b.json'))['sets'][0]['status']
+    from collections import Counter
+    assert got[False] == got[True] == dict(Counter(want)), (got, Counter(want))
+    try:
+        import flint  # noqa
+        how = 'Arb root isolation'
+    except ImportError:
+        how = 'sympy intervals (python-flint absent)'
+    return f"zeta's set 200: msolve eliminants = sympy's on 9 leaves; B2 verdicts {got[True]} both ways ({how})"
+
+gate('G11 msolve B2 backend = sympy (zeta set 200)', g11)
 gate('G7a merged-search zeta witness path', lambda: (run(['scripts/merged_witness_zeta.py']).strip().endswith('WITNESS OK') or (_ for _ in ()).throw(AssertionError('merged witness'))) and 'zeta labels survive all merged-search prunes')
 print('ALL PASS' if ok_all else 'SOME GATES FAILED')
 sys.exit(0 if ok_all else 1)

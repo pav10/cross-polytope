@@ -39,6 +39,8 @@ src/cp4/faces.py      Stage B1 (face data, LP pruning, ambient-orbit reduction, 
                       eutaxy=True: eutaxy leaf prune, Lemma B.6)
 src/cp4/covectors.py  certified covectors of the contact arrangement; LP-free column pre-filter of B1 (Lemma B.3)
 src/cp4/critical.py   Stage B2 (eliminant of critical values of det on an affine family)
+src/cp4/msolve_backend.py  B2 eliminant by msolve (dim 4-6; [Num], gate G11)
+src/cp4/stagec.py     Stage C (critical points + cell/admissibility/contact checks; cell cover by bisection) [Num]
 src/cp4/merged.py     merged Stage A + B1 search prototype (PLAN §4; infeasible frame-first, DEAD_ENDS B13)
 scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, stageB_critical_zeta, classify_catalog,
                       probe_A6_frame_facets, merged_run (--estimate K = Knuth tree-size estimate), merged_witness_zeta,
@@ -46,13 +48,20 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
                       stageB_witness_supporting (G6s: zeta and D4 paths in supporting mode),
                       stageB_stratum (stratum-wide B1 driver, per-set checkpoints; --summary),
                       stageB2_stratum (B2 window check over B1 leaves; job-array task, --merge),
-                      slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch (job arrays)
+                      stageC_stratum (Stage C over the B2-flagged window/zeta leaves -> results/stageC_<sid>.json),
+                      slurm_stageB_stratum.sbatch / slurm_stageB2_stratum.sbatch / slurm_stageC_stratum.sbatch (job arrays)
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
+docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
+scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
+scripts/mas/          prototypes of the 18 Dec tracks: rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
+                      heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
-                      verify_common_descent (index one: 35 admissibility tests) - all in G9
+                      verify_stratum15 (axis case 8/9, candidate 544/625),
+                      verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
+                      of Theorem 15) - all in G9
 ```
 
 ## Commands
@@ -69,10 +78,16 @@ SID=11 sbatch --array=0-299 --export=ALL scripts/slurm_stageB_stratum.sbatch   #
 python3 scripts/stageB_stratum.py 11 --summary   # B1 progress; --only k runs one set locally
 SID=11 sbatch --array=0-199 --export=ALL scripts/slurm_stageB2_stratum.sbatch  # B2 over the leaves (resubmit until done)
 python3 scripts/stageB2_stratum.py 11 --merge    # combine B2 results -> results/stageB2_11.json
+python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs 3] [--resume]   # Stage C -> results/stageC_11.json
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageC_stratum.sbatch   # Stage C, deferred leaves, 1 per task
+python3 scripts/stageC_stratum.py 11 --status deferred --merge results/stageC_11_deferred --out results/stageC_11_deferred.json
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2m_stratum.sbatch   # B2 by msolve on pending/deferred leaves
+python3 scripts/stageB2_stratum.py 11 --msolve --merge  # -> results/stageB2m_11.json; window leaves -> Stage C with
+                                       # STATUS=window,zeta B2=results/stageB2m_11.json (slurm_stageC_stratum.sbatch)
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
-installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). Recommended to add: `msolve`
-(B2 for dim A = 5, 6).
+installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
+`apt-get install msolve`) and `python-flint` (certified root isolation in B2).
 
 ## Environment
 * Pavlo's cluster: SLURM, partition `ffa`, 5–10 GB RAM, 12 h wall time. Pavlo runs cluster jobs; Claude writes
@@ -80,10 +95,11 @@ installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). Re
 * The claude.ai Project "Cross-polytopes" holds the literature PDFs and older scripts (several superseded —
   see DEAD_ENDS A1–A4 before using any of them).
 
-## Where we are (23 Nov 2026)
-**Theory first:** 26 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
-BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225).
-**13 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17** (STATUS §3). Search rejections by float LPs are not
+## Where we are (18 Dec 2026)
+**Theory first:** 27 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
+BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225),
+STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026).
+**12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
 
 **Stratum 11 (ζ's)** is now a search problem of cluster size:
@@ -112,16 +128,34 @@ yet certified (THEORY_REVIEW §4).
     accepted LP cells are float noise around the 10⁻⁹ threshold (STATUS §4). This is Pavlo's call; the exact
     alternative is an exact LP for borderline cells.
 
+* **B2 is complete** for all 1 469 sets (16 Dec 2026): window 116, zeta 8, deferred 100 (dim 3, over the memory cap),
+  pending 12 048 (dim 4–6).
+* **Stage C** (`scripts/stageC_stratum.py`, gate G10): all 124 B2-flagged leaves (116 window, 8 zeta) are decided [Num]:
+  122 closed (no admissible lattice with contacts S at a window critical point), 2 = ζ (set 200, contacts exactly S).
+  Sets 201–203 reach ζ's lattice with extra contacts. Deferred leaves: `--status deferred` (cover only, no eliminant).
+
 **Next work:**
 * **Stratum-11 B1 is complete** (Pavlo's cluster: 1 469 sets, 9.9·10⁸ nodes, ≈ 3 000 CPU-h, 637 555 leaves; ζ
   found). Next: the B2 array for the 47 830 leaves of dim ≤ 3 (`slurm_stageB2_stratum.sbatch`).
 * The 589 725 leaves of dim 4–6: the two-sided eutaxy pre-filter in B2 (Lemma B.6′) dropped 97 % of them on set
   #1468; the B2 array now reports how many survive as `pending`; msolve for those (PLAN §3).
 * Equality classification: one critical point over p·D* in every `zeta` leaf (shown for ζ's own S, G5S).
-* Stage C for any window root.
+* Stage C for the 12 048 pending dim 4–6 leaves (msolve, or the cover); exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
-* Theory: stratum 17 (COMMON_FACET §6.3) and the fiber-offset argument for strata 1, 8, 9, 10, 15.
+* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: integrate it into `stageB2_stratum.py` and run it on the cluster pickles.
+  - A leaf whose direction space contains rank-one matrices can hold a critical lattice only on a whole flat of
+    constant det.
+  - I_L = (1) closes the leaf with an exact certificate: 87 % of a local sample of pending dim-4–6 leaves, and all
+    10 of its window leaves.
+  - Lemma 6, the Hessian test, filters Stage-C points.
+  - The prototype is in `scripts/mas/rankone/`.
+* **Stratum 17 by the stratum-15 engine** (docs/STRATUM15_BB.md §5, `scripts/mas/core15_17/bb17.py`): 12
+  parameters, 3 sign patterns, ≈ 1.6·10⁷ nodes, ≈ 15–20 CPU-h [Num forecast]. First check the relaxed minimum
+  under the 27 vectors and run a pilot sub-box.
+* Conjectures 14.R and 9.R (docs/HEAVY_STRATA.md): finite vector relaxations that would delete strata 14 (≈ 90 % of
+  the remaining B1 estimate) and 9. The engine of STRATUM15_BB may prove them if the row faces can be fixed.
+* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally; D₅ ≤ 0.40575).
 
 The original full B1 on ζ's S (G6, 46 leaves, incomplete) is superseded by G6S; its cluster job
 (`scripts/slurm_stageB_zeta.sbatch`) is no longer needed.

@@ -1,5 +1,11 @@
 # PLAN — the computation that proves Theorem Z
 
+**Update, 18 December 2026.** Stratum 15 is excluded (STRATUM15 §6, [P+C]); 12 strata remain. New tools:
+* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4), next to integrate into `stageB2_stratum.py`;
+* the certified multilinear box branch-and-bound (STRATUM15_BB), next for stratum 17.
+
+See STATUS §3, "Multi-agent theory pass".
+
 **Theory update, 9 November 2026.** Before using the original campaign plan
 below, read `THEORY_REVIEW.md`, `BLOCK_COUPLING.md`, `FACET_LAYERS.md` and
 `COORDINATE_SECTIONS.md`: their proved reductions exclude 25 of the 39 strata,
@@ -208,12 +214,28 @@ This is complete, because THEORY Thms 5.1–5.2 hold for every choice of support
    the leaves, 47 830 have dim ≤ 3 (sympy, a few hundred CPU-h) and 589 725 have dim 4–6.
    * Positive-dimensional critical ideals are handled by lex elimination (STATUS §3); they no longer stop B2.
    * Every `zeta` leaf records its equality fibre (`zeta_fibre`: one critical point over p·D* or not).
+   * **First cluster B2 run (15 Dec 2026):** 1 434 of 1 469 sets done. Totals: eutaxy2 595 306, clear 2 115,
+     pending 8 613, above 71, below 4, zeta 8, **window 84**. The other 35 sets' tasks were OOM-killed by sympy
+     Gröbner blow-ups. Each elimination now runs in a capped child process; over-limit leaves are `deferred` and go
+     to msolve with the pending ones. The 84 window roots are Stage C candidates.
    * Dim 0: exact |det x0|. Dim 1–3: sympy eliminant. Dim ≥ 4: *pending* (msolve).
    * The window [2p/3, p·D*) is checked exactly, by isolating intervals, against the CRootOf p·D*, for the roots of
      R(D) **and** R(−D), since det may be negative on a family.
    * Roots in the window are listed for Stage C. On ζ's own S: 10 leaves clear, 3 above, 2 = p·D* (ζ in both
      orientations), 0 in the window (gate G5S).
-4. **Stage C** for listed window roots: not automated yet.
+4. **Stage C** (`src/cp4/stagec.py`, `python3 scripts/stageC_stratum.py 11 [--pkl-dir DIR] [--jobs N]` →
+   `results/stageC_11.json`; gate G10 on ζ's set 200). For each flagged leaf, until one step decides it:
+   * `zeta` leaves: every real critical point with |det| in [2p/3, p·D*] is solved (grevlex + FGLM, shape lemma,
+     mpmath at 60 digits) and checked for cell membership, admissibility (coefficient bound from the inverse) and
+     contact set;
+   * window leaves: a **cover** of the cell in t by bisection. A box closes if it misses the cell (LP), if an
+     interval ∂f/∂tᵢ excludes 0, if interval |f| avoids the window, or if one Γ-vector c ∉ S has
+     max ‖cX‖₁ ≤ 2 on box ∩ cell (16 LPs: a short vector or an extra contact). Then the critical points are
+     checked (zero-dimensional ideals), or the fibres V(∇f, f − v) at rational values v (positive-dimensional
+     ideals), then a larger cover.
+   Every verdict is [Num] (float LPs and mpmath). **Run (16 Dec 2026): all 92 flagged leaves decided, 90 closed,
+   2 = ζ (set 200); no survivor. After the complete B2 (16 Dec): 124 flagged
+   leaves, 122 closed, 2 = ζ** (STATUS §4).
 5. **Still open:**
    * **the 589 725 leaves of dim 4–6**: the two-sided eutaxy pre-filter in B2 (Lemma B.6′) dropped 97 % of the
      post-B1 leaves of set #1468, so expect ≈ 2·10⁴ to remain (one set only). The filter runs before the dimension check, so the default B2
@@ -240,7 +262,8 @@ on the cluster. Positive-dimensional critical sets (non-zero-dimensional ideal) 
 handled by restricting to the component (they arise e.g. when A contains a direction along which f is
 constant).
 
-**Stage C** (only for leaves with a root in the band): locate real critical points (msolve), check the
+**Stage C** (only for leaves with a root in the band; implemented for dim ≤ 3 as `cp4.stagec`, see the
+pipeline step 4 above — the original recipe follows): locate real critical points (msolve), check the
 strict sign conditions of the face datum (cell membership), the frame condition (Thm 6.1: all `|cᵢ|≤1`,
 quadruple dets ≤ 1), then exact admissibility of `ΓX` via `cp4.lattice.is_admissible_exact`
 (Fincke–Pohst bound, never fixed coefficient boxes). A surviving critical point below `p·D*` would be a

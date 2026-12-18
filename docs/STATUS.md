@@ -64,6 +64,58 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**Multi-agent theory pass, 18 December 2026 (five tracks, each adversarially verified).** Summary; the details,
+the verdicts and the scripts are in the docs named.
+* **Stratum 15 excluded [P+C]** (STRATUM15 §6, `docs/STRATUM15_BB.md`, `scripts/stratum15_bb/`). Every admissible
+  realization has det Λ > 81/100 > D*. The proof is a certified box branch-and-bound over the five 8-parameter
+  cases of STRATUM15 §4d: 317 775 leaves, every one checked in exact arithmetic by two independent checkers,
+  and the cover replayed exactly. **27 of 39 strata are excluded; 12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17.**
+  `cp4.strata.EXCLUDED` does not yet contain 15. Adding it would make the frame-swap rule (A6) cut swaps into stratum
+  15, and that changes the Stage-A set counts the gates check (G4: 1 469 sets for stratum 11) and the cluster runs
+  built on them. It is sound, since det > 81/100. Do it together with a new Stage A for the strata that are still
+  to run.
+* **Reduced B2 for leaves with rank-one directions [P]**, with per-leaf exact certificates [P+C] (`docs/RANK_ONE.md`).
+  - det is affine along a rank-one direction u vᵀ (a facet-parallel shear). By Thm B.1′, a critical lattice in a
+    leaf whose direction space contains such directions spans a whole flat X + R of critical points of constant det.
+  - So B2 can be run on a (d − r)-dimensional slice with an overdetermined ideal I_L. If I_L = (1), the leaf holds
+    no critical lattice. R is computed exactly from (S, signs) alone.
+  - Sample of 280 pending-type leaves of dim 4–6 from four stratum-11 sets (biased towards #832):
+    * r > 0 in 278;
+    * I_L = (1) in 244 (87.1 %), each confirmed by an exact sympy basis [1];
+    * all 10 full-B2 window leaves of the sample vanish.
+  - The savings on the cluster population are [Num]/[Conj] until it runs there.
+  - Also proved: Lemma 5 (pencils force σ·Λ = 2Z, then det ≥ 5/6) and Lemma 6 (second-order test: G = tr(X⁻¹N_kX⁻¹N_l)
+    must be NSD; it is a Stage-C filter).
+  - A leaf with r > 0 never holds a strict local minimum, hence never ζ.
+* **Axis fibers [P] / [P+C]** (`docs/AXIS_FIBER.md`).
+  - Lemma F: an admissible Λ containing 2e₁ has det Λ = 2 det π(Λ), with a fiber criterion. Lemma P: the pair
+    inequality.
+  - Theorem X1: a hand-structured proof of the X₁-axis case of stratum 15 (det ≥ 89/108) [P+C].
+  - Exact case minima: X₁ axis (928 − 79√79)/243 = 0.92935; X₄ axis ≤ 22/25 (this corrects the 8/9 table entry).
+  - The axis constant c₄ := min det over admissible Λ ∋ 2e₁ is ≈ 0.85235, only 5.5 % above D* [Num/P+C attained].
+    So one-axis-row arguments cannot cheaply close strata 9 and 10.
+* **Heavy strata [P] / [P+C] / [Conj]** (`docs/HEAVY_STRATA.md`).
+  - The frames of Λ_ζ lie only in strata 0, 2, 3, 5 and 11 [P+C, at ζ itself]. So strata 0, 2, 3 and 5 cannot be
+    closed by any bound that ignores the max-det or frame-swap structure.
+  - Exact admissible lattices:
+    * stratum 14: (3214 − 91√91)/2700 = 0.86886;
+    * stratum 9: D₉ ≈ 0.83875, root of 64D³ − 48D² + 93D − 82;
+    * stratum 4: 12468/14641 = 0.85158, which corrects the older 0.891.
+
+    All three are [P+C]. **They are not local minima** (descent directions exist), so they are known answers only
+    for searches without local-minimum prunes.
+  - Stratum-14 structure lemma [P].
+  - Conjectures 14.R and 9.R [Conj]: finite vector relaxations that would delete strata 14 and 9. They are
+    numerically tight and not refuted. 14.R alone is ≈ 90 % of the remaining B1 estimate.
+* **Higher dimensions [P] / [P+C] / [Conj]** (`docs/HIGHER_DIM.md`).
+  - Strata are linear Lee codes. n = 5 has exactly 913 strata [P+C]. The block rule excludes 208 of them
+    unconditionally, using D₄ ≥ 2/3 only.
+  - D₅ ≤ 0.4057545… by an exact admissible lattice [P+C], so δ_L(C₅) ≥ 0.6572.
+  - Facet-layer constant L_n [P]. Stochastic determinant inequality det P ≥ 1 − n + tr P [P].
+  - Index-one theorem in every n: S = A_n, modulo [Cite] Heller and Brylawski–Lucas.
+  - Small-index conjecture [Conj]: it would remove strata 14 and 17 in n = 4.
+  - [Num] The n = 4 pipeline does not scale to n = 5 without new theory.
+
 **Stratum 30 excluded, 10 November 2026 [P] (exact checks: G9). 26 of 39 strata excluded; 13 remain:
 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17.** `docs/COMMON_FACET.md` §3–3c. Every admissible realization of
 stratum 30 has **det Λ ≥ 196/225 = 0.871 > 81/100 > D***; 8/9 is attained (sharp axis lattice, 16 minimal pairs).
@@ -103,6 +155,17 @@ admissible, because the vector (½, ¾, −¼, −5/4), outside the cube, has no
 STRATUM11 §3, DEAD_ENDS A14). Programme to settle stratum 11 without search (it must use vectors outside the cube):
 * a local configuration theorem on ζ's face-datum region, extending audit Prop 3.2;
 * a budget configuration lemma, as for stratum 30.
+
+**Stratum 15: common facet plus a disjoint pair, 18 December 2026 [P] / [P+C] / [Num]. Excluded (STRATUM15 §6) [P+C].** `docs/STRATUM15.md`.
+In relabelled frame coordinates Γ = ℤ⁴ + ℤ(0,⅓,⅓,⅓) + ℤ(½,0,0,½). Rows 2–4 lie on one facet, and
+supp X₁ ∩ supp X₄ = ∅ [P]. The norm-4/3 vectors give a per-coordinate inequality (STRATUM15 (1)) [P].
+*Axis case* (rows 2–4 axis rows): det ≥ 8/9, attained [P] / [P+C].
+*Upper bound* [P+C]: an exact admissible lattice of the stratum (max-det frame, 14 minimal pairs) has
+det 544/625 = 0.8704 > D* (`verify/verify_stratum15.py`, gate G9). It is a *strict local minimum* of |det| under
+only 9 constraints: the 3 shell vectors, the 5 of norm 4/3 and (½,⅓,−⅔,−⅙). Certificate: positive multipliers and
+active rank 16 [P+C] (STRATUM15 §4c). No search found anything lower [Num]. Up to norm 2, the facet rows alone are
+constrained only by the three D_r (facet-functional lemma, STRATUM15 §2b) [P].
+The general case is settled by the certified branch-and-bound of STRATUM15 §6 (above); the same engine is the plan for stratum 17.
 
 **Strata 17 and 30: structure and necessary conditions, 9 November 2026 [P].**
 Rows 2–4 lie on one facet, Λ = (ℤc ⊕ Λ''_0) + ℤh, and det Λ = d_V(h)·‖N‖_∞/3.
@@ -409,6 +472,12 @@ facet-only frame-symmetry pass reproduces 14 304 nodes and the same LP-dead, fil
 | Strict-slack tolerance of the B1 LPs (ζ's S, supporting + ball + eutaxy, static) | Along the run, 42 % of the accepted child cells (1 138 of 2 718) have max slack t < 10⁻⁷ and **none has 10⁻⁷ ≤ t < 10⁻⁵**. They are degenerate cells, almost surely empty in exact arithmetic, kept by float noise around the default threshold 10⁻⁹; 6.6 % of the verdicts flip when redundant rows are added. These cells are why the node counts of G6S (55 613) and G6Z (51 396) differ. With threshold 10⁻⁶ the run is **complete in 24 610 nodes (2.1× fewer) with the same 9 leaves (count and dimensions), ζ found**. `stageB_stratum.py --slack-tol` (recorded in the checkpoints) — the default stays 10⁻⁹; switching is the owner's call. Rigorous route: decide borderline cells (10⁻⁹ < t < 10⁻⁵) by an exact LP | scratchpad `ballcmp.py`, `tol_run.py` |
 | **Stage B1, all of stratum 11 (Pavlo's cluster, November 2026)** | `stageB_stratum.py 11` (supporting + ball + pre-filter + frame symmetry + determine + eutaxy, static, slack 10⁻⁹): **all 1 469 sets complete**, 989 216 806 nodes, 10 767 566 CPU-s (≈ 3 000 CPU-h). **637 555 leaves**: dim 0: 78, 1: 547, 2: 6 029, 3: 41 176, 4: 146 743, 5: 253 868, 6: 189 114. ζ's set #200 has ζ's datum at leaves 4 and 6. Float prunes not yet certified | `results/stageB_11_summary_cluster.json` (the cluster's `--summary`; the local `stageB_11_summary.json` is rewritten by gate G6Z); the per-set checkpoints stay on the cluster |
 | B2 on ζ's G6S leaves with equality fibres (G5S) | 10 clear, 3 above, 2 at p·D*; in both ζ leaves the cubic factor has exactly 3 complex critical points over its 3 roots, so ζ's frame is the only critical point at 4D* in each family | `results/stageB2_zeta_G6S.json` |
+| **Stage C, stratum 11, on the B2-flagged leaves (December 2026)** [Num] | `scripts/stageC_stratum.py 11` (`cp4.stagec`) on the 92 leaves that the first cluster B2 run (1 434 of 1 469 sets) flags: 84 `window` (a critical value of \|det\| in [8/3, 4D*)) and 8 `zeta` (value 4D*). **Every window leaf is closed**: 66 by the cell cover (bisection in t; a box closes if it misses the cell, if an interval ∂f/∂tᵢ excludes 0, if interval \|f\| avoids the window, or if one Γ-vector c ∉ S has max ‖cX‖₁ ≤ 2 on box ∩ cell), 2 by a larger cover (806/240, 1257/9189: 2·10⁵ and 1.4·10⁵ boxes, ≈ 1 h each), 12 by the fibres V(∇f, f − v) at rational v, 4 by their critical points (all outside the half-open cell). **Equality:** in ζ's set 200 (leaves 4, 6) the only critical point at ±4D* is admissible with contacts exactly S (ζ); in sets 201–203 the single point at 4D* is the same lattice with 15 contacts ⊋ S. So no critical lattice in the window survives among the flagged leaves. [Num]: float LPs, mpmath interval arithmetic and 60-digit points; not an exact certificate. Not covered: the 35 B2 sets unfinished on the cluster (resubmission with the capped child, PR #15) and the 8 613 `pending` leaves of dim 4–6 (msolve). Gate G10 (set 200; perturbed frames rejected) | `results/stageC_11.{json,log}`, `results/stageB2_11.json` (cluster merge) |
+| **B2 resubmission, stratum 11 (16 Dec 2026)** | With the capped child (PR #15) **all 1 469 sets are done**: eutaxy2 621 844, clear 3 361, pending (dim 4–6) 12 048, **deferred 100** (dim 3; 3 GB / 30 min cap), above 74, below 4, zeta 8, **window 116** (32 new: 30 in set 832, 2 in set 1450) | `results/stageB2_11.json` |
+| **Stage C on the window leaves of the complete B2 run** [Num] | the 32 new window leaves: all closed (29 by the cell cover, 3 by their critical points). **Total: 124 flagged leaves (116 window, 8 zeta): 122 closed, 2 = ζ (set 200)**; no survivor | `results/stageC_11.{json,log}` |
+| **B2 msolve backend (17 Dec 2026)** [Num] | `cp4.msolve_backend` (`msolve -e d`, elimination over Q, multi-modular: correct with high probability, no certificate) + certified real-root isolation by Arb (`python-flint`, replaces sympy's `intervals(eps=1e-40)`, which took up to 3 min on one degree-23 factor). Gate G11: the eliminants equal sympy's on all 9 leaves of ζ's set 200 and the B2 verdicts agree (7 clear, 2 ζ); on 24 random dim-1–3 leaves of 6 sets the factor sets are identical (12 more skipped: sympy > 2 min). Pending leaves of set 1468: 202 in 9 min (2.7 s/leaf), **92 window**, 110 clear — the eliminant flags about half, so Stage C carries the dim-4–6 work. pending leaves go through `stageB2_stratum.py --msolve` (`slurm_stageB2m_stratum.sbatch`), then Stage C | gate G11 |
+| **Stage C cover on pending dim-4–6 leaves, sample (17 Dec 2026)** [Num] | set 1468: 9/9 closed by cover(20000) in 2–5 s (1–19 boxes); sets 217, 233: 10/12 closed in 4–176 s, 2 (217/786, 217/2524) open after cover(20000)+cover(100000) under time caps (oversubscribed CPU) | scratchpad |
+| **Stage A, remaining strata, frame-swap rule on (17 Dec 2026)** [Num] (float prunes) | contact sets mod stabiliser: **1: 605, 2: 88, 3: 4, 4: 3 807, 5: 581, 8: 1 700, 9: 2 159, 10: 1 320, 14: 16 572**; 15: > 64 000 after 2.4·10⁶ nodes (40-min cap; rerun uncapped); 17: running. Knuth B1 estimates (cluster options, 4–6 random sets × 80 probes; the same sampler gives 1.7·10⁹ nodes for stratum 11 against the actual 9.9·10⁸): total nodes 1: 2.4·10⁷, 2: 1.7·10⁷, 3: 8·10⁴, 4: 3.1·10⁸, 5: 2.6·10⁸, 8: 7.9·10⁷, 9: 1.6·10⁸, 10: 9.3·10⁷, **14: 9.6·10⁹**; at the cluster's 0.011 s/node: ≈ 2 900 CPU-h for strata 1–5, 8–10 together, ≈ 29 000 CPU-h for 14 | `results/stageA_<sid>.json` |
 | Common test set at index one | J = 45 pairs over all 125 spanning trees: 10 edges + **35 inequalities** (COMMON_DESCENT §4) | `verify/verify_common_descent.py` (G9) |
 | Stratum 31 bound | 9/10 strengthened to **10/9** (BLOCK_COUPLING §3) | — |
 
