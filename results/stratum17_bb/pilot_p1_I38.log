@@ -1,4 +1,0 @@
-pattern 1 sub-box 38/64
-build 50000 9 141s
-built nodes 66211 leaves 33106 193s
-RESULT pattern 1 K 6 I 38 leaves 33106 {'lpinf': 32187, 'vinf': 919} exact failures 0 cover True build 193s check 224s

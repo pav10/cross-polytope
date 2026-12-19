@@ -219,9 +219,6 @@ At about 300–600 nodes/s per core (4 096 vertices plus one LP per node) that i
 so cluster-sized but small: 3 patterns as a job array, plus the exact check. With 27 vectors: §5.1.
 The margin is larger than in stratum 15: the best frame known has det ≈ 0.945, so |det X| ≈ 5.67 against 4.86. *(Correction, STRATEGY_REVIEW §1.2: descent with 41 vectors of norm ≤ 2 finds relaxed det 15/16 = 0.9375, attained by an exact admissible lattice; the margin is 15.7 %.)*
 
-*Pilot, 19 Dec 2026: `docs/STRATUM17_BB.md` (driver `scripts/stratum17_bb/s17.py`). The Knuth figures below are
-too low: a sweep over 192 sub-boxes gives 6.4·10⁷ nodes, and the real trees ran 1–2.5× over their Knuth means.*
-
 ### 5.1 Measurements (27 vectors of norm ≤ 2; 150 Knuth probes each; heavy-tailed)
 | pattern | mean | median | max probe |
 |---|---|---|---|

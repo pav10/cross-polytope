@@ -75,9 +75,6 @@ scripts in `scripts/mas/strategy_review/`).
   the repo copy `scripts/mas/strategy_review/verB/s8ind.py`). Negative control at 17/5 > 4·68/81: 8 cases stay
   open, as they must. The normalisation (112 cases) is proved in STRATUM8 §2 and checked by an orbit closure over
   all 50 176 sign/support patterns. Excluding 8 does not change any Stage-A root exclusion (stratum 11: 1 469 sets).
-* **Stratum 17 pilot [Num]/[P+C per sub-box]** (19 Dec 2026, `docs/STRATUM17_BB.md`): 6 sub-boxes certified
-  exactly (196 872 leaves, 0 failures); negative control at 57/10 stalls at the 15/16 lattice. Forecast 100–250
-  CPU-h for the stratum; the cost is infeasibility leaves, not det. Cluster array ready.
 * **Triage [P+C]/[Num].** A realization-wide bound cannot exist for strata 0, 2, 3, 5, 11 (they contain frames of
   Λ_ζ: 831/80/24/9/1 of its 945) [P+C]; the fixed-list relaxation degenerates on stratum 1 (exact singular frame
   satisfying every Γ₁ vector of norm ≤ 7/2) and needs norm ≤ 5/2 on stratum 10 (exact frame of det 115/144
