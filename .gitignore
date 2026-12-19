@@ -5,3 +5,4 @@ results/stratum15_bb/*.pkl
 scripts/mas/**/*.pkl
 scripts/mas/**/*.jsonl
 scripts/mas/**/*.log
+results/stratum17_bb/*.live
