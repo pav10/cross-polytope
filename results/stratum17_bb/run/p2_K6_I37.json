@@ -1,0 +1,1 @@
+{"pat": 2, "K": 6, "I": 37, "status": "done", "leaves": 107344, "kinds": {"lpinf": 103658, "vinf": 3681, "lpdet": 5}, "failures": 0, "cover": true, "build_s": 628, "check_s": 635, "source": "pilot_p2_I37.log"}
