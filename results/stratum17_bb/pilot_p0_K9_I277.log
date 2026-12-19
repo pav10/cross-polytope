@@ -1,0 +1,4 @@
+pattern 0 sub-box 277/512
+build 50000 7 142s
+built nodes 69721 leaves 34861 196s
+RESULT pattern 0 K 9 I 277 leaves 34861 {'lpinf': 34305, 'vinf': 556} exact failures 0 cover True build 196s check 202s

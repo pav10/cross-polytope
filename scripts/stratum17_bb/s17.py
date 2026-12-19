@@ -150,12 +150,21 @@ def results():
     return out
 
 
-def plan(K0=6):
+PRESPLIT = ROOT / 'results/stratum17_bb/knuth_K6.json'
+
+
+def plan(K0=6, thr=1e6):
+    """Boxes whose K0 Knuth mean (PRESPLIT, from knuth_sweep.py) exceeds thr nodes start as their 8 children."""
     R = results(); todo = []; done = []; failed = []
+    heavy = set()
+    if PRESPLIT.exists():
+        heavy = {(r['pat'], r['K'], r['I']) for r in json.loads(PRESPLIT.read_text()) if r['mean'] > thr}
 
     def visit(pat, K, I):
         r = R.get((pat, K, I))
-        if r is None: todo.append((pat, K, I))
+        if r is None and (pat, K, I) in heavy:
+            for j in range(8): visit(pat, K + 3, 8 * I + j)
+        elif r is None: todo.append((pat, K, I))
         elif r['status'] == 'done': done.append(r)
         elif r['status'] == 'timeout':
             for j in range(8): visit(pat, K + 3, 8 * I + j)

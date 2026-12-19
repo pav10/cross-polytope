@@ -164,9 +164,10 @@ yet certified (THEORY_REVIEW §4).
     10 of its window leaves.
   - Lemma 6, the Hessian test, filters Stage-C points.
   - The prototype is in `scripts/mas/rankone/`.
-* **Stratum 17 by the stratum-15 engine** (docs/STRATUM15_BB.md §5, `scripts/mas/core15_17/bb17.py`): 12
-  parameters, 3 sign patterns, ≈ 1.6·10⁷ nodes, ≈ 15–20 CPU-h [Num forecast]. First check the relaxed minimum
-  under the 27 vectors and run a pilot sub-box.
+* **Stratum 17 by the stratum-15 engine** (docs/STRATUM17_BB.md, `scripts/stratum17_bb/`): pilot done (6 sub-boxes
+  certified, negative control stalls at 15/16 as it must). Forecast ≈ 0.6–1.6·10⁸ nodes, 100–250 CPU-h incl. the
+  exact check [Num]; ready for Pavlo's cluster: `s17.py plan`, `sbatch --array=0-99 scripts/stratum17_bb/slurm_s17.sbatch`,
+  re-plan and resubmit until `s17.py status` is done.
 * Conjectures 14.R and 9.R (docs/HEAVY_STRATA.md): finite vector relaxations that would delete strata 14 (≈ 90 % of
   the remaining B1 estimate) and 9. The engine of STRATUM15_BB may prove them if the row faces can be fixed.
 * Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally); D₅ ≤ 781/2000 and

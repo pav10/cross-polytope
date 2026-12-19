@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stratum 17 by the certified box B&B (docs/STRATUM17_BB.md).  Job array over results/stratum17_bb/todo.txt.
+# Stratum 17 by the certified box B&B (docs/STRATUM17_BB.md; plan pre-splits the 13 boxes with Knuth mean > 1e6 nodes).  Job array over results/stratum17_bb/todo.txt.
 #   python3 scripts/stratum17_bb/s17.py plan            # first time: 3 x 64 boxes
 #   sbatch --array=0-99 scripts/stratum17_bb/slurm_s17.sbatch
 #   python3 scripts/stratum17_bb/s17.py plan            # after the array: timed-out boxes -> 8 children each
@@ -9,7 +9,7 @@
 #SBATCH --job-name=s17bb
 #SBATCH --partition=ffa
 #SBATCH --time=12:00:00
-#SBATCH --mem=4G
+#SBATCH --mem=6G
 #SBATCH --cpus-per-task=1
 #SBATCH --output=results/stratum17_bb/slurm_%A_%a.log
 NT=${SLURM_ARRAY_TASK_COUNT:-100}
