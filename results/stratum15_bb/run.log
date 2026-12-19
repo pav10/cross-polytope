@@ -1,0 +1,40 @@
+[18:06:15] builds done
+==> build_core-1.log <==
+built -1 nodes 201975 leaves 100988 153s
+
+==> build_core1.log <==
+built 1 nodes 107399 leaves 53700 79s
+
+==> build_x1.log <==
+built nodes 101005 leaves 50503 61s
+
+==> build_x40.log <==
+built nodes 59581 leaves 29791 35s
+
+==> build_x41.log <==
+built nodes 166585 leaves 83293 101s
+[18:19:07] original checks done
+[18:28:29] all done
+CHECKED s -1 part 0 {'lpinf': 84710, 'vdet': 759, 'lpdet': 11826, 'vinf': 3693} failed 0 [] 423s
+CHECKED s 1 part 0 {'lpinf': 46501, 'vinf': 2514, 'lpdet': 4443, 'vdet': 242} failed 0 [] 190s
+CHECKED x1 0 0 {'lpinf': 40928, 'vinf': 7509, 'lpdet': 2029, 'vdet': 37} failed 0 [] 320s
+CHECKED x4 0 0 {'lpinf': 22761, 'vinf': 5036, 'lpdet': 1796, 'vdet': 198} failed 0 [] 211s
+CHECKED x4 1 0 {'lpinf': 31102, 'vinf': 5332, 'lpdet': 4877, 'vdet': 336} failed 0 [] 345s
+CHECKED x4 1 1 {'lpinf': 30868, 'vinf': 5563, 'lpdet': 4838, 'vdet': 377} failed 0 [] 343s
+COVER s -1 True
+COVER s 1 True
+COVER x1 0 True 50503
+COVER x4 0 True 29791
+COVER x4 1 True 83293
+SAMPLE core-1 {'lpinf': 84710, 'vdet': 759, 'lpdet': 11826, 'vinf': 3693} failed 0 [] 315s
+SAMPLE core1 {'lpinf': 46501, 'vinf': 2514, 'lpdet': 4443, 'vdet': 242} failed 0 [] 153s
+SAMPLE x1 {'lpinf': 40928, 'vinf': 7509, 'lpdet': 2029, 'vdet': 37} failed 0 [] 281s
+SAMPLE x40 {'lpinf': 22761, 'vinf': 5036, 'lpdet': 1796, 'vdet': 198} failed 0 [] 182s
+SAMPLE x41 {'lpinf': 31102, 'vinf': 5332, 'lpdet': 4877, 'vdet': 336} failed 0 [] 242s
+SAMPLE x41 {'lpinf': 30868, 'vinf': 5563, 'lpdet': 4838, 'vdet': 377} failed 0 [] 244s
+COVER {'vol_ok': True, 'inside': True, 'used': 100988, 'n': 100988} 4s
+COVER {'vol_ok': True, 'inside': True, 'used': 53700, 'n': 53700} 2s
+COVER {'vol_ok': True, 'inside': True, 'used': 50503, 'n': 50503} 2s
+COVER {'vol_ok': True, 'inside': True, 'used': 29791, 'n': 29791} 1s
+COVER {'vol_ok': True, 'inside': True, 'used': 83293, 'n': 83293} 3s
+grep: run.log: input file is also the output

@@ -1,0 +1,7 @@
+check 0 100988 0 0s
+check 20000 100988 0 88s
+check 40000 100988 0 249s
+check 60000 100988 0 294s
+check 80000 100988 0 378s
+check 100000 100988 0 422s
+CHECKED s -1 part 0 {'lpinf': 84710, 'vdet': 759, 'lpdet': 11826, 'vinf': 3693} failed 0 [] 423s

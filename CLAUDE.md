@@ -40,6 +40,7 @@ src/cp4/faces.py      Stage B1 (face data, LP pruning, ambient-orbit reduction, 
 src/cp4/covectors.py  certified covectors of the contact arrangement; LP-free column pre-filter of B1 (Lemma B.3)
 src/cp4/critical.py   Stage B2 (eliminant of critical values of det on an affine family)
 src/cp4/msolve_backend.py  B2 eliminant by msolve (dim 4-6; [Num], gate G11)
+src/cp4/rankone.py    reduced B2: rank-one directions of a leaf, I_L on a (d-r)-slice (RANK_ONE Thm 4; gate G12)
 src/cp4/stagec.py     Stage C (critical points + cell/admissibility/contact checks; cell cover by bisection) [Num]
 src/cp4/merged.py     merged Stage A + B1 search prototype (PLAN §4; infeasible frame-first, DEAD_ENDS B13)
 scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, stageB_critical_zeta, classify_catalog,
@@ -53,15 +54,17 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
 docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
+docs/STRATEGY_REVIEW.md   18 Dec 2026 whole-strategy review (engine triage, certification gap, route ranking)
 scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
-scripts/mas/          prototypes of the 18 Dec tracks: rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
+scripts/stratum8_bb/  Theorem 8 certificate checkers: run_cert.sh (~10 min; the gate verify_stratum8.py is the third)
+scripts/mas/          prototypes of the 18 Dec tracks (strategy_review/: the whole-strategy review, stratum 8 in frontA/verA/verB): rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
                       heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
-                      of Theorem 15) - all in G9
+                      of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s) - all in G9
 ```
 
 ## Commands
@@ -84,6 +87,9 @@ python3 scripts/stageC_stratum.py 11 --status deferred --merge results/stageC_11
 SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2m_stratum.sbatch   # B2 by msolve on pending/deferred leaves
 python3 scripts/stageB2_stratum.py 11 --msolve --merge  # -> results/stageB2m_11.json; window leaves -> Stage C with
                                        # STATUS=window,zeta B2=results/stageB2m_11.json (slurm_stageC_stratum.sbatch)
+SID=11 sbatch --array=0-99 --export=ALL scripts/slurm_stageB2r_stratum.sbatch   # reduced B2 (RANK_ONE Thm 4) on open leaves
+python3 scripts/stageB2_stratum.py 11 --rankone --merge # -> results/stageB2r_11.json (flat-empty / r0 / window ...);
+                                       # then Stage C with B2=results/stageB2r_11.json (r0 rows keep their old verdict)
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
@@ -96,11 +102,18 @@ installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `m
   see DEAD_ENDS A1–A4 before using any of them).
 
 ## Where we are (18 Dec 2026)
-**Theory first:** 27 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
+**Theory first:** 28 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
 BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225),
-STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026).
-**12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
+STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026), STRATUM8 (8, same engine; 19 Dec).
+**11 remain: 0, 1, 2, 3, 4, 5, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
+
+**Whole-strategy review (18 Dec 2026, `docs/STRATEGY_REVIEW.md` — read §0 and §2 before any cluster run).**
+* **Stratum 8 is excluded** [P+C] (docs/STRATUM8.md; gate G9 `verify/verify_stratum8.py`; in `cp4.strata.EXCLUDED`).
+* Engine per stratum: box B&B for 8, 17, 9, 10 (and 14 if a ≤ 100 CPU-h experiment says so); certified pipeline
+  for 0, 2, 3, 5, 11 (ζ frames, zero margin) and 1, 4 (degenerate relaxations, DEAD_ENDS A18).
+* No search output is yet a proof: B1 must emit exact Farkas checks on the fly (the stratum-11 float run becomes
+  the known answer for a certified rerun). Do not launch more float-only proof runs.
 
 **Stratum 11 (ζ's)** is now a search problem of cluster size:
 * **Conjecture 11.A is false.** An exact frame of det 115/144 satisfies the 7-point and cube constraints; its short
@@ -143,7 +156,8 @@ yet certified (THEORY_REVIEW §4).
 * Stage C for the 12 048 pending dim 4–6 leaves (msolve, or the cover); exact certificates for Stage C.
 * Certificates for the float prunes of Stage A (hull, volume, quadruples) and B1 (STATUS §3).
 * Faster LPs (warm start) and prefix sharing across sets (PLAN §3).
-* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: integrate it into `stageB2_stratum.py` and run it on the cluster pickles.
+* **Reduced B2 (docs/RANK_ONE.md Thm 4)**: implemented (`--rankone`, `slurm_stageB2r_stratum.sbatch`, G12); next: the
+  cluster array on stratum 11's ~13 500 open leaves, then Stage C on `results/stageB2r_11.json`.
   - A leaf whose direction space contains rank-one matrices can hold a critical lattice only on a whole flat of
     constant det.
   - I_L = (1) closes the leaf with an exact certificate: 87 % of a local sample of pending dim-4–6 leaves, and all
@@ -155,7 +169,8 @@ yet certified (THEORY_REVIEW §4).
   under the 27 vectors and run a pilot sub-box.
 * Conjectures 14.R and 9.R (docs/HEAVY_STRATA.md): finite vector relaxations that would delete strata 14 (≈ 90 % of
   the remaining B1 estimate) and 9. The engine of STRATUM15_BB may prove them if the row faces can be fixed.
-* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally; D₅ ≤ 0.40575).
+* Higher dimensions: docs/HIGHER_DIM.md (n = 5: 913 strata, 208 excluded unconditionally); D₅ ≤ 781/2000 and
+  D₆ ≤ 1591/9604 by Cools–Govaert circulants, strict local minima [P+C] (STRATEGY_REVIEW §4).
 
 The original full B1 on ζ's S (G6, 46 leaves, incomplete) is superseded by G6S; its cluster job
 (`scripts/slurm_stageB_zeta.sbatch`) is no longer needed.

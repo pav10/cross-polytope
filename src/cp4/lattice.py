@@ -87,7 +87,8 @@ def M_of_z(z):
             [2 - 2 * z, 2 + z, 2, 2 + z]]
 
 def B_of_z(z):
-    return [[x / 4 for x in row] for row in M_of_z(z)]
+    # integer entries of M(z) stay exact (int / 4 would give a float; STRATEGY_REVIEW §6)
+    return [[F(x, 4) if isinstance(x, int) else x / 4 for x in row] for row in M_of_z(z)]
 
 def zeta_float(prec_iter=200):
     lo, hi = F(1, 2), F(2, 3)

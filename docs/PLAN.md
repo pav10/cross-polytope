@@ -1,7 +1,17 @@
 # PLAN — the computation that proves Theorem Z
 
+**Strategy review, 18 December 2026 (`docs/STRATEGY_REVIEW.md`; read §0 and §2 before launching any cluster run).**
+Keep the skeleton (frames → strata → per-stratum argument), but choose the engine per stratum:
+* certified realization-wide box B&B for **8** (done: excluded [P+C], docs/STRATUM8.md), **17, 9, 10** (pilots first; stratum 10 with
+  the vectors of norm ≤ 5/2), and **14** only if a ≤ 100 CPU-h decision experiment forecasts ≤ 5·10³ CPU-h;
+* the contact-set pipeline, with certificates emitted on the fly, for **0, 2, 3, 5, 11** (ζ frames) and **1, 4**
+  (degenerate relaxations). The finished float stratum-11 B1 is the known answer for its certified rerun.
+* Stop: float-only B1 arrays as proof runs; any stratum-14 cluster run before the experiment; the pipeline (and the
+  Stage-A run) on 8, 9, 10, 17; `--slack-tol 1e-6`; more Stage-C cover time before the reduced B2 array.
+
 **Update, 18 December 2026.** Stratum 15 is excluded (STRATUM15 §6, [P+C]); 12 strata remain. New tools:
-* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4), next to integrate into `stageB2_stratum.py`;
+* reduced B2 for leaves with rank-one directions (RANK_ONE Thm 4): `stageB2_stratum.py --rankone` (G12), run after
+  the sympy and msolve B2 passes and before Stage C;
 * the certified multilinear box branch-and-bound (STRATUM15_BB), next for stratum 17.
 
 See STATUS §3, "Multi-agent theory pass".

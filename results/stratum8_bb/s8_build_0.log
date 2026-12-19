@@ -1,0 +1,58 @@
+stratum 8: vectors 52 cases 112
+built nodes 1 leaves 1 0s
+CASE 0 leaves 1 exact failures 0 cover True 0s
+built nodes 1 leaves 1 0s
+CASE 1 leaves 1 exact failures 0 cover True 0s
+built nodes 1 leaves 1 0s
+CASE 2 leaves 1 exact failures 0 cover True 0s
+built nodes 1 leaves 1 0s
+CASE 3 leaves 1 exact failures 0 cover True 0s
+built nodes 941 leaves 471 0s
+CASE 4 leaves 471 exact failures 0 cover True 2s
+built nodes 1089 leaves 545 0s
+CASE 5 leaves 545 exact failures 0 cover True 5s
+built nodes 1089 leaves 545 0s
+CASE 6 leaves 545 exact failures 0 cover True 8s
+built nodes 941 leaves 471 0s
+CASE 7 leaves 471 exact failures 0 cover True 10s
+built nodes 939 leaves 470 0s
+CASE 8 leaves 470 exact failures 0 cover True 13s
+built nodes 1039 leaves 520 0s
+CASE 9 leaves 520 exact failures 0 cover True 15s
+built nodes 1039 leaves 520 1s
+CASE 10 leaves 520 exact failures 0 cover True 18s
+built nodes 939 leaves 470 0s
+CASE 11 leaves 470 exact failures 0 cover True 21s
+built nodes 767 leaves 384 0s
+CASE 12 leaves 384 exact failures 0 cover True 23s
+built nodes 731 leaves 366 0s
+CASE 13 leaves 366 exact failures 0 cover True 25s
+built nodes 731 leaves 366 0s
+CASE 14 leaves 366 exact failures 0 cover True 28s
+built nodes 767 leaves 384 0s
+CASE 15 leaves 384 exact failures 0 cover True 31s
+built nodes 447 leaves 224 0s
+CASE 16 leaves 224 exact failures 0 cover True 32s
+built nodes 641 leaves 321 0s
+CASE 17 leaves 321 exact failures 0 cover True 33s
+built nodes 447 leaves 224 0s
+CASE 18 leaves 224 exact failures 0 cover True 34s
+built nodes 641 leaves 321 0s
+CASE 19 leaves 321 exact failures 0 cover True 36s
+built nodes 479 leaves 240 0s
+CASE 20 leaves 240 exact failures 0 cover True 37s
+built nodes 657 leaves 329 0s
+CASE 21 leaves 329 exact failures 0 cover True 39s
+built nodes 479 leaves 240 0s
+CASE 22 leaves 240 exact failures 0 cover True 40s
+built nodes 657 leaves 329 0s
+CASE 23 leaves 329 exact failures 0 cover True 42s
+built nodes 571 leaves 286 0s
+CASE 24 leaves 286 exact failures 0 cover True 43s
+built nodes 571 leaves 286 0s
+CASE 25 leaves 286 exact failures 0 cover True 44s
+built nodes 539 leaves 270 0s
+CASE 26 leaves 270 exact failures 0 cover True 46s
+built nodes 539 leaves 270 0s
+CASE 27 leaves 270 exact failures 0 cover True 47s
+TOTAL {'nodes': 0, 'leaves': 8856, 'fail': 0, 'cover': 28} {'vinf': 1488, 'lpinf': 3250, 'lpdet': 3434, 'vdet': 684} cases 28 47s

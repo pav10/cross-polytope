@@ -1,0 +1,38 @@
+FRONT C raw results (all [Num], float; nothing here is a proof). Scripts in this directory.
+
+== c15.py: SOS-2 on the sign cell of X* (stratum 15 core, known 3264/625=5.2224) ==
+cell of v* (zeros->+1): Solved 5.222401 1.4s ; (zeros->-1): Solved 5.222400 1.7s ; root SOS-2: -8.0 ; order 3 (Clarabel): allocation of 33.9 GB failed
+
+== signdfs.py TH=4.86 (s=-1, s=+1) ==
+root: free coords 32 of 36
+RESULT s -1 internal SOS 1 {'nodes': 41, 'lp_dead': 15, 'sos_internal': 4, 'sos_leaf': 2, 'open_leaf': 0, 'full_cells': 2, 'split_sdps': 0, 'unresolved': 0} LPs 2738 SDPs 26 112s
+  cell: SOS-2 bound 6.0000 sign +1 closed
+  cell: SOS-2 bound 6.0000 sign +1 closed
+root: free coords 32 of 36
+RESULT s 1 internal SOS 1 {'nodes': 59, 'lp_dead': 23, 'sos_internal': 2, 'sos_leaf': 5, 'open_leaf': 0, 'full_cells': 5, 'split_sdps': 0, 'unresolved': 0} LPs 3315 SDPs 36 133s
+  cell: SOS-2 bound 5.6693 sign +1 closed
+  cell: SOS-2 bound 6.0000 sign +1 closed
+  cell: SOS-2 bound 6.0000 sign +1 closed
+  cell: SOS-2 bound 5.6640 sign +1 closed
+  cell: SOS-2 bound 6.0000 sign +1 closed
+
+== trace.py (path of X*) ==
+depth0 -8.0 | d1 -4.008 | d2 -4.008 | d3 -4.000 | d4 -4.000 | d5 -0.0002 | d6 5.222400 | d7 5.222400
+
+== signdfs.py TH=5.3 negative control (s=-1) ==
+4 open full cells: SOS-2 5.2224, 5.2224, 5.2224, 5.2500; not closed by 12 sub-box SDPs each; 47 nodes, 80 SDPs, 164 s
+
+== zcell.py r=0.02 ==
+zero coordinates among 15x4: 0; smallest |coordinate| 0.0959; sign-valid radius 0.0192; SOS-2 bound 206.904320249 vs 256 D* = 206.904320231 (AlmostSolved, 323 s, 16 vars)
+
+== g14.py ==
+L14: |det|/5 = 0.8688581250000003  norms of the 14 vectors: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 3.37, 2.0, 2.74, 2.74, 2.0, 2.0, 2.63, 3.37]  row norms [2.0, 2.0, 2.0, 2.0]
+zero coordinates at L14: 2
+L14 full sign cell (zeros->+1): AlmostSolved  SOS-2 min|det X| >= 4.344290  i.e. det Lambda >= 0.868858   (L14: 0.868858, 14.R value 0.868858; TH 0.81)   110 localizing blocks, 91s
+KNUTH LP sign tree (L14 row pattern): nodes mean 1.03e+04 +- 4.2e+03 median 1.02e+03 max 6.23e+05 ; feasible full cells mean 1.17e+03 +- 8.7e+02 median 0 max 1.31e+05 ; depth 10.26 probes 150
+patterns: frame stabiliser 16; 68 row-facet patterns up to symmetry
+g14box.py: BOX-LP Knuth, 14.R on L14 pattern, TH 0.81: mean 4.13e+08 +- 2.2e+08, median 3.74e+06, max 4.08e+10, 200 probes, 456 tests/s
+
+== handelman.py / handelman14.py ==
+X* cell: 11 facets, 1365 products, LP optimal 5.2224000000 (1 s)
+L14 cell: 23 facets, 17550 products x 1819 moments, IPM optimal: |det X| >= 4.334491, det >= 0.866898 (133 s); simplex hit the 220 s limit

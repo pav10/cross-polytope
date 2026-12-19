@@ -42,6 +42,13 @@
     * The index-64 group of n = 5 has Lee weights {1, 3/2, 2}, not all 1.
     * In the core of stratum 15, "x discordant ⇒ ω_a, ω_b ≥ 0" needs x₁ > 0 > x₂.
     * The bound "p ≤ 19.8 in n = 4" is conditional on Theorem Z. The unconditional bound is p ≤ 24.
+18. **"A fixed list of short vectors closes every stratum without ζ-frames."** FALSE (18 Dec 2026, [P+C],
+    `scripts/mas/strategy_review/verB/exact_relax.py`).
+    * Stratum 1: X = (2e₁, 2e₂, 2e₃, e₁+e₂) is singular and satisfies ‖cX‖₁ ≥ 2 for every c ∈ Γ₁ of norm ≤ 7/2
+      (the first violated vector has norm 4). So no fixed-list box B&B can close stratum 1; stratum 4 is likely
+      the same [Num]. They need adaptive cuts or the contact-set pipeline.
+    * Stratum 10: an exact frame with rows of norm 2 and det/p = 115/144 = 0.7986 < D* satisfies every Γ₁₀ vector of
+      norm ≤ 9/4; it fails only at (½,−½,−5/4,−¼), of norm 5/2. Stratum 10 needs the vectors of norm ≤ 5/2.
 
 ## B. Computational approaches that failed (measured)
 
@@ -105,6 +112,14 @@
     No leaf has one: 0 of 646 dim-4–6 leaves of set #832, and none of ζ's leaves. The reason is that the tie side
     puts most σ_j = +1 coordinates on the closed side, and then σ·v = 0 kills v. Use Theorem 4 of RANK_ONE (reduced
     B2) instead, which needs no such test.
+
+**Strategy review, 18 Dec 2026 (STRATEGY_REVIEW §3).** Rejected as routes, with measured or proved reasons:
+* box B&B on strata 0, 2, 3, 5, 11 (margin exactly 0 at ζ's frames [P]); unreduced box B&B on 11 and 14 (≈ 10⁸ nodes
+  per sign pattern [Num]);
+* global convex relaxations: Cohn–Elkies / Dostert-type bounds are not strata-aware and not sharp (0.913 vs 0.8249
+  [Num]); root-level Lasserre (the linearised root problem has true minimum −8, so no order helps);
+* a Voronoi-type cell walk as a proof engine (no completeness theorem for this non-convex cell complex);
+* `--slack-tol 1e-6` without an exact borderline test.
 
 ## C. Process rules learned the hard way
 

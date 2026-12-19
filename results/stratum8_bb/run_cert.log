@@ -1,0 +1,8 @@
+TOTAL {'nodes': 0, 'leaves': 8856, 'fail': 0, 'cover': 28} {'vinf': 1488, 'lpinf': 3250, 'lpdet': 3434, 'vdet': 684} cases 28 47s
+TOTAL {'nodes': 0, 'leaves': 8810, 'fail': 0, 'cover': 28} {'lpinf': 3262, 'vinf': 1492, 'lpdet': 3410, 'vdet': 646} cases 28 47s
+TOTAL {'nodes': 0, 'leaves': 10476, 'fail': 0, 'cover': 28} {'lpinf': 2528, 'vinf': 2264, 'lpdet': 4748, 'vdet': 936} cases 28 54s
+TOTAL {'nodes': 0, 'leaves': 10476, 'fail': 0, 'cover': 28} {'vinf': 2264, 'lpdet': 4748, 'lpinf': 2528, 'vdet': 936} cases 28 53s
+TOTAL cases 28 leaves 8856 failures 0 cover ok 28 {'vinf': 1488, 'lpinf': 3250, 'lpdet': 3434, 'vdet': 684}
+TOTAL cases 28 leaves 8810 failures 0 cover ok 28 {'lpinf': 3262, 'vinf': 1492, 'lpdet': 3410, 'vdet': 646}
+TOTAL cases 28 leaves 10476 failures 0 cover ok 28 {'lpinf': 2528, 'vinf': 2264, 'lpdet': 4748, 'vdet': 936}
+TOTAL cases 28 leaves 10476 failures 0 cover ok 28 {'vinf': 2264, 'lpdet': 4748, 'lpinf': 2528, 'vdet': 936}

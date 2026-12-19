@@ -64,12 +64,39 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
+scripts in `scripts/mas/strategy_review/`).
+* **Stratum 8 excluded [P+C]** (recorded 19 Dec 2026: `docs/STRATUM8.md`, gate G9 `verify/verify_stratum8.py`,
+  `cp4.strata.EXCLUDED`; **28 of 39 excluded, 11 remain: 0, 1, 2, 3, 4, 5, 9, 10, 11, 14, 17**). Every admissible
+  realization has |det X| > 81/25, i.e. det Λ > 81/100 > D*.
+  Certified box B&B, 112 cases × 4 parameters (disjoint supports forced by the unit shell), the 52 vectors of Γ₈ of
+  norm ≤ 2. Three exact checkers agree: the repo's Farkas checker (38 618 leaves, 0 failures, cover 112/112), a third
+  independent checker on all leaves, and an LP-free integer checker on dyadic boxes (867 516 nodes, 33 s; rerun from
+  the repo copy `scripts/mas/strategy_review/verB/s8ind.py`). Negative control at 17/5 > 4·68/81: 8 cases stay
+  open, as they must. The normalisation (112 cases) is proved in STRATUM8 §2 and checked by an orbit closure over
+  all 50 176 sign/support patterns. Excluding 8 does not change any Stage-A root exclusion (stratum 11: 1 469 sets).
+* **Triage [P+C]/[Num].** A realization-wide bound cannot exist for strata 0, 2, 3, 5, 11 (they contain frames of
+  Λ_ζ: 831/80/24/9/1 of its 945) [P+C]; the fixed-list relaxation degenerates on stratum 1 (exact singular frame
+  satisfying every Γ₁ vector of norm ≤ 7/2) and needs norm ≤ 5/2 on stratum 10 (exact frame of det 115/144
+  satisfying all vectors of norm ≤ 9/4) [P+C, DEAD_ENDS A18]. Strata 17, 9, 10 are box-B&B candidates [Num]; 14 is
+  undecided between engines.
+* **Certification gap.** No search output is yet part of a proof. B1 stores leaves, not dead nodes, so the
+  stratum-11 B1 must be rerun with on-the-fly exact Farkas checks to become [P+C]. `cp4/lp.py` maps a non-optimal
+  solver status to "infeasible"; this must not count as a rejection in a certified run.
+* **Local facts at ζ.** The closed cell of ζ is a tetrahedron with vertices (z,u,v) = (½,±½,0), (⅔,0,±⅔) and
+  |det| 53/64, 70/81; every lattice in it is admissible with contact set exactly S [P+C].
+* **Higher dimensions.** The Cools–Govaert circulant circ(−1,−4,4,5,6) gives **D₅ ≤ 781/2000 = 0.3905** [P+C], a
+  strict local minimum (25 pairs, contact rank 25, positive exact multipliers); circ(−3,−4,5,4,9,3) gives
+  D₆ ≤ 1591/9604, a strict local minimum by an exact second-order certificate [P+C]. The lattices are
+  Cools–Govaert's; the certificates are new.
+* Errata fixed: stratum-15 leaf total 318 275 (was 317 775); `cp4.lattice.B_of_z` now exact on integer entries.
+
 **Multi-agent theory pass, 18 December 2026 (five tracks, each adversarially verified).** Summary; the details,
 the verdicts and the scripts are in the docs named.
 * **Stratum 15 excluded [P+C]** (STRATUM15 §6, `docs/STRATUM15_BB.md`, `scripts/stratum15_bb/`). Every admissible
   realization has det Λ > 81/100 > D*. The proof is a certified box branch-and-bound over the five 8-parameter
-  cases of STRATUM15 §4d: 317 775 leaves, every one checked in exact arithmetic by two independent checkers,
-  and the cover replayed exactly. **27 of 39 strata are excluded; 12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17.**
+  cases of STRATUM15 §4d: 318 275 leaves, every one checked in exact arithmetic by two independent checkers,
+  and the cover replayed exactly. **27 of 39 strata are excluded; 12 remain: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 17** (since 19 Dec: 28 and 11, stratum 8 excluded, STRATUM8).
   `cp4.strata.EXCLUDED` does not yet contain 15. Adding it would make the frame-swap rule (A6) cut swaps into stratum
   15, and that changes the Stage-A set counts the gates check (G4: 1 469 sets for stratum 11) and the cluster runs
   built on them. It is sound, since det > 81/100. Do it together with a new Stage A for the strata that are still
@@ -87,6 +114,9 @@ the verdicts and the scripts are in the docs named.
   - Also proved: Lemma 5 (pencils force σ·Λ = 2Z, then det ≥ 5/6) and Lemma 6 (second-order test: G = tr(X⁻¹N_kX⁻¹N_l)
     must be NSD; it is a Stage-C filter).
   - A leaf with r > 0 never holds a strict local minimum, hence never ζ.
+  - **Implemented** (18 Dec 2026): `cp4.rankone` and `stageB2_stratum.py --rankone` (RANK_ONE §8), gate G12. Next
+    step: run the cluster array `slurm_stageB2r_stratum.sbatch` on stratum 11's open leaves, then Stage C on
+    `results/stageB2r_11.json`.
 * **Axis fibers [P] / [P+C]** (`docs/AXIS_FIBER.md`).
   - Lemma F: an admissible Λ containing 2e₁ has det Λ = 2 det π(Λ), with a fiber criterion. Lemma P: the pair
     inequality.

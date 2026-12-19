@@ -1,0 +1,9 @@
+[18:01:56] start core-
+build -1 20000 9 14s
+build -1 40000 11 29s
+build -1 60000 7 43s
+build -1 100000 9 74s
+build -1 120000 7 89s
+build -1 160000 7 121s
+build -1 180000 9 137s
+built -1 nodes 201975 leaves 100988 153s

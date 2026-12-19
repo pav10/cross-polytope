@@ -25,16 +25,15 @@ def _int_line(q, gens):
     P = sp.Poly(sp.expand(q), *gens)
     if P.is_zero:
         return None
-    den = sp.ilcm(*[sp.fraction(c)[1] for c in P.coeffs()])
+    den = sp.ilcm(1, 1, *[sp.fraction(c)[1] for c in P.coeffs()])
     return str((P * den).as_expr()).replace('**', '^').replace(' ', '')
 
 
-def critical_value_polynomial_msolve(x0, basis, timeout=None, threads=1, mem_gb=None):
-    f, t = det_poly(x0, basis)
-    if not t:
-        raise ValueError('dim 0: no elimination needed')
-    gens = list(t) + [D]
-    lines = [l for l in (_int_line(q, gens) for q in [sp.diff(f, v) for v in t] + [D - f]) if l is not None]
+def eliminate(polys, tvars, timeout=None, threads=1, mem_gb=None):
+    """Generator of (polys) ∩ Q[D] by `msolve -e len(tvars)` (tvars eliminated, D last) as a sympy factor list,
+    or None when msolve reports the empty variety ([-1]).  [Num] (multi-modular, no certificate)."""
+    gens = list(tvars) + [D]
+    lines = [l for l in (_int_line(q, gens) for q in polys) if l is not None]
     exe = msolve_path()
     if exe is None:
         raise RuntimeError('msolve not found (set $MSOLVE or install it)')
@@ -46,15 +45,15 @@ def critical_value_polynomial_msolve(x0, basis, timeout=None, threads=1, mem_gb=
             if mem_gb:
                 import resource
                 lim = int(mem_gb * 2**30); resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
-        r = subprocess.run([exe, '-e', str(len(t)), '-g', '2', '-t', str(threads), '-f', fin, '-o', fout],
+        r = subprocess.run([exe, '-e', str(len(tvars)), '-g', '2', '-t', str(threads), '-f', fin, '-o', fout],
                            capture_output=True, text=True, timeout=timeout, preexec_fn=cap)
         if r.returncode != 0:
             raise RuntimeError(f'msolve rc {r.returncode}: {r.stderr[:300]}')
         out = open(fout).read()
     body = '\n'.join(l for l in out.splitlines() if not l.startswith('#'))
     body = body.strip()
-    if body.startswith('[-1]'):                 # empty variety: no critical point at all
-        return sp.factor_list(sp.Integer(1), D), f, t, None
+    if body.startswith('[-1]'):                 # empty variety
+        return None
     m = re.match(r'^\[(.*)\]\s*:?\s*$', body, re.S)
     if not m:
         raise RuntimeError(f'unexpected msolve output: {body[:200]}')
@@ -67,4 +66,14 @@ def critical_value_polynomial_msolve(x0, basis, timeout=None, threads=1, mem_gb=
     R = polys[0]
     for p in polys[1:]:
         R = sp.gcd(R, p)
-    return sp.factor_list(R, D), f, t, None
+    return sp.factor_list(R, D)
+
+
+def critical_value_polynomial_msolve(x0, basis, timeout=None, threads=1, mem_gb=None):
+    f, t = det_poly(x0, basis)
+    if not t:
+        raise ValueError('dim 0: no elimination needed')
+    R = eliminate([sp.diff(f, v) for v in t] + [D - f], t, timeout=timeout, threads=threads, mem_gb=mem_gb)
+    if R is None:                               # empty variety: no critical point at all
+        return sp.factor_list(sp.Integer(1), D), f, t, None
+    return R, f, t, None

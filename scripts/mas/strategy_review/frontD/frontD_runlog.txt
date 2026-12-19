@@ -1,0 +1,53 @@
+=== cg5.py ===
+(3, -2, 1) det 38 lambda1 6 kissing 14 box [1, 1, 1] D_n(lambda1=2)= 38/27 1.4074074074074074 density 18/19 0.9473684210526315
+(-1, -4, 4, 5, 6) det 39050 lambda1 20 kissing 50 box [1, 1, 1, 1, 1] D_n(lambda1=2)= 781/2000 0.3905 density 1600/2343 0.6828851899274434
+(-3, -4, 5, 4, 9, 3) det 1247344 lambda1 28 kissing 72 box [2, 2, 2, 2, 2, 2] D_n(lambda1=2)= 1591/9604 0.16566014160766349 density 38416/71595 0.536573783085411
+=== cg5_local.py ===
+(3, -2, 1) pairs 7 zero coords among contacts 0 LP min of first-order relative det change: 6.938893903907228e-17
+(-1, -4, 4, 5, 6) pairs 25 zero coords among contacts 0 LP min of first-order relative det change: 0.0
+(-3, -4, 5, 4, 9, 3) pairs 36 zero coords among contacts 0 LP min of first-order relative det change: -5.551115123125783e-17
+=== cg_rank.py ===
+circ (3, -2, 1) n 3 pairs 7 contact rank 7 of 9 => cell dim 2
+  KKT solvable; free params 0
+  multipliers min 1/19 max 2/19 all positive: True
+circ (-1, -4, 4, 5, 6) n 5 pairs 25 contact rank 25 of 25 => cell dim 0
+  KKT solvable; free params 0
+  multipliers min 1717/234300 max 1613/117150 all positive: True
+circ (-3, -4, 5, 4, 9, 3) n 6 pairs 36 contact rank 33 of 36 => cell dim 3
+  KKT solvable; free params 3
+  max-min multiplier (float LP): 0.001722860734488645
+=== cg6_hess.py ===
+(3, -2, 1) det 38 kernel dim 2 grad [0, 0]
+  Hessian of sign*det on the cell, eigenvalues: [12.000000, 4.0000000]
+  total degree of det on cell 3
+(-3, -4, 5, 4, 9, 3) det 1247344 kernel dim 3 grad [0, 0, 0]
+  Hessian of sign*det on the cell, eigenvalues: [4019683.3 + 0.e-11*I, 67099.018 + 0.e-7*I, 148163.6 + 0.e-7*I]
+  total degree of det on cell 6
+=== cg6_exact.py ===
+exact rational multipliers: min 307/178192 = 0.0017228607344886415  all positive: True  free params 3
+leading principal minors of the Hessian of |det| on ker N: [3877552/25, 13004239256256/25, 999055305801326592/25]  PD: True
+=== cg_frame.py ===
+(3, -2, 1) pairs 7 index distribution of n-subsets of minimal vectors {0: 6, 1: 28, 2: 1} max-det index 2 classes mod 2 hit 7 of 7 max per class 1
+(-1, -4, 4, 5, 6) pairs 25 index distribution of n-subsets of minimal vectors {0: 23997, 1: 25872, 2: 3171, 3: 90} max-det index 3 classes mod 2 hit 25 of 31 max per class 1
+=== zcell.py ===
+contact equations hold identically on the 3-parameter family
+distinct sign inequalities: 26
+sign polytope P: vertices 4
+  p=(z,u,v)= ('1/2', '-1/2', '0') |det|= 53/64 0.828125 tight 5 lambda1=2 pairs_at_min=15 adm=True
+  p=(z,u,v)= ('1/2', '1/2', '0') |det|= 53/64 0.828125 tight 5 lambda1=2 pairs_at_min=15 adm=True
+  p=(z,u,v)= ('2/3', '0', '-2/3') |det|= 70/81 0.8641975308641975 tight 6 lambda1=2 pairs_at_min=15 adm=True
+  p=(z,u,v)= ('2/3', '0', '2/3') |det|= 70/81 0.8641975308641975 tight 6 lambda1=2 pairs_at_min=15 adm=True
+facets of P: 4
+=== zstar.py ===
+rank N = 13
+dependency space dim 2
+Gale vectors: [('1/2', '1/2'), ('1/2', '-1/2'), ('-1/2', '1/2'), ('1/2', '-1/2'), ('-1/2', '1/2'), ('-1/2', '1/2'), ('0', '-1'), ('1/2', '1/2'), ('-1/2', '-1/2'), ('-1/2', '1/2'), ('-1/2', '1/2'), ('0', '-1'), ('0', '-1'), ('1', '0'), ('0', '1')]
+contacts with zero Gale vector (in no dependency): 0
+cells in the star of zeta by dimension (16 - rank of tight set): {3: 1, 4: 68, 5: 508, 6: 1771, 7: 3795, 8: 5608, 9: 6045, 10: 4883, 11: 2980, 12: 1363, 13: 455, 14: 105, 15: 15, 16: 1} total 27598
+  of which dim<=6: 2348
+LP cross-check mismatches (300 random subsets): 0
+non-contact q in [-3,3]^4 checked: 1185 ; smallest min-norm over the tetrahedron: (2.25, (1, 0, 0, -1), array([ 0.5, -0. , -0. ]))
+=== analyse5 T=781/2000 ===
+excluded by forced-support blocks (unconditional, > 1/2): 213  conditional on Thm Z: 218
+layer hypothesis holds (det >= 35/96 only): 60
+remaining after blocks: 700 types Counter({'facet>=3': 472, 'blocks': 98, 'empty': 86, 'pairs-only': 44})

@@ -1,0 +1,12 @@
+FRONT A scratch (18 Dec 2026).  Nothing in the repository was edited.  ~37 CPU-min used.
+genbb.py        generic wrapper: frame rows on closed faces of the l1 sphere -> Problem/Cert of scripts/stratum15_bb (read-only import)
+s8.py           stratum 8, 112 cases x 4 parameters, TH = 324/100: build + exact check (repo checker) + cover; certs in s8cert/
+                rerun: for k in 0 1 2 3; do python3 s8.py all $((k*28)) $((k*28+28)); done     (4 x ~50 s)
+                result: 38 618 leaves, 0 exact failures, cover True in 112/112 (s8_run_*.log)
+s8_indep.py     independent exact re-check (own X(v), det, rows, vector list): python3 s8_indep.py 40 7 -> 4 168 leaves, 0 failures;
+                exact volume sums = root volume in 112/112 cases.  Full run: python3 s8_indep.py 100000 0 (~25 min)
+s8_sanity.py / s8_neg.py   random falsification (191 262 feasible points, min |det| 3.516); negative control TH = 3.40: 8 cases stuck
+knuth_pair.py   Knuth for strata 9 (norm <= 2) and 10 (norm <= 5/2): kn9.log, kn10.log;  run9.py pilots (not finished in 240 s)
+kn14.py         Knuth for stratum 14, 4 sign patterns, 30 probes (kn14.log)
+desc_*.log      relaxed minima by scripts/mas/heavy_strata/hs_descent.py (strata 8, 9, 10, 17, 1)
+miller_cap.py   Stage A with max_size = 40: identical output for strata 11, 5, 10 (cap*.log)

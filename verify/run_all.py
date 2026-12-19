@@ -131,13 +131,16 @@ def g9():
                         ('verify/verify_stratum11.py', 'STRATUM11 PASS'),
                         ('verify/verify_stratum15.py', 'STRATUM15 PASS'),
                         ('verify/verify_stratum15_bb.py', 'STRATUM15BB PASS'),
+                        ('verify/verify_stratum8.py', 'STRATUM8 PASS'),
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
     from cp4.strata import EXCLUDED, REMAINING
-    assert EXCLUDED == {20, 21, 22, 23, 24, 26, 27, 29, 32, 33, 34, 35, 36, 37, 38, 28, 31, 12, 13, 16, 18, 19, 6, 7, 25, 30}
-    return (f'{len(EXCLUDED)} of 39 strata excluded by exact certificates (cp4.strata.EXCLUDED); remaining {REMAINING}; '
-            'stratum 15 also excluded by the certified B&B (STRATUM15 §6; fast part checked here, full: scripts/stratum15_bb/run_cert.sh)')
+    assert EXCLUDED == {20, 21, 22, 23, 24, 26, 27, 29, 32, 33, 34, 35, 36, 37, 38, 28, 31, 12, 13, 16, 18, 19, 6, 7, 25, 30, 8}
+    return (f'{len(EXCLUDED)} strata in cp4.strata.EXCLUDED, plus 15 = {len(EXCLUDED) + 1} of 39 excluded; '
+            f'remaining {[r for r in REMAINING if r != 15]}; '
+            'stratum 8 by the certified B&B (STRATUM8, checked here in full); stratum 15 also excluded by the certified B&B '
+            '(STRATUM15 §6; fast part checked here, full: scripts/stratum15_bb/run_cert.sh)')
 
 gate('G9 structural stratum exclusions', g9)
 def g10():
@@ -192,6 +195,23 @@ def g11():
     return f"zeta's set 200: msolve eliminants = sympy's on 9 leaves; B2 verdicts {got[True]} both ways ({how})"
 
 gate('G11 msolve B2 backend = sympy (zeta set 200)', g11)
+def g12():
+    from cp4.msolve_backend import msolve_path
+    if msolve_path() is None:
+        return 'SKIPPED (msolve not installed: apt-get install msolve)'
+    out = run(['verify/verify_rankone.py'])
+    assert 'RANKONE PASS' in out, out[-400:]
+    f = 'results/stageB_11/set_00200.pkl'
+    with tempfile.TemporaryDirectory() as d:   # the --rankone pass on zeta's set: r = 0, earlier verdicts carried
+        run(['scripts/stageB2_stratum.py', '11', '--pkl', f, '--rankone', '--out', f'{d}/r.json'])
+        st = json.load(open(f'{d}/r.json'))['sets'][0]
+    assert st['status'] == {'r0': 9}, st['status']
+    zl = sorted(x['leaf'] for x in st['flagged'] if x.get('prev_status') == 'zeta')
+    assert zl == [4, 6], zl
+    return ("reduced B2 (RANK_ONE Thm 4): zeta's set 200 has r = 0 (leaves 4, 6 keep 'zeta'); fixture of set 832: "
+            "4 flat-empty (exact [1]), (D-6)(27D-98), no window root")
+
+gate('G12 rank-one reduced B2 known answers', g12)
 gate('G7a merged-search zeta witness path', lambda: (run(['scripts/merged_witness_zeta.py']).strip().endswith('WITNESS OK') or (_ for _ in ()).throw(AssertionError('merged witness'))) and 'zeta labels survive all merged-search prunes')
 print('ALL PASS' if ok_all else 'SOME GATES FAILED')
 sys.exit(0 if ok_all else 1)
