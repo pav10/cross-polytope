@@ -1,0 +1,3 @@
+pattern 0 sub-box 53/64
+built nodes 3625 leaves 1813 10s
+RESULT pattern 0 K 6 I 53 leaves 1813 {'lpinf': 1795, 'vinf': 18} exact failures 0 cover True build 10s check 11s

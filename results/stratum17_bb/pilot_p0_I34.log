@@ -1,0 +1,7 @@
+pattern 0 sub-box 34/64
+build 50000 9 136s
+build 100000 13 269s
+build 150000 7 401s
+build 200000 11 538s
+build 450000 9 1216s
+build 500000 11 1367s
