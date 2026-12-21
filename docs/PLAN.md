@@ -4,12 +4,10 @@
 by integer Stage A, the 291 reduced sets by exact B1, and 9,094 of the
 11,080 resulting families by a partial exact B2 pass. The replay commands
 and measured CPU budget are there. Keep the global selection in
-CONTACT_REDUCTION §§7–8. Strata 1 and 4 are complete for that selection.
-The remaining work is in 2, 3, 5 and 11. POLAR clears
-all 767 residual families of stratum 2 sets 0, 1 and 21 by cubic
-certificates. Remove these sets from `results/exact_budget.json` to
-obtain the current list of 1,219 families. Test the same method on
-the 379 remaining families in stratum 2 and the 678 in stratum 5.
+CONTACT_REDUCTION §§7–8. Strata 1, 2, 4 and 5 are complete for that
+selection after POLAR §§4–5. Read the remaining lists of strata 3 and
+11 in `results/exact_budget.json` for the current 162 families across
+29 sets. Stratum 11 includes the known equality witness in set 200.
 
 **Stratum 14 is excluded.** STRATUM14_SIGNS proves D > 81/100 with
 fourteen short vectors. Run `python3 verify/verify_stratum14_signs.py`

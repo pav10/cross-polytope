@@ -123,7 +123,38 @@ A numerical stationary point may suggest a missing pair. None of these
 numerical steps enters replay. The recorded generation plus replay took
 29.4 CPU-seconds and standalone replay took 8.2 CPU-seconds on this run.
 
-Subtract the three sets from the historical results/exact_budget.json.
-Stratum 2 retains 379 families across sets 2, 3, 4, 6, 11 and 22.
-The global list now has 1,219 families in 73 sets. This proves an
-exclusion for the joint minimum search only.
+## 5. Completion of the reduced searches for strata 2 and 5 [P+C]
+
+The same cubic lemma applies with p = 3 for stratum 5. The factor
+16 p³ in D is 432 there and 128 for stratum 2. The sign constraints
+and the supporting equations in Y have the same right sides in both
+strata. In particular the strict threshold for a missing pair stays 1.
+
+| Additional inputs | B1 masks | Earlier B2 | Whole cell | Missing pair | Remaining |
+|---|---:|---:|---:|---:|---:|
+| Stratum 2, seven other sets | 4,433 | 4,054 | 375 | 4 | 0 |
+| Stratum 5, all 116 sets | 3,603 | 2,925 | 672 | 6 | 0 |
+
+Six of the seven additional sets of stratum 2 contributed residual
+families. The full replay also checks the seventh. Of the 2,925 earlier
+exclusions in stratum 5, 33 use the forced slice from EXACT_B1 §5.
+The new certificates cover both orientations on each of the 1,057
+residual families without a bisection.
+
+Run the following commands alongside §4. The first checks the additional
+certificates in results/polar_2_5.jsonl in about 16.4 CPU-seconds.
+Their records prepend the stratum ID to the §4 format. The second
+also rechecks the earlier exclusions, including the forced slices.
+
+```sh
+python verify/verify_polar.py --extended
+python verify/verify_polar.py --extended --full
+```
+
+To regenerate, pass `--extended --generate /tmp/polar-extended.jsonl`
+with a fresh output path. Together the two full replays account for
+10,004 B1 masks. Under the joint selection of CONTACT_REDUCTION §§7–8,
+the outstanding entries in results/exact_budget.json are now precisely
+the remaining lists for strata 3 and 11, with 30 and 132 families
+respectively across 29 sets. The argument concerns global minimizers
+with the stated frame assignment.

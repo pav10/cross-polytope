@@ -8,7 +8,7 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 
 ---
 
-## Current proof search — four assignments outstanding
+## Current proof search — two assignments outstanding
 
 **[P+C]** EXACT_B1 §§1–6 gives an integer Stage A replay for 1, 2, 3, 4,
 5 and 11, an exact supporting-facet search on the 291 reduced inputs,
@@ -17,11 +17,13 @@ joint global argument. Keep them in OPEN_STRATA for the Stage A replay
 and the canonical frame assignment. G9 runs the A replay, B1 arithmetic
 and witness checks, polynomial controls, and all of reduced 1 and 4.
 
-**[P+C]** POLAR clears the remaining 767 families of stratum 2 sets
-0, 1 and 21. G9 checks their cubic certificates. Run
-`python verify/verify_polar.py --full` to include the 1,201 previous
-B2 exclusions on these sets. The current counts are 379 in stratum 2,
-30 in 3, 678 in 5 and 132 in 11, totaling 1,219.
+**[P+C]** POLAR §§4–5 settles strata 2 and 5 for the joint global
+argument. G9 checks all 1,824 cubic certificates. Run
+`python verify/verify_polar.py --full` and
+`python verify/verify_polar.py --extended --full` for coverage
+including the earlier B2 exclusions across all 10,004 saved masks.
+The 162 remaining families consist of 30 in stratum 3 and 132 in
+stratum 11. Preserve the original six inputs for canonical frame selection.
 
 **[Num for costs]** The B1 kernels took 1.09 CPU-hours. Partial B2 cleared
 9,094 families in 262 CPU-seconds. EXACT_B1 §7 summarizes coverage and

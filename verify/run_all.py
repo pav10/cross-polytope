@@ -144,6 +144,7 @@ def g9():
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
+    assert 'POLAR PASS' in run(['verify/verify_polar.py', '--extended'])
     from cp4.strata import EXCLUDED, EXCLUDED_REALIZATIONS, OPEN_STRATA, EXCLUDED_EXTREMAL
     assert 'STRATUM14 SIGNS PASS' in run(['verify/verify_stratum14_signs.py', '--quick'])
     assert 'PAIR CONTROLS PASS' in run(['verify/verify_pair_bounds.py', '--quick'])
