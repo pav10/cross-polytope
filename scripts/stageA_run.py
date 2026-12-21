@@ -4,7 +4,7 @@ Writes results/stageA_<id>.json  (canonical contact sets + search statistics).  
 cp4.frameswap) is on by default; --no-swap gives the plain (A1)-(A5) search."""
 import sys, os, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from cp4.strata import stabilizer, EXCLUDED
+from cp4.strata import stabilizer, EXCLUDED, EXCLUDED_EXTREMAL
 from cp4.contacts import enumerate_contact_sets, verify_contact_set
 from cp4.frameswap import FrameSwapRule
 root = os.path.join(os.path.dirname(__file__), '..')
@@ -15,6 +15,8 @@ args = [x for x in sys.argv[1:] if x not in ('--force', '--no-swap')]
 sid = int(args[0]); lim = int(args[1]) if len(args) > 1 else None
 if sid in EXCLUDED and not force:
     sys.exit(f"stratum {sid} is excluded by proof (cp4.strata.EXCLUDED; gate G9) - nothing to search (--force to run)")
+if sid in EXCLUDED_EXTREMAL and not force:
+    sys.exit(f"stratum {sid} holds no extremal minimiser (docs/STRATUM0.md; gate G9) - nothing to search (--force to run)")
 s = strata[sid]
 stab = stabilizer([tuple(r) for r in s['residues']], s['p'])
 t = time.time()

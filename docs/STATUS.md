@@ -64,6 +64,16 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**Stratum 0 holds no extremal minimiser, 21 December 2026 [P]** (`docs/STRATUM0.md`, Theorem 0; gate G9
+`verify/verify_stratum0.py`, < 1 s; `cp4.strata.EXCLUDED_EXTREMAL`). An index-one local minimum has exactly ten
+contacts (THEORY 7.1). Their multipliers are all nonzero for every supporting choice. So the zero equations are
+implied and dim V_exact = 6. In the gap parametrisation, V_exact is the kernel of a matrix of cut vectors.
+The 15 cuts of five points have nullity 5, so some cut must repeat in two coordinates. That repeated cut is a
+rank-one direction in V_exact. This contradicts
+RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniqueness version holds as well.
+This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
+**29 of 39 excluded; 10 remain: 1, 2, 3, 4, 5, 9, 10, 11, 14, 17.**
+
 **Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
 scripts in `scripts/mas/strategy_review/`).
 * **Stratum 8 excluded [P+C]** (recorded 19 Dec 2026: `docs/STRATUM8.md`, gate G9 `verify/verify_stratum8.py`,
@@ -206,7 +216,8 @@ is the forced-shell lemma.) Consequences:
 For stratum 17 the axis case gives 16/9, but its low configurations are not near-axis [Num] (relaxed minimum
 ≈ 0.958, with one facet row split). The plan for 17 is COMMON_FACET §6.3: the same programme as stratum 30.
 
-**Stratum 0 needs one contact set, 9 November 2026 [P].** A local minimum in stratum 0 has the A4 contact
+**Stratum 0 needs one contact set, 9 November 2026 [P].** *(Superseded 21 Dec 2026: stratum 0 needs no search
+at all, STRATUM0 Theorem 0.)* A local minimum in stratum 0 has the A4 contact
 set {±(x_i − x_j)} (THEORY 7.1). In stratum 0 every four independent minimal vectors form a basis (max-det
 index 1), so for any vertex v the star X_i = x_i − x_v is a max-det frame. Hence B1 on the **star embedding** of
 A4 (one of the three Stage A sets, the one with frame stabilizer of order 48) covers all of stratum 0. The path

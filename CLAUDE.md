@@ -64,7 +64,8 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
-                      of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s) - all in G9
+                      of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s), verify_stratum0 (Theorem 0's
+                      finite facts + the cut construction on an explicit A4 lattice, < 1 s) - all in G9
 ```
 
 ## Commands
@@ -102,16 +103,18 @@ installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `m
   see DEAD_ENDS A1–A4 before using any of them).
 
 ## Where we are (18 Dec 2026)
-**Theory first:** 28 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
+**Theory first:** 29 of the 39 strata are excluded by proofs with exact certificates — THEORY_REVIEW (15),
 BLOCK_COUPLING + FACET_LAYERS (7), COORDINATE_SECTIONS (6, 7, 25), COMMON_FACET §3c (30, det ≥ 196/225),
-STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026), STRATUM8 (8, same engine; 19 Dec).
-**11 remain: 0, 1, 2, 3, 4, 5, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
+STRATUM15 §6 (15, certified box branch-and-bound, det > 81/100; 18 Dec 2026), STRATUM8 (8, same engine; 19 Dec),
+STRATUM0 (0: no (N, Z)-maximal minimiser, a cut-metric proof; 21 Dec; `cp4.strata.EXCLUDED_EXTREMAL`, not a det bound).
+**10 remain: 1, 2, 3, 4, 5, 9, 10, 11, 14, 17** (STATUS §3). Search rejections by float LPs are not
 yet certified (THEORY_REVIEW §4).
 
 **Whole-strategy review (18 Dec 2026, `docs/STRATEGY_REVIEW.md` — read §0 and §2 before any cluster run).**
+* **Stratum 0 is excluded** [P] (docs/STRATUM0.md: no extremal minimiser has index one; gate in G9).
 * **Stratum 8 is excluded** [P+C] (docs/STRATUM8.md; gate G9 `verify/verify_stratum8.py`; in `cp4.strata.EXCLUDED`).
 * Engine per stratum: box B&B for 8, 17, 9, 10 (and 14 if a ≤ 100 CPU-h experiment says so); certified pipeline
-  for 0, 2, 3, 5, 11 (ζ frames, zero margin) and 1, 4 (degenerate relaxations, DEAD_ENDS A18).
+  for 2, 3, 5, 11 (ζ frames, zero margin; 0 is now excluded by STRATUM0) and 1, 4 (degenerate relaxations, DEAD_ENDS A18).
 * No search output is yet a proof: B1 must emit exact Farkas checks on the fly (the stratum-11 float run becomes
   the known answer for a certified rerun). Do not launch more float-only proof runs.
 

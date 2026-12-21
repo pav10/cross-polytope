@@ -122,6 +122,8 @@ the boundary sub-family A'_Z (Z = its zero pairs), whose direction space is rank
 c.u ≠ 0): sound, but **inert**: 0 of 646 leaves of dim 4-6 (set #832) and 0 of ζ's leaves have one. The tie side
 puts most coordinates with sigma_j = +1 on the closed side, and then v_j = 0 there together with sigma.v = 0 kills v.
 So "push to the boundary" buys nothing over Theorem 4 computationally; Theorem 4 does not need it.
+*Application (21 Dec 2026):* Prop 7 excludes stratum 0 outright. At an index-one local minimum a repeated cut of
+the five A4 points is a rank-one direction in V_exact (docs/STRATUM0.md, Theorem 0).
 
 ## 5. Measurements
 

@@ -132,13 +132,16 @@ def g9():
                         ('verify/verify_stratum15.py', 'STRATUM15 PASS'),
                         ('verify/verify_stratum15_bb.py', 'STRATUM15BB PASS'),
                         ('verify/verify_stratum8.py', 'STRATUM8 PASS'),
+                        ('verify/verify_stratum0.py', 'STRATUM0 PASS'),
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
-    from cp4.strata import EXCLUDED, REMAINING
+    from cp4.strata import EXCLUDED, REMAINING, EXCLUDED_EXTREMAL
     assert EXCLUDED == {20, 21, 22, 23, 24, 26, 27, 29, 32, 33, 34, 35, 36, 37, 38, 28, 31, 12, 13, 16, 18, 19, 6, 7, 25, 30, 8}
-    return (f'{len(EXCLUDED)} strata in cp4.strata.EXCLUDED, plus 15 = {len(EXCLUDED) + 1} of 39 excluded; '
-            f'remaining {[r for r in REMAINING if r != 15]}; '
+    assert EXCLUDED_EXTREMAL == {0} and not (EXCLUDED_EXTREMAL & EXCLUDED)
+    return (f'{len(EXCLUDED)} strata in cp4.strata.EXCLUDED, plus 15, plus 0 (no extremal minimiser, STRATUM0) = '
+            f'{len(EXCLUDED) + 2} of 39 excluded; '
+            f'remaining {[r for r in REMAINING if r not in (0, 15)]}; '
             'stratum 8 by the certified B&B (STRATUM8, checked here in full); stratum 15 also excluded by the certified B&B '
             '(STRATUM15 §6; fast part checked here, full: scripts/stratum15_bb/run_cert.sh)')
 
