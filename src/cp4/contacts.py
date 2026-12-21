@@ -86,13 +86,28 @@ def canon_set(S_num, stab, p):
             best = key
     return best
 
-def enumerate_contact_sets(stratum, stab, max_size=20, min_size=10, node_limit=None, log=None, swap=None):
+def enumerate_contact_sets(stratum, stab, max_size=20, min_size=10, node_limit=None, log=None, swap=None,
+                           distinct_parity=False):
     p = stratum['p']
     cand = [tuple(c) for c in stratum['candidates']]
     idx = {c: i for i, c in enumerate(cand)}
     forced = [tuple(c) for c in stratum['forced']]
     stats = {'nodes': 0, 'dead_det': 0, 'dead_interior': 0, 'dead_volume': 0,
              'dead_size': 0, 'dead_excluded_forced': 0, 'leaves': 0, 'dead_swap': 0, 'pool_swap_excluded': 0}
+    # PAIR_BOUNDS §4 applies to the low-determinant search at maximum
+    # index 5 or 6. Keep the historical enumeration unchanged by default.
+    if distinct_parity:
+        if p not in (5, 6):
+            raise ValueError('distinct parity requires maximum index five or six')
+        from .contact_reduction import parity_classes
+        classes = parity_classes(stratum)
+        stats['dead_parity'] = 0
+        if len({classes[c] for c in forced}) < len(forced):
+            return set(), dict(stats, root_dead='forced parity collision')
+        max_size = min(max_size, 15)
+        suffix = [set() for _ in range(len(cand)+1)]
+        for i in reversed(range(len(cand))):
+            suffix[i] = suffix[i+1] | {classes[cand[i]]}
     results = set()
     vol_lim = 16.0 / p + TOL
 
@@ -110,6 +125,9 @@ def enumerate_contact_sets(stratum, stab, max_size=20, min_size=10, node_limit=N
             if not new:
                 return S, boundary
             for c in new:
+                if distinct_parity and any(classes[c] == classes[q] for q in S):
+                    stats['dead_parity'] += 1
+                    return None, None
                 if idx[c] in excluded:
                     stats['dead_excluded_forced'] += 1; return None, None
                 if not _quad_dets_ok(S, c, p):
@@ -143,6 +161,15 @@ def enumerate_contact_sets(stratum, stab, max_size=20, min_size=10, node_limit=N
         if node_limit and stats['nodes'] > node_limit:
             raise RuntimeError('node limit')
         Sset = set(S)
+        if distinct_parity:
+            used = {classes[c] for c in S}
+            while k < len(cand) and (k in excluded or classes[cand[k]] in used):
+                if k not in excluded and cand[k] not in Sset:
+                    stats['dead_parity'] += 1
+                k += 1
+            if len(S) < min_size and len(used | suffix[k]) < min_size:
+                stats['dead_size'] += 1
+                return
         # next undecided candidate
         while k < len(cand) and (cand[k] in Sset or k in excluded):
             k += 1

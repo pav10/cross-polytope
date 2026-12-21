@@ -1,0 +1,46 @@
+{
+ "stratum": 11,
+ "sets": 150,
+ "complete": 1,
+ "partial": 0,
+ "untouched": 149,
+ "nodes": 51396,
+ "cpu_seconds": 1595,
+ "leaves_by_dim": {
+  "1": 3,
+  "2": 4,
+  "3": 2
+ },
+ "zeta": {
+  "set": 200,
+  "complete": true,
+  "hits": [
+   4,
+   6
+  ]
+ },
+ "options": {
+  "dynamic": false,
+  "determine": true,
+  "prefilter": true,
+  "frame_symmetry": true,
+  "supporting": true,
+  "ball": true,
+  "contact_order": "static",
+  "eutaxy": true,
+  "slack_tol": 1e-09,
+  "setfile": "stageA_11.json"
+ },
+ "original_sets": 1469,
+ "reductions": {
+  "two_pairs": 240,
+  "squares": 16,
+  "frame": 34,
+  "mean_shear": 179,
+  "mean_layer": 238,
+  "rank": 252,
+  "shear": 74,
+  "layer": 217,
+  "norm": 69
+ }
+}

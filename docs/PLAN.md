@@ -1,10 +1,34 @@
 # PLAN — the computation that proves Theorem Z
 
+**Current computation.** EXACT_B1 §§1–7 covers the six structural inputs
+by integer Stage A, the 291 reduced sets by exact B1, and 9,094 of the
+11,080 resulting families by a partial exact B2 pass. The replay commands
+and measured CPU budget are there. Keep the global selection in
+CONTACT_REDUCTION §§7–8. Strata 1 and 4 are complete for that selection.
+The remaining work is in 2, 3, 5 and 11. POLAR clears
+all 767 residual families of stratum 2 sets 0, 1 and 21 by cubic
+certificates. Remove these sets from `results/exact_budget.json` to
+obtain the current list of 1,219 families. Test the same method on
+the 379 remaining families in stratum 2 and the 678 in stratum 5.
+
+**Stratum 14 is excluded.** STRATUM14_SIGNS proves D > 81/100 with
+fourteen short vectors. Run `python3 verify/verify_stratum14_signs.py`
+for the complete calculation. No cluster array or B1 search is needed for 14.
+
+**Index one is settled for the search.** STRATUM0 Theorem 0 removes stratum 0
+from the global argument. Section 6 proves that all local minima with maximum
+frame index one have determinant 1 (G9). PAIR_BOUNDS excludes 9 and 10 for all realizations
+and rules out repeated parities in 14 and 17. Replay with
+`python3 verify/verify_pair_bounds.py` (G9 checks the controls only).
+The six inputs to Stage A have index ≤ 4. Stratum 17 is excluded by COMMON_FACET §§7–8.
+
+## Historical plans
+
 **Strategy review, 18 December 2026 (`docs/STRATEGY_REVIEW.md`; read §0 and §2 before launching any cluster run).**
 Keep the skeleton (frames → strata → per-stratum argument), but choose the engine per stratum:
 * certified realization-wide box B&B for **8** (done: excluded [P+C], docs/STRATUM8.md), **17, 9, 10** (pilots first; stratum 10 with
   the vectors of norm ≤ 5/2), and **14** only if a ≤ 100 CPU-h decision experiment forecasts ≤ 5·10³ CPU-h;
-* the contact-set pipeline, with certificates emitted on the fly, for **0, 2, 3, 5, 11** (ζ frames) and **1, 4**
+* the contact-set pipeline, with certificates emitted on the fly, for **2, 3, 5, 11** (ζ frames) and **1, 4**
   (degenerate relaxations). The finished float stratum-11 B1 is the known answer for its certified rerun.
 * Stop: float-only B1 arrays as proof runs; any stratum-14 cluster run before the experiment; the pipeline (and the
   Stage-A run) on 8, 9, 10, 17; `--slack-tol 1e-6`; more Stage-C cover time before the reduced B2 array.
@@ -21,8 +45,7 @@ below, read `THEORY_REVIEW.md`, `BLOCK_COUPLING.md`, `FACET_LAYERS.md` and
 `COORDINATE_SECTIONS.md`: their proved reductions exclude 25 of the 39 strata,
 leaving **14**: 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17, 30 (STATUS §3). The current priority is theoretical reduction, not larger searches.
 `INDEX_ONE_GEOMETRY.md` and `COMMON_DESCENT.md` give further necessary geometry
-and a sufficient intersection test for the index-one case; its determinant
-bound remains open. Search completeness still needs the certification work
+and a sufficient intersection test for the index-one case. Search completeness still needs the certification work
 identified in THEORY_REVIEW §4. Existing search scripts have not been changed
 to implement these reductions.
 

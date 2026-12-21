@@ -1,7 +1,7 @@
 # Strata 17 and 30: structure, necessary conditions; stratum 30 excluded
 
 9–10 November 2026. §§1–4 are proved [P]; §5 is numerical [Num]; §6 is the plan. **Stratum 30 is excluded
-(§3c, det ≥ 196/225 > 81/100).** Stratum 17 is open. Conventions as in `THEORY_REVIEW.md` (Γ ⊇ ℤ⁴ of index p,
+(§3c, det ≥ 196/225 > 81/100).** Stratum 17 is excluded by §8. Conventions as in `THEORY_REVIEW.md` (Γ ⊇ ℤ⁴ of index p,
 frame rows X_i of ℓ¹ norm 2, Λ = ΓX admissible).
 
 ## 1. Common facet and the coset structure [P]
@@ -307,14 +307,14 @@ P_2 = X_2 and Q = X_3 + X_4.
   f_3 + f_4 ≤ 1.
   - *Proof.* The cost of t is min(Q(t) + 3x_t, 2f_2) in A₋ and min(2f_2 + 3x_t, Q(t)) in A₊. Since 3x_t ≥ 3,
     each min is the leak term or exceeds the budget 1.
-* **Open: x_t ≥ 1 for t = argmax |x_k|** (tight: X_1 = (0, −1, 0, 1), X_3 = (0, 1, 0, 1)).
+* **Resolved in §7: x_t ≥ 1 for t = argmax |x_k|** (tight: X_1 = (0, −1, 0, 1), X_3 = (0, 1, 0, 1)).
   - Lemma 17.1 reduces it to placing three facet rows on the at most two heavy columns. The overlap terms in
     Lemma 17.1 and the D_c then allow only a few patterns. One of them was checked by hand: row 2 on one
     heavy column, rows 3 and 4 shared between the other heavy column and light ones, contradicting the
     B-pair budget.
 
 *What a proof of stratum 17 still needs.*
-1. The structure facts above, by hand, as in §3c Step 1: first x_t ≥ 1, then d_2 ≥ 3/2 and |y_2| ≤ ⅓.
+1. Done in §7, by hand, as in §3c Step 1: first x_t ≥ 1, then d_2 ≥ 3/2 and |y_2| ≤ ⅓.
 2. The failure branches of the linearization. Given those facts they can occur only at the columns k_3 and k_4,
    in A± and the B's, because rows 3 and 4 may have main entries below 1.
 3. A proof that Ψ₂ ≥ 4.86 (about 8% margin) on the leak polytope. Its row-vector terms min(f_a + f_b, 2f_c)
@@ -347,3 +347,175 @@ m = (−1,−1,1,0) gives ≈ 0.851 > 81/100 (Monte Carlo section volume).
    * check numerically which subset already forces |det X| ≥ 6·0.81 = 4.86;
    * look for the analogous budget identity in its low configuration (one facet row split);
    * then do the determinant algebra.
+
+## 7. Stratum 17: a simultaneous choice of four main coordinates [P]
+
+This resolves the labelling problem of §4, including ties. Use x = X₁,
+P = X₂, R = X₃, S = X₄, Q = R+S and z = |x| coordinatewise. The last three
+rows are nonnegative by the common facet, and all four rows have norm 2.
+
+**Proposition.** Permute columns to t,i,j,k and negate x if necessary. Then
+
+    x_t ≥ 1,   P_i ≥ 3/2,   R_j ≥ 3/4,   S_k ≥ 3/4,
+    3 z_i ≤ 1,   Q_i + Q_t ≤ 1,   R_i,S_i ≤ 1/2,
+    R_j ≥ S_j,   S_k ≥ R_k,   R_k + S_j + max(R_t,S_t) ≤ 1.
+
+Only the vectors (3x ± (2P−Q))/6, (x ± (R−S))/2 and
+(2U−V−W)/3 for permutations U,V,W of P,R,S are needed beyond the shell.
+All are in the 27-vector relaxation. The proof uses the norm lower bound
+2 for these vectors and works even on singular matrices.
+
+**Budgets.** In an expression with nonnegative positive and negative parts
+before cancellation, charge the smaller part in each column. Each of the
+seven displayed tests has total charge ≤ 1 after clearing its denominator.
+Call the first pair A, the second B and the last three D_U. The D_U charges
+are min(2U,V+W). The two B charges together in a column are
+
+    2 min(R,S) + min(z, |R−S|).
+
+Split columns into I where 2P−Q > 3z, J where Q−2P > 3z, and L otherwise.
+Write H = I ∪ J and use subscripts on sets for sums. In I the two A charges
+are Q and Q+3z, in J they are 2P and 2P+3z, in L they are Q and 2P in
+some order. This follows by taking the minima before cancellation. Thus
+
+    2 Q_I + 4 P_J + 3 z_H + Q_L + 2 P_L ≤ 2.                  (17.1)
+
+Equivalently the sum of (|2P−Q|−3z)₊ is at least 6, since Σ(2P+Q)=8.
+Each sign of 2P−Q contributes at most 4, so I and J are both nonempty.
+Also z_H ≤ 2/3, hence L is nonempty. Each column in L has Q ≤ 1.
+
+**There is exactly one I column.** If there were two, J and L would be
+singletons. At the J column Q ≥ 5/2 by (17.1) and Q_L ≤ 1. Say R ≥ S
+there, interchanging R,S as needed. Then R ≥ 5/4, so D_S forces S ≤ 1/2.
+Equality is necessary throughout, with R = 2, S = 1/2, Q_L = 1 and
+Q_I = 1/2. The D_S budget is spent at J, while S_I = 1/2 and P is positive
+throughout I, a contradiction. Write I = {i}. One A charge there is
+Q_i+3z_i ≤ 1.
+
+**One light column.** If L = {t}, then z_t ≥ 4/3. The A inequality charging
+2P_t charges at least 2P on J, so P_i ≥ 3/2.
+
+**Two light columns.** Here J = {j₀}. Call the larger of R,S there R,
+temporarily. Put r = 2−R_{j₀}, s = S_{j₀} and h = z_H. Substitution of
+Q_L = 2 + r − s − Q_i in (17.1) gives
+
+    1 ≥ s ≥ r + Q_i + 4P_{j₀} + 2P_L + 3h.                  (17.2)
+
+Indeed s ≤ 1 by the B sum. This proves P_i ≥ 3/2. If every z were below
+1, the sum of the two deficits 1−z on L would be h. On L the B sum is at
+least min(z,S) in each column, hence at least S_L − h in total since S ≤ 1
+there. On J it is at least 2s. Therefore 2 ≥ 2s + 2 − s − S_i − h,
+or s ≤ S_i + h. Comparison with (17.2) forces h = 0, impossible since the
+two light z values would sum to 2. Thus some t in L has z_t ≥ 1.
+
+**Labelling the other columns.** Negate x to make x_t positive. One A
+inequality charges Q_t and at least Q_i. Also D_R and D_S at i force
+R_i,S_i ≤ 1/2 since P_i ≥ 3/2. At t the two B charges are R_t and S_t
+since z_t ≥ 1 ≥ Q_t. On the other two columns the sum of minima of R,S
+is therefore at most 1−max(R_t,S_t). Each of the two rows has mass at
+least 1 on those columns since Q_i+Q_t ≤ 1. Neither row can be strictly
+smaller at both columns: this would force its mass there to equal 1 and
+both t entries to vanish, contradicting its i entry ≤ 1/2. Label the
+columns j,k with R_j ≥ S_j and S_k ≥ R_k. This proves the last inequality.
+
+If R_j < 3/4 then S_k > 5/4 since Q_j+Q_k ≥ 3 and R_k+S_j ≤ 1.
+The D_R charges at i and k therefore give R_i+R_k ≤ 1/2.
+But R_j ≥ 1−R_k by Q_i+Q_t ≤ 1, and R_j ≥ 1−R_i by R_t+R_k ≤ 1.
+These bounds imply R_j ≥ 3/4, a contradiction. Exchange R,S and j,k
+for the other bound. ∎
+
+**Computational consequence.** With the main entries eliminated using the
+row sums, every other magnitude is ≤ 1. The three off-main P entries sum
+to ≤ 1/2. The signs of x on i,j,k give six cases modulo the simultaneous
+exchange of j,k and R,S. The bounds above are linear after replacing the
+maximum by two inequalities. This restricts the domain for a new box proof.
+Section 8 supplies the determinant estimate.
+
+**Corollary (linear constraints on the two remaining columns).** In this
+labelling
+
+    R_k, S_j ≤ 1/2,       2R_k ≤ S_k,       2S_j ≤ R_j,
+    2P_j ≤ Q_j,           2P_k ≤ Q_k,
+    2R_i + 2R_k + S_j + P_j ≤ 1,      2S_i + 2S_j + R_k + P_k ≤ 1,
+    Q_i + 2(P_j+P_k) + max(Q_t, 2P_t) ≤ 1.
+
+Indeed S_k = 2−S_i−S_j−S_t ≥ 1/2+R_k by the B inequality. If R_k > 1/2
+then both 2R_k and S_k+P_k exceed 1, violating D_R at k. Thus 2R_k ≤ S_k.
+The symmetric statement follows by exchange. At j we have 2R_j ≥ 3/2 and
+S_j+P_j ≤ 1, so the D_R charges at i,j,k are exactly 2R_i, S_j+P_j, 2R_k.
+This gives the third line.
+
+Also R_j ≥ 1−R_i+S_j by B, so Q_i+Q_j ≥ 1+S_i+2S_j.
+If 2P_j > Q_j then j belongs to L since I = {i}. One A charge at j
+is 2P_j and the same budget charges at least Q_i at i, impossible.
+Exchange j,k for the other inequality. Both A budgets therefore charge
+at least 2P on j,k. Their charges at t give the last line.
+
+In particular the A charge at j can take the capped value Q_j only
+when S_i = S_j = P_k = 0 and Q_i+Q_j = 1. The analogous cap at k
+requires R_i = R_k = P_j = 0 and Q_i+Q_k = 1. Outside those explicit
+boundary cases, j and k both lie in J. This locates the possible failures
+of the A linearisation described in §4.
+
+**Size of the new domain.** Compare row-simplex volumes before applying
+the seven norm tests, in coordinates dropping one entry per row. The original
+three sign chambers of STRATUM17_BB §1 have combined volume
+(1/24 + 1/6 + 1/8)/2 = 1/6 in units of one product of four full row
+simplices. The divisors account for sorting, the swap of the two equal-size
+sign classes and the R,S exchange. A specified coordinate ≥ a in one row
+leaves fraction (1−a/2)³ by translation and scaling. Across six new cases
+the main-entry bounds alone give a ratio to the original volume of at most
+
+    36 (1/2)³ (1/4)³ (5/8)⁶ = 140625/33554432 ≈ 0.004191.
+
+Boundary ties have zero volume and are included in the inequalities.
+This is a geometric estimate only. A node count depends on the subdivision
+and pruning rules. The original three-case driver still uses its original
+domain. G9 checks the seven vector memberships and the bounds on the
+15/16 example in the new coordinates.
+
+## 8. Stratum 17 excluded [P+C]
+
+**Theorem.** Every admissible realization of stratum 17 has D > 9/10.
+No maximum index condition is needed. The admissible frame below has
+D = 15/16, so this does not establish the sharp constant.
+
+Use §7 in column order t,i,j,k. Only four of its inequalities enter
+the subdivision. For Y = NX/2, N = 2²³, the diagonal lower bounds
+are N/2, 3N/4, 3N/8, 3N/8. Only the first row can have negative
+entries. The negative positions among i,j,k have six patterns up to
+the joint exchange of j,k and R,S. A zero accepts either sign.
+
+Use the 26 numerator rows c generated by `verify/verify_stratum17.py`.
+They are all rows in [−6,6]⁴ with c/6 ∈ Γ₁₇, 6 < ‖c‖₁ ≤ 12,
+first nonzero entry positive, and either c₁ ≠ 0 or |Σ cᵢ| < 6.
+Only necessity is used. In particular every test requires ‖cY‖₁ ≥ 6N.
+Apply the mass bounds of PAIR_BOUNDS §§2–3 with budget (‖c‖₁−6)N/2
+and terminal error at most 12 per column. At threshold T in hundredths,
+the determinant test on interval [l,h] for det Y is
+
+    1600 max(l,−h) > 6 T N⁴.
+
+Indeed D = 16 |det Y|/(6 N⁴). All products are exact, with
+1600·24 N⁴ < 2¹²⁷. The tests, the four initial bounds and the interval
+determinant close every box at T = 90.
+
+| Option for `python3 verify/verify_stratum17.py` | Threshold | Nodes | Log in results/ |
+|---|---:|---:|---|
+| default (G9) | 81/100 | 1,665,574 | stratum17.log |
+| `--strong` | 9/10 | 44,174,054 | stratum17_strong.log |
+| `--unlabelled` | 81/100 | 46,567,839 | stratum17_unlabelled.log |
+
+The last replay drops §7 entirely. Negating the first row preserves
+Γ₁₇, so arbitrary column permutations leave only zero, one or two
+negative entries to consider. This checks the exclusion independently
+of the main-coordinate argument, using the same arithmetic engine.
+At the common threshold §7 reduces the node count by a factor of 28
+to two significant figures.
+
+As a negative control the driver checks the frame with rows
+(8,0,0,0), (2,6,0,0), (1,0,6,1), (3,0,0,5) divided by four.
+A basis consists of (x+R+S)/2, (P+R+S)/3, R, S by inclusion and
+determinant. The exact short-vector check gives minimum two.
+At T = 94 the box restricted to this point must remain unresolved.
+This restriction is used only for the negative control. ∎

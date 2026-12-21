@@ -1,0 +1,27 @@
+1 visited 463549 expanded 15286 saved 605 extra 0 missing 0
+2 visited 179171 expanded 2372 saved 88 extra 0 missing 0
+3 visited 13843 expanded 37 saved 4 extra 0 missing 0
+4 visited 1331933 expanded 41139 saved 3807 extra 0 missing 0
+5 visited 640607 expanded 9804 saved 581 extra 0 missing 0
+11 visited 1247963 expanded 14903 saved 1469 extra 0 missing 0
+EXACT STAGE A PASS
+D4 with zeros passed
+zeta passed {'raw': 192, 'limited': 0, 'nodes': 47814, 'masks': 192, 'pivots': 2114840, 'calls': 761673, 'search_cpu': 7.18031} {'orbits': 16, 'eutaxy': 13, 'rank': 0}
+EXACT B1 PASS
+FAST FLAT PASS
+1 169 69 2
+1 171 272 32
+1 263 132 10
+1 265 97 43
+stratum 1 sets 4 families Counter({'empty': 76, 'clear': 9, 'slice-empty': 2})
+4 1296 3 2
+4 1299 0 0
+4 1328 0 0
+4 2792 0 0
+4 2793 0 0
+4 2795 0 0
+4 2801 0 0
+4 2830 30 0
+4 2868 554 0
+stratum 4 sets 9 families Counter({'clear': 2})
+SMALL B1 PASS
