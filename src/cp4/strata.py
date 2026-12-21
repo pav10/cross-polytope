@@ -21,6 +21,10 @@ SIGNED_PERMS = [(pm, sg) for pm in permutations(range(4)) for sg in product((1, 
 EXCLUDED = frozenset({20, 21, 22, 23, 24, 26, 27, 29, 32, 33, 34, 35, 36, 37, 38,
                       28, 31, 12, 13, 16, 18, 19, 6, 7, 25, 30, 8})
 REMAINING = sorted(set(range(39)) - EXCLUDED)
+# Stratum 0 (index one) holds no (N, Z)-maximal minimiser (docs/STRATUM0.md, Theorem 0; verify/verify_stratum0.py).
+# This is not a determinant bound, so it is kept out of EXCLUDED (the frame-swap rule reads EXCLUDED as
+# det >= 81/100) and out of the REMAINING order; p is a lattice invariant, so no swap reaches stratum 0 anyway.
+EXCLUDED_EXTREMAL = frozenset({0})
 
 def _diagonals(p, n):
     if n == 1:
