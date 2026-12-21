@@ -8,6 +8,26 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 
 ---
 
+## Current proof search — four assignments outstanding
+
+**[P+C]** EXACT_B1 §§1–6 gives an integer Stage A replay for 1, 2, 3, 4,
+5 and 11, an exact supporting-facet search on the 291 reduced inputs,
+and partial symbolic elimination. Strata 1 and 4 are settled for the
+joint global argument. Keep them in OPEN_STRATA for the Stage A replay
+and the canonical frame assignment. G9 runs the A replay, B1 arithmetic
+and witness checks, polynomial controls, and all of reduced 1 and 4.
+
+**[P+C]** POLAR clears the remaining 767 families of stratum 2 sets
+0, 1 and 21. G9 checks their cubic certificates. Run
+`python verify/verify_polar.py --full` to include the 1,201 previous
+B2 exclusions on these sets. The current counts are 379 in stratum 2,
+30 in 3, 678 in 5 and 132 in 11, totaling 1,219.
+
+**[Num for costs]** The B1 kernels took 1.09 CPU-hours. Partial B2 cleared
+9,094 families in 262 CPU-seconds. EXACT_B1 §7 summarizes coverage and
+the residual list before POLAR. Historical cost estimates below
+refer to the previous algorithms. Theorem Z is still open.
+
 ## §0 Conventions (load-bearing — two earlier campaigns died on normalisation slips)
 
 * `‖x‖ = ‖x‖₁` on ℝ⁴; `C₄ = {‖x‖ ≤ 1}`, `vol C₄ = 2/3`; body `K = 2C₄`.
@@ -64,6 +84,42 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**33 of 39 excluded [P+C].** The six open strata are **1, 2, 3, 4,
+5 and 11**. PAIR_BOUNDS §§1–3 gives D > 81/100 for every
+realization of 9 and 10. Run `python3 verify/verify_pair_bounds.py`
+for both full trees. G9 runs the controls. Section 4 shows that at
+maximum index five or six below the cutoff all contacts have different
+parities. See `cp4.strata.OPEN_STRATA` for current coverage. The historical
+frame-swap list is unchanged to preserve saved set IDs.
+
+**Stratum 14 [P+C].** STRATUM14_SIGNS proves D > 81/100 for every
+realization using only fourteen short vectors. The affine estimate in
+§5 combines the determinant expansion with the forced sign inequalities.
+Run `python3 verify/verify_stratum14_signs.py` for all 451,233,097 nodes.
+G9 checks the singleton cases, orbits and controls. The exact sharp
+constant in HEAVY_STRATA §3.3 is still conjectural.
+
+**Contact reductions [P+C].** At D < 81/100 and maximum index ≤ 6,
+at most one parity class repeats and it contains at most two contacts.
+Thus N ≤ 16. Forced common facets and equivalent frames further reduce B1.
+CONTACT_REDUCTION §§1–9, G9 `verify/verify_contact_reduction.py`: 26,605
+saved sets reduce to 291, including 116 in 5 and 150 in 11.
+The rank-ten mean lemma excludes local minima. The norm inequalities exclude incomplete contact lists. The shear lemmas select
+a global counterexample with maximal contact count across all strata,
+preserving the uniqueness question by strictness at ζ.
+EXACT_B1 §1 verifies coverage of the six inputs. Use `scripts/exact_b1.py` for the exact run.
+
+**Stratum 17 [P+C].** COMMON_FACET §§7–8 proves D > 9/10 for every
+realization. G9 runs the 81/100 proof. The stronger proof and the
+independent check of the column reduction are described in §8.
+All open strata now have maximum frame index at most four.
+
+**Sharp index-one value [P+C].** Every local minimum with maximum frame index one
+has determinant exactly 1. A six-dimensional family attains it. See STRATUM0 §6,
+Theorem 0′ and G9 (`verify/verify_index_one.py`, 5 097 order classes). This strengthens
+the extremal exclusion below. The bound
+requires local minimality and maximum index one, so the frame-swap list stays separate.
+
 **Stratum 0 holds no extremal minimiser, 21 December 2026 [P]** (`docs/STRATUM0.md`, Theorem 0; gate G9
 `verify/verify_stratum0.py`, < 1 s; `cp4.strata.EXCLUDED_EXTREMAL`). An index-one local minimum has exactly ten
 contacts (THEORY 7.1). Their multipliers are all nonzero for every supporting choice. So the zero equations are
@@ -72,7 +128,7 @@ The 15 cuts of five points have nullity 5, so some cut must repeat in two coordi
 rank-one direction in V_exact. This contradicts
 RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniqueness version holds as well.
 This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
-**29 of 39 excluded; 10 remain: 1, 2, 3, 4, 5, 9, 10, 11, 14, 17.**
+At that stage 29 of 39 were excluded. PAIR_BOUNDS above subsequently removed 9 and 10.
 
 **Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
 scripts in `scripts/mas/strategy_review/`).

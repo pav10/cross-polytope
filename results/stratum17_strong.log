@@ -1,0 +1,9 @@
+mask 2 labelled 1 threshold 90 closed 1301427
+mask 6 labelled 1 threshold 90 closed 5345053
+mask 4 labelled 1 threshold 90 closed 11154607
+mask 12 labelled 1 threshold 90 closed 5024555
+mask 0 labelled 1 threshold 90 closed 14193555
+mask 14 labelled 1 threshold 90 closed 7154857
+nodes 44174054
+mask 0 labelled 1 threshold 94 unresolved 1
+STRATUM17 PASS

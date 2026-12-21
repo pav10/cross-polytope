@@ -1,5 +1,9 @@
 # Stratum 17 by the certified box branch-and-bound — pilot
 
+**Superseded by COMMON_FACET §§7–8.** The exact 26-test proof now
+excludes stratum 17. Run `python3 verify/verify_stratum17.py` for the
+81/100 bound or add `--strong` for 9/10. The original pilot follows.
+
 19 December 2026. **Status: pilot [Num forecast]; certified sub-boxes [P+C] for 2.1 % of the domain; no result for the
 stratum yet.** Route recommended by STRATEGY_REVIEW §2, step 1.1. Engine: `scripts/stratum15_bb/{bbgen,bbcertgen}.py`
 (the one that proved Theorems 15 and 8), unchanged. Driver: `scripts/stratum17_bb/s17.py`.

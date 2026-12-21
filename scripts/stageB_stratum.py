@@ -2,8 +2,13 @@
 
 Usage (from the campaign root):
   python3 scripts/stageB_stratum.py <sid> [--task i --ntasks N] [--seconds T] [--only k,k,...] [--heartbeat N]
-                                         [--order filter|static] [--sets F]
+                                         [--order filter|static] [--sets F] [--reduce-sets] [--signs14]
   python3 scripts/stageB_stratum.py <sid> --summary
+--signs14 applies STRATUM14_SIGNS in a separate checkpoint directory for stratum 14.
+--reduce-sets: apply CONTACT_REDUCTION §§1–9 for the global determinant and uniqueness proof.
+Requires coverage across strata. A shear can move a minimizer to another set or stratum.
+Omit this option to enumerate local minima.
+Keeps original checkpoint IDs. Use the same flag with --summary for the reduced coverage report.
 Each set k of results/stageA_<sid>.json (or --sets F) with k = i (mod N), or each k in --only, is searched with the
 complete supporting-facet B1 (STATUS §3 Thm B.1', Lemmas B.3-B.5): static frame-first order, frame symmetry,
 covector pre-filter, determine-then-check, half-open facet cells, ball rows and the eutaxy leaf prune (Lemma B.6;
@@ -32,6 +37,8 @@ ap.add_argument('--only')
 ap.add_argument('--heartbeat', type=int, default=2000)
 ap.add_argument('--order', default='static', choices=('static', 'filter'))
 ap.add_argument('--sets')
+ap.add_argument('--signs14', action='store_true')
+ap.add_argument('--reduce-sets', action='store_true')
 ap.add_argument('--summary', action='store_true')
 ap.add_argument('--no-eutaxy', action='store_true')
 ap.add_argument('--slack-tol', type=float, default=1e-9)
@@ -40,10 +47,15 @@ st = json.load(open(os.path.join(root, 'data', 'strata.json')))[a.sid]
 p = st['p']
 setfile = a.sets or os.path.join(root, 'results', f'stageA_{a.sid}.json')
 SETS = [[tuple(c) for c in S] for S in json.load(open(setfile))['contact_sets']]
-outdir = os.path.join(root, 'results', f'stageB_{a.sid}')
+if a.signs14 and a.sid != 14:
+    ap.error('--signs14 requires stratum 14')
+variant = '_signs14' if a.signs14 else ''
+outdir = os.path.join(root, 'results', f'stageB_{a.sid}{variant}')
 os.makedirs(outdir, exist_ok=True)
 OPTS = dict(dynamic=False, determine=True, prefilter=True, frame_symmetry=True, supporting=True, ball=True,
             contact_order=a.order, eutaxy=not a.no_eutaxy, slack_tol=a.slack_tol, setfile=os.path.basename(setfile))
+if a.signs14:
+    OPTS['signs14'] = True
 import cp4.faces as _faces
 _faces.SLACK_TOL = a.slack_tol
 path = lambda k: os.path.join(outdir, f'set_{k:05d}.pkl')
@@ -66,10 +78,17 @@ def zeta_signs(S):
     return {i: tuple(int(np.sign(round(v, 9))) for v in (np.array(c) / p) @ X) for i, c in enumerate(S)}
 
 
+selected = range(len(SETS))
+if a.reduce_sets:
+    from cp4.contact_reduction import reduce_sets
+    selected, removed = reduce_sets(st, SETS, global_search=True)
+    print(f"Reduced to {len(selected)} of {len(SETS)} sets", flush=True)
+
 if a.summary:
     rows, dims, nodes, secs = [], Counter(), 0, 0.0
     zeta = None
-    for k, S in enumerate(SETS):
+    for k in selected:
+        S = SETS[k]
         R = load(k)
         if R is None:
             rows.append('untouched'); continue
@@ -82,16 +101,26 @@ if a.summary:
             zeta = {'set': k, 'complete': bool(stt.get('complete')),
                     'hits': datum_hits(S, R['leaves'], zs, frame_stabilizer(S, st['residues'], p))}
     c = Counter(rows)
-    out = {'stratum': a.sid, 'sets': len(SETS), 'complete': c['complete'], 'partial': c['partial'],
+    out = {'stratum': a.sid, 'sets': len(selected), 'complete': c['complete'], 'partial': c['partial'],
            'untouched': c['untouched'], 'nodes': nodes, 'cpu_seconds': round(secs), 'leaves_by_dim': dict(sorted(dims.items())),
            'zeta': zeta, 'options': OPTS}
-    json.dump(out, open(os.path.join(root, 'results', f'stageB_{a.sid}_summary.json'), 'w'), indent=1)
+    suffix = 'summary'
+    if a.reduce_sets:
+        suffix = 'reduced_summary'
+        out['original_sets'] = len(SETS)
+        out['reductions'] = dict(Counter(entry['reason'] for entry in removed.values()))
+    json.dump(out, open(os.path.join(root, 'results', f'stageB_{a.sid}{variant}_{suffix}.json'), 'w'), indent=1)
     print(json.dumps(out))
     if zeta is not None and zeta['complete']:
         assert zeta['hits'], "zeta's set is complete but zeta's face datum is not among its leaves"
     sys.exit(0)
 
-todo = [int(x) for x in a.only.split(',')] if a.only else [k for k in range(len(SETS)) if k % a.ntasks == a.task]
+if a.only:
+    todo = [int(x) for x in a.only.split(',')]
+    if a.reduce_sets and not set(todo).issubset(selected):
+        ap.error('--only includes a removed set. Omit --reduce-sets to run it explicitly.')
+else:
+    todo = [k for k in selected if k % a.ntasks == a.task]
 t_start = time.time()
 deadline = t_start + a.seconds if a.seconds else None
 print(f'stratum {a.sid} (p={p}): task {a.task}/{a.ntasks}, {len(todo)} of {len(SETS)} sets, options {OPTS}, '
@@ -121,7 +150,7 @@ for k in todo:
     t = time.time()
     leaves, stt = enumerate_face_data(S, p, log_every=a.heartbeat, time_limit=left, resume=resume, on_heartbeat=dump,
                                       dynamic=False, determine=True, prefilter=True, frame_group=G, supporting=True,
-                                      ball=True, contact_order=a.order, eutaxy=OPTS['eutaxy'])
+                                      ball=True, contact_order=a.order, eutaxy=OPTS['eutaxy'], signs14=a.signs14)
     dump(leaves, stt)
     print(f'set {k}: |S|={len(S)} |G_S|={len(G)} complete={stt["complete"]} nodes={stt["nodes"]} '
           f'leaves={len(leaves)} dims={dict(Counter(L["dim"] for L in leaves))} [{time.time()-t:.0f}s]', flush=True)

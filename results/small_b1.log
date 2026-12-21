@@ -1,0 +1,16 @@
+1 169 69 2
+1 171 272 32
+1 263 132 10
+1 265 97 43
+stratum 1 sets 4 families Counter({'empty': 76, 'clear': 9, 'slice-empty': 2})
+4 1296 3 2
+4 1299 0 0
+4 1328 0 0
+4 2792 0 0
+4 2793 0 0
+4 2795 0 0
+4 2801 0 0
+4 2830 30 0
+4 2868 554 0
+stratum 4 sets 9 families Counter({'clear': 2})
+SMALL B1 PASS

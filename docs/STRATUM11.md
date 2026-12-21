@@ -5,8 +5,12 @@ scripts quoted there); §4 is the plan. Conventions as in `THEORY_REVIEW.md`.
 
 Stratum 11 cannot be excluded, because Λ_ζ lies in it (STATUS 1.7). The goal is to prove that **every admissible
 realization of stratum 11 has det ≥ D*, with equality only at Λ_ζ**. If that is done by theory, stratum 11 needs
-no Stage A or B search. That search is the campaign's real bottleneck: Stage A has found ≥ 9 800 contact sets
-in stratum 11, and B1 costs 10⁵–10⁶ nodes per set.
+no Stage A or B search. After frame swaps the saved list has 1,469 inputs.
+CONTACT_REDUCTION §§4, 6–9 leaves 150 representatives for the global
+search, including ζ at ID 200. The shear step can change strata, so a
+standalone local analysis of 11 should use the 286 representatives
+obtained with both shears disabled. EXACT_B1 §7 gives the new global
+run, with 132 families outstanding across 27 sets, including ζ.
 
 ## 1. The 7-point picture [P]
 
