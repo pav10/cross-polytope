@@ -67,8 +67,9 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 **Stratum 0 holds no extremal minimiser, 21 December 2026 [P]** (`docs/STRATUM0.md`, Theorem 0; gate G9
 `verify/verify_stratum0.py`, < 1 s; `cp4.strata.EXCLUDED_EXTREMAL`). An index-one local minimum has exactly ten
 contacts (THEORY 7.1). Their multipliers are all nonzero for every supporting choice. So the zero equations are
-implied and dim V_exact = 6. The gap parametrisation then forces 16 gaps (no zero coordinates). Two gaps share
-one of the 15 cuts of five points, and that repeated cut is a rank-one direction in V_exact. This contradicts
+implied and dim V_exact = 6. In the gap parametrisation, V_exact is the kernel of a matrix of cut vectors.
+The 15 cuts of five points have nullity 5, so some cut must repeat in two coordinates. That repeated cut is a
+rank-one direction in V_exact. This contradicts
 RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniqueness version holds as well.
 This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
 **29 of 39 excluded; 10 remain: 1, 2, 3, 4, 5, 9, 10, 11, 14, 17.**

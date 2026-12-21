@@ -11,6 +11,10 @@ It combines three established results:
 The new step is a cut-metric count. It shows that an index-one local minimum always has a rank-one direction
 in V_exact.
 
+An independent referee pass (21 Dec 2026) found every step valid except one: a first draft wrongly concluded
+G = 16, i.e. no zero coordinates, and used pigeonhole on the 15 cuts. Lemma 4 now uses the kernel embedding,
+which holds for every G.
+
 **Theorem 0 [P].**
 - (a) Let Λ be an (N, Z)-maximal minimiser (RANK_ONE Prop 7). Then the max-det frames of Λ have index p ≠ 1,
   so Λ is not in stratum 0.
@@ -103,18 +107,18 @@ increments g_{k,t} = φ_k(t+1) − φ_k(t). The sign of (x_j − x_i)_k is sign(
 s_{c_{ij},k}(h_{jk} − h_{ik}) = Σ_t g_{k,t}·[A_{k,t} separates i, j], and the ten remaining equations of
 V_exact read C g = 0. ∎
 
-**Corollary.** By Lemma 2, 6 = dim ker C = G − rank C ≥ G − 10. Since G ≤ 16, this forces **G = 16** and
-rank C = 10. So m_k = 5 for every k: no contact of an index-one local minimum has a zero coordinate.
+By Lemma 2, **dim ker C = 6**. (This does not force G = 16: ties are allowed, and then rank C = G − 6 < 10.)
 
-**Lemma 4 (a repeated cut gives a rank-one direction) [P].** Among the 16 gaps two have the same cut, and
-they lie in different coordinates k ≠ l. If A is the lower set of the gap in coordinate k, put
+**Lemma 4 (a repeated cut gives a rank-one direction) [P].** Two of the G gaps have the same cut, and they lie
+in different coordinates k ≠ l. If A is the lower set of the gap in coordinate k, put
 w_i = [i ∉ A] − [0 ∉ A] for i = 1, …, 4. Then H = w(e_k − ε e_l)ᵀ is a nonzero rank-one matrix in V_exact,
 where ε = +1 if A is also the lower set in coordinate l, and ε = −1 if Aᶜ is.
 
 *Proof.*
-- **Two gaps share a cut.** There are 15 cuts of a 5-point set, and 16 gaps, so two gaps share a cut by
-  pigeonhole. An alternative argument: the 10 × 15 matrix of all cut vectors has rank 10 (checked by the gate),
-  and ker C would embed in its 5-dimensional kernel if the 16 columns were distinct.
+- **Two gaps share a cut.** The 10 × 15 matrix C₁₅ of all cut vectors of {0, …, 4} has rank 10, so its kernel
+  has dimension 5 (checked exactly by the gate). If the G columns of C were pairwise distinct cut vectors, C
+  would be a column submatrix of C₁₅, and ker C would embed in ker C₁₅ by extending with zeros. Then
+  dim ker C ≤ 5, contradicting dim ker C = 6.
 - **The two gaps lie in different coordinates.** The cuts of one coordinate form a strictly increasing chain
   A_{k,1} ⊂ A_{k,2} ⊂ … of non-empty sets, so no two are equal, and none is the complement of another.
 - **H lies in V_exact.** The vector g with g_{k,t} = 1 and g_{l,t′} = −1 at the two gaps satisfies C g = 0.
@@ -139,7 +143,8 @@ stratum 0 to begin with.) ∎
 
 ## 5. Gate (G9, `verify/verify_stratum0.py`) [P+C]
 
-1. The 15 cut vectors of {0, …, 4} have rank 10 (nullity 5), and the chain cuts of one coordinate are distinct.
+1. The 15 cut vectors of {0, …, 4} have rank 10 (nullity 5; the fact Lemma 4 uses), and the chain cuts of one
+   coordinate are distinct.
 2. Stratum 0 is the only stratum with p = 1, and its Γ is ℤ⁴.
 3. An explicit admissible lattice with exactly ten minimal pairs in A4 position: det 1977/2048, rows
    (−1/4, −1/2, −1/8, −9/8), (−1/8, 1/8, −1, −3/4), (−3/8, −3/4, −3/4, −1/8), (−1, −1/8, −3/8, −1/2).
