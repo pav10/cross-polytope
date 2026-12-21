@@ -3,6 +3,7 @@
 Goal: prove that the densest lattice packing of the 4-dimensional cross-polytope has determinant
 `D* = 0.80822000090353537…` (density `0.82485791730…`), attained only by `Λ_ζ` and its signed-permutation images.
 
+* [Proposed proof and replay instructions](docs/FINAL_CELLS.md) — independent review pending.
 * Start here: `CLAUDE.md` (session brief) → `docs/STATUS.md` → `docs/PLAN.md` → `docs/DEAD_ENDS.md`.
 * Regression: `python3 verify/run_all.py` (prints `ALL PASS`).
 * Superseded material (do not use for proofs): `PROOF-COMPLETE.md`, `crosspolytope.tex`, `WRITEUP-SKELETON.md`,

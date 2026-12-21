@@ -140,6 +140,7 @@ def g9():
                         ('verify/verify_exact_b1.py', 'EXACT B1 PASS'),
                         ('verify/verify_fast_flat.py', 'FAST FLAT PASS'),
                         ('verify/verify_polar.py', 'POLAR PASS'),
+                        ('verify/verify_final_cells.py', 'FINAL CELLS PASS'),
                         ('verify/verify_small_b1.py', 'SMALL B1 PASS'),
                         ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
         out = run([script])
@@ -152,7 +153,7 @@ def g9():
     assert EXCLUDED_EXTREMAL == {0} and not (EXCLUDED_EXTREMAL & EXCLUDED)
     assert EXCLUDED_REALIZATIONS == EXCLUDED | {9, 10, 14, 15, 17}
     assert OPEN_STRATA == [1, 2, 3, 4, 5, 11]
-    return (f'33 of 39 excluded, remaining {OPEN_STRATA}. '
+    return (f'33 structural exclusions, joint search inputs {OPEN_STRATA}. '
             'Fast checks for 9, 10, 14, 15. Full replays use verify/verify_pair_bounds.py, '
             'verify/verify_stratum14_signs.py '
             'and scripts/stratum15_bb/run_cert.sh.')

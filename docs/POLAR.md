@@ -154,7 +154,7 @@ python verify/verify_polar.py --extended --full
 To regenerate, pass `--extended --generate /tmp/polar-extended.jsonl`
 with a fresh output path. Together the two full replays account for
 10,004 B1 masks. Under the joint selection of CONTACT_REDUCTION §§7–8,
-the outstanding entries in results/exact_budget.json are now precisely
+the inputs to [FINAL_CELLS](FINAL_CELLS.md) are precisely
 the remaining lists for strata 3 and 11, with 30 and 132 families
 respectively across 29 sets. The argument concerns global minimizers
 with the stated frame assignment.

@@ -1,13 +1,10 @@
 # PLAN — the computation that proves Theorem Z
 
-**Current computation.** EXACT_B1 §§1–7 covers the six structural inputs
-by integer Stage A, the 291 reduced sets by exact B1, and 9,094 of the
-11,080 resulting families by a partial exact B2 pass. The replay commands
-and measured CPU budget are there. Keep the global selection in
-CONTACT_REDUCTION §§7–8. Strata 1, 2, 4 and 5 are complete for that
-selection after POLAR §§4–5. Read the remaining lists of strata 3 and
-11 in `results/exact_budget.json` for the current 162 families across
-29 sets. Stratum 11 includes the known equality witness in set 200.
+**Current computation.** See [FINAL_CELLS](FINAL_CELLS.md) for the
+proposed proof, the full replay sequence and the equality argument.
+Keep the joint selection in CONTACT_REDUCTION §§7–8. The remaining
+lists in results/exact_budget.json are the inputs to the cubic
+certificates and the equality check.
 
 **Stratum 14 is excluded.** STRATUM14_SIGNS proves D > 81/100 with
 fourteen short vectors. Run `python3 verify/verify_stratum14_signs.py`
