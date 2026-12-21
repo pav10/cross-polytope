@@ -29,7 +29,8 @@ def basis(C, S, U, B):
     i, j = np.where(B @ (S @ V.T != 0) == 0)
     R = (U[i, :, None] * V[j, None, :]).reshape(-1, 16).tolist()
     A = (C[:, :, None] * S[:, None, :]).reshape(-1, 16).tolist()
-    H = DomainMatrix.from_list([a + [-1] for a in A], ZZ).nullspace().to_list()
+    # int(): with python-flint installed sympy's ZZ elements are flint.fmpz, which Fraction() rejects
+    H = [[int(v) for v in h] for h in DomainMatrix.from_list([a + [-1] for a in A], ZZ).nullspace().to_list()]
     t = H.pop()
     if not t[-1] or any(h[-1] for h in H):
         raise ValueError('inconsistent affine system')
