@@ -1,5 +1,8 @@
 # Index-one geometry: necessary restrictions, not yet an exclusion
 
+*Update 21 Dec 2026: stratum 0 is now excluded by a different route, docs/STRATUM0.md (no (N, Z)-maximal
+minimiser has index one). The restrictions below remain valid but are no longer needed.*
+
 9 November 2026. All lemmas below are theoretical [P], conditional on the
 established A4 contact classification in THEORY 7.1. No new determinant lower
 bound or exclusion is claimed.
