@@ -213,6 +213,29 @@ With multipliers at most 10¹³, each residual entry has magnitude at
 most (32·4+15·8+64·4)·10¹³. Multiplying by 16 and four is safe in
 signed 64 bits. The final affine rank uses rational elimination.
 
+### 4a. Independent check of the filter [P+C]
+
+`verify/audit_b1_filter.py` checks every mask the filter drops (with the masks from a fresh, certified §3a run):
+- **Symmetries.** It enumerates the 384 signed permutations of frame coordinates and keeps those with Γ P ≡ Γ
+  (mod p) and S P = ±S. It computes each contact action c_i P = ε_i c_π(i) directly. Every action that
+  `reduce_orbits` uses must be one of these.
+- **Classes.** It recomputes the classes with its own canonical form: image rows ε_i·σ_π(i), column signs
+  normalised by the first row, columns sorted. The representative of a class is the first mask in search order.
+- **Eutaxy.** Each exclusion carries integer multipliers (y, u, z) from `eutaxy_certificate`. The identity is
+  rebuilt from M_i = σ_i c_iᵀ and the F and G rows above, not from `matrices()`. The checker tests z ≤ 0 and
+  y·b > 4 maxᵢ ‖Rᵢ‖₁ in Python integers.
+- **Rank.** It computes the dimension of {c_i Y σ_i = 1} with sympy, including the rank of the augmented system.
+
+**Result (22 Dec 2026).** All 291 sets match the archive: 353,568 masks, 125,942 classes, 114,845 verified eutaxy
+certificates, 17 rank rejections and 11,080 kept families (`B1 FILTER AUDIT PASS 291`, 1,502 CPU-s [Num]). The rows
+are in `results/audit_b1_filter.jsonl` and the log in `results/replay_check/audit_b1_filter.log`.
+
+The gate `verify/verify_audit_b1_filter.py` (G9, about 40 s) runs strata 1 and 4 and set 11/200, plus negative
+controls:
+- a non-symmetry is not a verified action;
+- two corrupted certificates are rejected;
+- every kept family of 11/200 has dimension ≤ 6.
+
 ## 5. Fast partial B2 [P+C]
 
 Let Y=X/(2p) as above. Write the integer homogeneous equations as

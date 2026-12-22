@@ -26,8 +26,19 @@ the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 **[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
 independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
 **[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
-construction and msolve in place of sympy, and all 9,094 agree. Every computational step now has a certificate
-checked independently or two implementations. What remains is a human proof-read of the [P] foundations.
+construction and msolve in place of sympy, and all 9,094 agree. The §4 filter (symmetry classes, eutaxy, rank: 353,568 masks → 11,080 families) is checked
+independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer eutaxy certificates, all 291 sets match.
+In the six-stratum pipeline (exact Stage A → B1 → §4 filter → fast B2 → POLAR → FINAL_CELLS), every step now has
+an independently checked certificate or two implementations. **Outside this pipeline, five exact computations still
+have one implementation** (each replayed with identical counts, but with no certificate and no second checker):
+- PAIR_BOUNDS (strata 9 and 10; 168M + 317M nodes, `verify/pair_bounds.cpp`);
+- STRATUM14_SIGNS (stratum 14, `verify/stratum14_signs.cpp`);
+- the stratum-17 search of COMMON_FACET §8 (`verify/stratum17.cpp`);
+- the CONTACT_REDUCTION replay (26,605 → 291 sets, `verify/verify_contact_reduction.py`);
+- the exact Stage A enumeration (EXACT_B1 §1), which agrees with the legacy float Stage A.
+
+Strata 8 and 15 already have two exact checkers each. What remains besides these five is a human proof-read of the
+[P] foundations, and the write-up.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3
