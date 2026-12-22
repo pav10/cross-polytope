@@ -135,6 +135,7 @@ def g9():
                         ('verify/verify_stratum8.py', 'STRATUM8 PASS'),
                         ('verify/verify_stratum0.py', 'STRATUM0 PASS'),
                         ('verify/verify_index_one.py', 'INDEX ONE PASS'),
+                        ('verify/verify_index_one_config.py', 'INDEX ONE CONFIG PASS'),
                         ('verify/verify_contact_reduction.py', 'CONTACT REDUCTION PASS'),
                         ('verify/verify_exact_stage_a.py', 'EXACT STAGE A PASS'),
                         ('verify/verify_exact_b1.py', 'EXACT B1 PASS'),
