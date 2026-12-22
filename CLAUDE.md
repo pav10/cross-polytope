@@ -10,7 +10,8 @@ Owner: Pavlo Yatsyna (Charles University). Everything except the finite computat
 1. `docs/STATUS.md` — every established fact with its tag ([P], [P+C], [Cite], [Num], [Conj]) and §0 conventions.
 2. `docs/PLAN.md` — the reduction tree, the gates, Stages A/B/C, measured costs, decision rules.
 3. `docs/DEAD_ENDS.md` — false statements and failed computations. **Never revive one without new math.**
-4. As needed: `docs/THEORY.md` (full proofs), `docs/audit_note.tex` (external audit), `docs/SLICING.md`, `docs/REFERENCES.md`.
+4. For the proof-read and the write-up: `docs/PROOF_MAP.md` (the chain, the hand proofs, a reading order by risk).
+5. As needed: `docs/THEORY.md` (full proofs), `docs/audit_note.tex` (external audit), `docs/SLICING.md`, `docs/REFERENCES.md`.
 
 ## Hard rules
 * All thresholds are **determinants** (`D*`, window `[2p/3, p·D*)` in frame coordinates), never densities.

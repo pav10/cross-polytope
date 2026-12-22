@@ -40,7 +40,8 @@ independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer e
 
 Every exact computation of the proof now has an independently checked certificate or two implementations; strata 8
 and 15 have two exact checkers each. What remains is a human proof-read of the [P] foundations, and the
-write-up.
+write-up. **[PROOF_MAP](PROOF_MAP.md)** lists the chain, every hand-proved link, what has been reviewed, and a
+reading order by risk.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3
