@@ -8,25 +8,19 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 
 ---
 
-## Current proof search — four assignments outstanding
+## Proposed computer-assisted proof — reviewed 22 Dec 2026, no error found ([REVIEW_FINAL_CELLS](REVIEW_FINAL_CELLS.md))
 
-**[P+C]** EXACT_B1 §§1–6 gives an integer Stage A replay for 1, 2, 3, 4,
-5 and 11, an exact supporting-facet search on the 291 reduced inputs,
-and partial symbolic elimination. Strata 1 and 4 are settled for the
-joint global argument. Keep them in OPEN_STRATA for the Stage A replay
-and the canonical frame assignment. G9 runs the A replay, B1 arithmetic
-and witness checks, polynomial controls, and all of reduced 1 and 4.
+[FINAL_CELLS](FINAL_CELLS.md) assembles the argument and replay
+instructions. EXACT_B1 gives an integer Stage A replay for the six
+structural inputs and 11,080 B1 masks on 291 reduced contact sets.
+Its symbolic tests clear 9,094 masks. POLAR certificates clear 1,985.
+The remaining cell in stratum 11, set 200, has a direct equality proof
+using the determinant identity of THEORY §3.
 
-**[P+C]** POLAR clears the remaining 767 families of stratum 2 sets
-0, 1 and 21. G9 checks their cubic certificates. Run
-`python verify/verify_polar.py --full` to include the 1,201 previous
-B2 exclusions on these sets. The current counts are 379 in stratum 2,
-30 in 3, 678 in 5 and 132 in 11, totaling 1,219.
-
-**[Num for costs]** The B1 kernels took 1.09 CPU-hours. Partial B2 cleared
-9,094 families in 262 CPU-seconds. EXACT_B1 §7 summarizes coverage and
-the residual list before POLAR. Historical cost estimates below
-refer to the previous algorithms. Theorem Z is still open.
+Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
+G9 checks the new certificates and equality cell. See FINAL_CELLS §3
+for the additional full calculations required to reproduce the argument.
+Older progress counts below record intermediate stages of the search.
 
 ## §0 Conventions (load-bearing — two earlier campaigns died on normalisation slips)
 
@@ -41,7 +35,7 @@ refer to the previous algorithms. Theorem Z is still open.
 * **Frame coordinates.** For a frame `X` (4×4, rows = 4 independent minimal vectors), `Γ = ΛX⁻¹ ⊇ ℤ⁴`, `p = [Γ:ℤ⁴] = |det X|/det Λ`, and `F(c) = ‖cX‖₁` (so `F(eᵢ) = 2`). In data files a frame-coordinate point is stored as its **integer numerator** `n = p·c`.
 * Symmetries: signed permutations (order 384) act (a) on ambient coordinates = columns of `X`, (b) on frame coordinates = rows of `X` / coordinates of `c`. Both preserve everything.
 
-**Target Theorem Z [Conj].** `D_pack = D*`, attained exactly by the signed-permutation images of `Λ_ζ`.
+**Target Theorem Z (proposed proof in FINAL_CELLS).** `D_pack = D*`, attained exactly by the signed-permutation images of `Λ_ζ`.
 
 ---
 

@@ -30,7 +30,7 @@ $$D_*=\det\Lambda_\zeta=\frac{16-9\zeta+6\zeta^2}{16}=0.80822000090353537\ldots,
 - The smallest stratum is completely classified **[P+C]** (§7).
 - Theorem Z is **equivalent to a finite, exactly specified computation** **[P]** (§9).
 
-The global inequality itself remains **[Conj]**.
+The subsequent proposed proof of the global inequality and uniqueness is in [FINAL_CELLS](FINAL_CELLS.md).
 
 ---
 

@@ -10,7 +10,7 @@ CONTACT_REDUCTION §§4, 6–9 leaves 150 representatives for the global
 search, including ζ at ID 200. The shear step can change strata, so a
 standalone local analysis of 11 should use the 286 representatives
 obtained with both shears disabled. EXACT_B1 §7 gives the new global
-run, with 132 families outstanding across 27 sets, including ζ.
+run. [FINAL_CELLS](FINAL_CELLS.md) treats its 132 residual families across 27 sets, including ζ.
 
 ## 1. The 7-point picture [P]
 
