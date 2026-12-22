@@ -311,8 +311,8 @@ Equivalently, with $X_0=0$, the five points $X_0,\dots,X_4$ are pairwise at ℓ�
 
 *Proof.* With $p=1$ we have $\Gamma=\mathbb Z^4$. By Theorem 6.1(i)–(ii), the minimal vectors have ternary frame coordinates, and every quadruple of them has determinant in $\{0,\pm1\}$. So the minimal pairs form a family of pairwise non-parallel ternary vectors (non-parallel by Lemma 1.5). The family contains $e_1,\dots,e_4$, and all its $4\times4$ minors lie in $\{0,\pm1\}$.
 
-We enumerated all such families exhaustively, by backtracking over the 36 remaining ternary pairs with the minor test applied at every insertion (`maxdet_theory.py`, parts 1, 3, 5):
-- there are 2721 maximal families, of sizes 5–10;
+We enumerated all such families exhaustively, by backtracking over the 36 remaining ternary pairs with the minor test applied at every insertion. The original script (`maxdet_theory.py`, parts 1, 3, 5) is not in the repository; the claim is re-checked exactly by `verify/verify_index_one_config.py` (gate G9, ~6 s; paper Lemma A-config, 22 Dec 2026):
+- the inclusion-maximal families have sizes 9 and 10 (216 and 200). The earlier figure "2721 maximal families, of sizes 5–10" does not reproduce (the backtracking has 2916 leaves) and is not used;
 - exactly 200 have size 10, and they form 3 orbits under signed permutations (one for each spanning-tree type of $K_5$ used as the frame: path, star, fork);
 - each of the 200 is the set of positive roots of $A_4$ in a suitable basis (verified directly).
 
