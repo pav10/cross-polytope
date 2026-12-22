@@ -1,0 +1,477 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amssymb}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\frenchspacing
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Dpack}{D_{\mathrm{pack}}}
+\newcommand{\Dstar}{D_*}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+% Marks for the drafting stage; to be removed before submission.
+\newcommand{\todo}[1]{\textbf{[#1]}}
+
+\title{The densest lattice packing of the four-dimensional cross-polytope}
+\author{Pavlo Yatsyna}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the density of a lattice packing of the four-dimensional cross-polytope is at most $2/(3\Dstar) = 0.8248579\ldots$, where $\Dstar = (16 - 9\zeta + 6\zeta^2)/16$ and $\zeta$ is the root of $z^3 - 6z + 3$ in the interval $(1/2, 2/3)$. Up to signed permutations of the coordinates, exactly one lattice attains this density. The proof is computer-assisted.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\todo{Historical context, from the broad to the specific: lattice packings of convex bodies, Minkowski, the known densest lattice packings in low dimensions (Minkowski's octahedron, Betke--Henk), the cross-polytope (Fields, Fields--Nicolich, Miller, Heiskanen). To be written from the sources once they are uploaded.}
+
+\medskip
+
+To be precise, let $\|x\| = |x_1| + |x_2| + |x_3| + |x_4|$ for $x \in \R^4$, and let $C_4 = \{x \in \R^4 \mid \|x\| \le 1\}$ be the cross-polytope. For a lattice $\Lambda \subset \R^4$, the translates $v + C_4$ with $v \in \Lambda$ have pairwise disjoint interiors if and only if $\|v\| \ge 2$ for every nonzero $v \in \Lambda$. Indeed, if $\|v\| < 2$, then $v/2$ is an interior point of both $C_4$ and $v + C_4$, and conversely a common interior point $z$ of $C_4$ and $v + C_4$ gives $\|v\| \le \|z\| + \|v - z\| < 2$. We call such lattices \emph{admissible}. The density of the packing $\Lambda + C_4$ is $\vol C_4 / \det \Lambda = 2/(3 \det \Lambda)$, so the densest lattice packings of $C_4$ correspond to the admissible lattices of smallest determinant. We put
+\[
+  \Dpack = \min \{ \det \Lambda \mid \Lambda \subset \R^4 \text{ is an admissible lattice} \},
+\]
+where the minimum exists by Mahler's selection theorem \todo{cite}.
+
+Let $\zeta = 0.5239763970\ldots$ be the root of $z^3 - 6z + 3$ in the interval $(1/2, 2/3)$, and let $\Lambda_\zeta = \Z^4 B(\zeta)$ be the lattice spanned by the rows of
+\begin{equation}\label{eq:B}
+  B(z) = \frac14 \begin{pmatrix}
+    2-2z & 2+z & -2-z & -2 \\
+    2z-4 & -2z & 2 & -2 \\
+    -2z & -2z & 2z-4 & 4-2z \\
+    2-2z & 2+z & 2 & 2+z
+  \end{pmatrix}.
+\end{equation}
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+We have
+\[
+  \Dpack = \Dstar = \frac{16 - 9\zeta + 6\zeta^2}{16} = 0.8082200009\ldots
+\]
+An admissible lattice $\Lambda \subset \R^4$ satisfies $\det \Lambda = \Dstar$ if and only if $\Lambda = \Lambda_\zeta P$ for a signed permutation matrix $P$.
+\end{theorem}
+
+Equivalently, the densest lattice packing of $C_4$ has density $2/(3\Dstar) = 0.8248579173\ldots$, and it is unique up to the symmetries of $C_4$.
+
+\todo{One or two sentences on how $\Lambda_\zeta$ relates to the earlier candidates, e.g., the lattice $L_4$ of Miller, which is $\Z^4 B(11/21)$, from the sources.}
+
+\medskip
+
+Our proof will follow the approach of Minkowski and Voronoi. We will first derive strong necessary conditions for local minima of the determinant on the space of admissible lattices, and then exclude by a finite computation every local minimum with determinant at most $\Dstar$ other than $\Lambda_\zeta$.
+
+In Section \ref{sec:local} we will prove $\ell^1$ analogues of Voronoi's perfection and eutaxy. At a local minimum, every choice of facets of $2C_4$ through the minimal vectors gives at least ten independent linear conditions, and the identity matrix is a nonnegative combination of the matrices that these facets and minimal vectors define. In Section \ref{sec:zeta} we will show that $\Lambda_\zeta$ is admissible, which gives $\Dpack \le \Dstar$, and that it is a strict local minimum.
+
+Four minimal vectors with the largest determinant in absolute value generate a sublattice of index $p \le 24$, and in their coordinates the lattice becomes, up to signed permutations, one of $39$ explicit superlattices of $\Z^4$ (Section \ref{sec:frames}). We will call these classes \emph{strata}. In Section \ref{sec:exclusions} we will exclude $33$ of the strata. The stratum of index one contains no suitably chosen minimiser, which we will show by a deformation argument, and $32$ further strata satisfy explicit lower bounds on the determinant that exceed $\Dstar$. Six of these bounds need a finite branch-and-bound search.
+
+For the remaining six strata, which include the stratum of $\Lambda_\zeta$, we will enumerate the possible sets of minimal vectors (Section \ref{sec:contacts}), split each into affine families of matrices on which the determinant is a polynomial (Section \ref{sec:families}), and close each family by an exact algebraic certificate (Section \ref{sec:closing}). One family remains, and on it the determinant equals $\Dstar$ only at $\Lambda_\zeta$.
+
+All accept and reject decisions in the computations use exact rational arithmetic. Appendix \ref{app:computations} lists each computation, what it checks, and how it has been checked independently. \todo{Where the programs and certificates are available.}
+
+
+\section{Local minima of the determinant}\label{sec:local}
+
+In this section we will prove two necessary conditions for local minima of the determinant on the space of admissible lattices. They are analogues of the conditions of perfection and eutaxy, which characterise the local maxima of the density of lattice sphere packings by Voronoi's theorem \todo{cite}.
+
+We write vectors as rows and a lattice as $\Lambda = \Z^4 B$, where the rows of $B \in \mathrm{GL}_4(\R)$ form a basis of $\Lambda$, so that $\det \Lambda = |\det B|$. A \emph{minimal vector} of an admissible lattice $\Lambda$ is a vector $v \in \Lambda$ with $\|v\| = 2$. For a $4 \times 4$ matrix $H$ we put
+\[
+  \|H\| = \max_{x \ne 0} \frac{\|xH\|}{\|x\|},
+\]
+the operator norm of $x \mapsto xH$ with respect to the norm $\|\cdot\|$ on $\R^4$. An admissible lattice $\Lambda_* = \Z^4 B_*$ is a \emph{local minimum} if there is $\varepsilon > 0$ such that $|\det B| \ge |\det B_*|$ for every $B$ with $\|B - B_*\| < \varepsilon$ for which $\Z^4 B$ is admissible. This does not depend on the choice of the basis $B_*$, since another basis has the form $UB_*$ with $U \in \mathrm{GL}_4(\Z)$, and $B \mapsto UB$ is a linear bijection that preserves the lattice and the absolute value of the determinant.
+
+By Minkowski's convex body theorem \todo{cite}, every admissible lattice $\Lambda$ satisfies $\det \Lambda \ge 2/3$, since the interior of $2C_4$ contains no nonzero point of $\Lambda$ and $\vol(2C_4) = 2^4 \vol C_4 = 2^4 \cdot 2/3$. In particular, $\Dpack \ge 2/3$.
+
+\medskip
+
+We now fix an admissible lattice $\Lambda_* = \Z^4 B_*$ with $\det B_* > 0$. We choose a set $S \subset \Z^4$ that contains exactly one of $q$ and $-q$ for every minimal vector $qB_*$ of $\Lambda_*$, and we put $v_q = qB_*$ for $q \in S$. Then $|S|$ is the number of pairs $\pm v$ of minimal vectors.
+
+A \emph{supporting sign vector} of $v_q$ is a vector $\sigma \in \{\pm 1\}^4$ with $\sigma \cdot v_q = 2$, i.e., with $\sigma_j v_{q,j} = |v_{q,j}|$ for $j = 1, \dots, 4$. Geometrically, $\{x \mid \sigma \cdot x = 2\} \cap 2C_4$ is a facet of $2C_4$ that contains $v_q$. Such a vector always exists, and it is unique if and only if no coordinate of $v_q$ vanishes. For a choice of supporting sign vectors $\sigma_q$ ($q \in S$), we define the linear functionals
+\[
+  \ell_q(H) = \sigma_q \cdot (qH) \qquad (H \in \R^{4 \times 4}).
+\]
+For every $x \in \R^4$ and $\sigma \in \{\pm1\}^4$ we have $\|x\| \ge \sigma \cdot x$, so
+\begin{equation}\label{eq:support}
+  \|q(B_* + H)\| \ge \sigma_q \cdot q(B_* + H) = 2 + \ell_q(H) \qquad (q \in S).
+\end{equation}
+This inequality will let us control the minimal vectors under small deformations. The following lemma controls all the other vectors.
+
+\begin{lemma}\label{lem:gap}
+There is $\varepsilon > 0$ such that $\|qB\| > 2$ for every matrix $B$ with $\|B - B_*\| < \varepsilon$ and every $q \in \Z^4 \setminus (S \cup -S \cup \{0\})$.
+\end{lemma}
+
+\begin{proof}
+Let $c_0 = \min_{\|x\| = 1} \|xB_*\| > 0$, so that $\|x\| \le \|xB_*\|/c_0$ for every $x \in \R^4$. Only finitely many $q \in \Z^4$ satisfy $\|qB_*\| \le 3$, and since $\Lambda_*$ is admissible, there is $\eta > 0$ such that $\|qB_*\| \ge 2 + \eta$ for those among them that do not lie in $S \cup -S \cup \{0\}$. Choose $\varepsilon$ with $0 < \varepsilon < c_0 \min(1/3, \eta/(2+\eta))$. If $\|B - B_*\| < \varepsilon$, then
+\[
+  \|qB\| \ge \|qB_*\| - \|q\| \, \|B - B_*\| > \|qB_*\| \Bigl(1 - \frac{\varepsilon}{c_0}\Bigr)
+\]
+for every nonzero $q \in \Z^4$. The right-hand side is at least $3 \cdot 2/3 = 2$ if $\|qB_*\| > 3$, and at least $(2 + \eta) \cdot 2/(2 + \eta) = 2$ for the remaining $q \notin S \cup -S \cup \{0\}$.
+\end{proof}
+
+From now on we assume that $\Lambda_*$ is a local minimum. The first necessary condition says that at most six independent directions of deformation keep all minimal vectors on the chosen facets of $2C_4$. For critical lattices of a general convex body in $\R^n$, Swinnerton-Dyer \todo{cite, and check the statement} proved that there are at least $n(n+1)/2$ pairs of minimal vectors. We need the following stronger statement, which holds at every local minimum and for every choice of supporting sign vectors.
+
+\begin{proposition}\label{prop:perfection}
+Let $\sigma_q$ \textup{(}$q \in S$\textup{)} be supporting sign vectors, and let $E$ be the common kernel of the functionals $\ell_q$. Then
+\[
+  E \cap B_* \Sym_4 = \{0\},
+\]
+where $\Sym_4$ is the space of real symmetric $4 \times 4$ matrices. Consequently, the functionals $\ell_q$ have rank at least $10$, there are at least $10$ pairs of minimal vectors, and the minimal vectors of $\Lambda_*$ span $\R^4$.
+\end{proposition}
+
+\begin{proof}
+Let $H \in E$. By \eqref{eq:support}, $\|q(B_* + tH)\| \ge 2$ for every $t \in \R$ and $q \in S$, and by Lemma \ref{lem:gap}, $\|q(B_* + tH)\| > 2$ for all other nonzero $q \in \Z^4$ if $|t| \, \|H\| < \varepsilon$. So $\Z^4 (B_* + tH)$ is admissible for all $t$ of both signs that are sufficiently close to $0$.
+
+Assume now that $H = B_* T$ with $T \in \Sym_4$ and $T \ne 0$. Then $\det(B_* + tH) = \det B_* \det(I + tT)$, and
+\[
+  \det(I + tT) = 1 + t \tr T + \frac{t^2}{2} \bigl( (\tr T)^2 - \tr(T^2) \bigr) + O(t^3).
+\]
+Since $\Lambda_*$ is a local minimum, the right-hand side is at least $1$ for all $t$ close to $0$. Since this holds for both signs of $t$, we get $\tr T = 0$, and then $\tr(T^2) \le 0$. But $\tr(T^2)$ is the sum of the squares of the entries of $T$, so $T = 0$, a contradiction. This proves that $E \cap B_* \Sym_4 = \{0\}$.
+
+The space $B_* \Sym_4$ has dimension $10$, so $\dim E \le 16 - 10 = 6$, and the $|S|$ functionals $\ell_q$ have rank at least $10$. Finally, assume that the minimal vectors lie in a proper subspace $W \subset \R^4$, and let $T \ne 0$ be the orthogonal projection onto the orthogonal complement of $W$, so that $T \in \Sym_4$ and $vT = 0$ for every $v \in W$. Then $\ell_q(B_* T) = \sigma_q \cdot (v_q T) = 0$ for every $q \in S$, so $B_* T \in E \cap B_* \Sym_4$, which contradicts what we have shown.
+\end{proof}
+
+The second necessary condition is a Lagrange multiplier rule. For a column vector $\sigma^{\top}$ and a row vector $v$, the product $\sigma^{\top} v$ is a $4 \times 4$ matrix of rank one.
+
+\begin{theorem}\label{thm:eutaxy}
+For every choice of supporting sign vectors $\sigma_q$ \textup{(}$q \in S$\textup{)}, there are $\lambda_q \ge 0$ such that
+\begin{equation}\label{eq:eutaxy}
+  \sum_{q \in S} \lambda_q \, \sigma_q^{\top} v_q = I_4.
+\end{equation}
+Moreover, every such family satisfies $\sum_{q \in S} \lambda_q = 2$.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be a matrix with $\ell_q(H) \ge 0$ for every $q \in S$. By \eqref{eq:support} and Lemma \ref{lem:gap}, $\Z^4 (B_* + tH)$ is admissible for all sufficiently small $t \ge 0$, and so $\det(B_* + tH) \ge \det B_*$ for these $t$. Hence the derivative of $\det$ at $B_*$ in the direction $H$ is nonnegative, i.e.,
+\[
+  \det B_* \tr(B_*^{-1} H) \ge 0.
+\]
+By Farkas' lemma \todo{cite}, the linear functional $H \mapsto \det B_* \tr(B_*^{-1} H)$ is therefore a nonnegative combination of the functionals $\ell_q$. Since $\ell_q(H) = qH\sigma_q^{\top} = \tr(\sigma_q^{\top} q H)$, this gives $\mu_q \ge 0$ with
+\[
+  \det B_* \, B_*^{-1} = \sum_{q \in S} \mu_q \, \sigma_q^{\top} q.
+\]
+Multiplying from the right by $B_*$ and dividing by $\det B_* > 0$, we get \eqref{eq:eutaxy} with $\lambda_q = \mu_q / \det B_*$. Taking traces in \eqref{eq:eutaxy} and using $\tr(\sigma_q^{\top} v_q) = \sigma_q \cdot v_q = 2$, we get $4 = 2 \sum_q \lambda_q$.
+\end{proof}
+
+Proposition \ref{prop:perfection} and Theorem \ref{thm:eutaxy} are invariant under signed permutations of the coordinates, since these preserve $\|\cdot\|$ and map supporting sign vectors to supporting sign vectors. They also hold, with the same proofs, when the basis $B_*$ is replaced by a matrix whose rows are linearly independent vectors of $\Lambda_*$ that generate a sublattice of finite index. We will use them in this form in Section \ref{sec:families}. \todo{Check this sentence against its use in Section 7.}
+
+The number of minimal vectors is also bounded from above. Miller \todo{cite [Mi, Theorem 2], check the item} proved that the lattice kissing number of $C_4$ is $40$, i.e., that an admissible lattice has at most $20$ pairs of minimal vectors. Together with Proposition \ref{prop:perfection}, this gives the following.
+
+\begin{corollary}\label{cor:count}
+Every local minimum of the determinant on the space of admissible lattices has between $10$ and $20$ pairs of minimal vectors.
+\end{corollary}
+
+Only a uniform upper bound on the number of minimal vectors matters below, so Minkowski's bound $(3^4 - 1)/2 = 40$ on the number of pairs would serve as well \todo{cite}.
+
+
+\section{The lattice \texorpdfstring{$\Lambda_\zeta$}{Lambda zeta}}\label{sec:zeta}
+
+In this section we will show that the lattices $\Z^4 B(z)$ with $1/2 \le z \le 2/3$ are admissible, which gives $\Dpack \le \Dstar$, and that $\Lambda_\zeta$ is a strict local minimum of the determinant. We will work with the matrices
+\[
+  M(z) = 4B(z),
+\]
+whose rows have norm $8$, so that $\Z^4 M(z)$ is admissible if and only if $\|qM(z)\| \ge 8$ for every nonzero $q \in \Z^4$.
+
+Admissibility of a lattice is a condition on infinitely many vectors. The following lemma reduces it to finitely many. For $q \in \Z^4$ with $q_i \ne 0$, let
+\[
+  P_i(q) = \operatorname{conv}\{\pm e_j \mid j \ne i\} \cup \{\pm q\}
+\]
+be the cross-polytope obtained from $\operatorname{conv}\{\pm e_1, \dots, \pm e_4\}$ by replacing $\pm e_i$ by $\pm q$, where $e_1, \dots, e_4$ is the standard basis of $\R^4$. Let $T$ be the set of all $q \in \Z^4 \setminus \{0, \pm e_1, \dots, \pm e_4\}$ such that for every $i$ with $q_i \ne 0$, the only points of $\Z^4$ in $P_i(q)$ are $0$ and the vertices of $P_i(q)$.
+
+\begin{lemma}\label{lem:descent}
+Let $F$ be a seminorm on $\R^4$ with $F(e_i) = 2$ for $i = 1, \dots, 4$. If $F(q) \ge 2$ for every $q \in T$, then $F(q) \ge 2$ for every nonzero $q \in \Z^4$. Moreover, every $q \in T$ satisfies $|q_i| \le 24$ for $i = 1, \dots, 4$, so $T$ is finite.
+\end{lemma}
+
+\begin{proof}
+Assume that some nonzero $q \in \Z^4$ satisfies $F(q) < 2$, and choose such a $q$ with $\|q\|$ as small as possible. Then $q \ne \pm e_i$, and so $\|q\| \ge 2$. We claim that $q \in T$, which contradicts the hypothesis.
+
+Fix $i$ with $q_i \ne 0$, and assume that $P_i(q)$ contains a point $w \in \Z^4$ other than $0$ and its vertices. We can write
+\[
+  w = \sum_{j \ne i} \alpha_j e_j + \beta q \qquad \text{with} \qquad \sum_{j \ne i} |\alpha_j| + |\beta| \le 1.
+\]
+If $\beta = 0$, then $w$ lies in $\operatorname{conv}\{\pm e_j \mid j \ne i\}$, whose only integer points are $0$ and $\pm e_j$. If $|\beta| = 1$, then $w = \pm q$. So $0 < |\beta| < 1$, and therefore
+\[
+  F(w) \le 2 \sum_{j \ne i} |\alpha_j| + |\beta| F(q) < 2 \qquad \text{and} \qquad \|w\| \le 1 - |\beta| + |\beta| \, \|q\| < \|q\|,
+\]
+where the last inequality uses $\|q\| > 1$. Since $w \ne 0$, this contradicts the choice of $q$, and so $q \in T$, as we wanted to show.
+
+Let $q \in T$ and $q_i \ne 0$. The interior of the convex symmetric body $P_i(q)$ contains no nonzero point of $\Z^4$, and $\vol P_i(q) = (2^4/4!) \, |q_i|$. By Minkowski's convex body theorem, $\vol P_i(q) \le 2^4$, i.e., $|q_i| \le 24$.
+\end{proof}
+
+The set $T$ is the classical test set of Wolff \todo{cite [Wo]; check that it is the same set}. It consists of $1156$ pairs $\pm q$.
+
+\begin{theorem}\label{thm:family}
+For every $z \in [1/2, 2/3]$, the lattice $\Z^4 B(z)$ is admissible, and
+\begin{equation}\label{eq:detfamily}
+  \det B(z) = -d(z), \qquad \text{where} \qquad d(z) = \frac{16 - 12z + 12z^2 - z^4}{16}.
+\end{equation}
+On the interval $[1/2, 2/3]$, the function $d$ attains its minimum only at $z = \zeta$, and $d(\zeta) = \Dstar$. In particular, $\Dpack \le \Dstar$.
+\end{theorem}
+
+\begin{proof}
+For $1/2 \le z \le 2/3$, no entry of $M(z)$ changes its sign, and every row of $M(z)$ has norm $8$. For instance, the first row has norm $(2 - 2z) + (2 + z) + (2 + z) + 2 = 8$. We apply Lemma \ref{lem:descent} to the seminorm $F(x) = \|xM(z)\|/4$. For every $q \in T$, let $\tau_q \in \{\pm 1\}^4$ consist of the signs of the coordinates of $qM(11/21)$, with $+1$ for a zero coordinate. A computation in exact rational arithmetic shows that
+\[
+  \tau_q \cdot qM(1/2) \ge 8 \qquad \text{and} \qquad \tau_q \cdot qM(2/3) \ge 8
+\]
+for all $1156$ pairs. Since $\tau_q \cdot qM(z)$ is affine in $z$, it is at least $8$ on the whole interval, and so $\|qM(z)\| \ge \tau_q \cdot qM(z) \ge 8$. By Lemma \ref{lem:descent}, $\Z^4 M(z)$ is admissible at minimum $8$, i.e., $\Z^4 B(z)$ is admissible.
+
+The formula \eqref{eq:detfamily} follows by expanding the determinant. We have
+\[
+  d'(z) = -\frac14 (z^3 - 6z + 3) \qquad \text{and} \qquad d''(z) = \frac34 (2 - z^2) > 0
+\]
+on the interval. The cubic $z^3 - 6z + 3$ takes the values $1/8$ and $-19/27$ at $1/2$ and $2/3$, so its unique root in the interval is $\zeta$, and $d$ attains its minimum only there. Using $\zeta^4 = 6\zeta^2 - 3\zeta$, we get $d(\zeta) = (16 - 9\zeta + 6\zeta^2)/16 = \Dstar$.
+\end{proof}
+
+We now turn to the minimal vectors of $\Lambda_\zeta$. In Table \ref{tab:contacts}, a string such as $0011$ denotes the vector $(0, 0, 1, 1)$, and a string of signs denotes a vector in $\{\pm 1\}^4$.
+
+\begin{table}[ht]
+\centering
+\caption{The minimal vectors $qB(\zeta)$ of $\Lambda_\zeta$, their supporting sign vectors $\sigma_q$, and the multipliers $\lambda_q$ of \eqref{eq:kkt}.}\label{tab:contacts}
+\begin{tabular}{ccc@{\qquad}ccc}
+\hline
+$q$ & $\sigma_q$ & $\lambda_q(z)$ & $q$ & $\sigma_q$ & $\lambda_q(z)$ \\
+\hline
+$0001$ & $++++$ & $29 - 56z + 26z^2$ & $1001$ & $++-+$ & $-9 + 40z - 22z^2$ \\
+$0010$ & $---+$ & $-8 + 12z + 22z^2$ & $1010$ & $-+-+$ & $10 - 8z + 2z^2$ \\
+$0011$ & $-+-+$ & $10 - 8z + 2z^2$ & $1100$ & $-+--$ & $24 - 28z + 10z^2$ \\
+$0100$ & $--+-$ & $4 + 4z + 10z^2$ & $1101$ & $-++-$ & $-11 + 40z - 8z^2$ \\
+$0101$ & $-+++$ & $24 - 28z + 10z^2$ & $1110$ & $-+--$ & $3 + 4z - 4z^2$ \\
+$0110$ & $---+$ & $14 + 8z - 22z^2$ & $1111$ & $-+-+$ & $3$ \\
+$0111$ & $-+++$ & $3 + 4z - 4z^2$ & $1211$ & $-++-$ & $3$ \\
+$1000$ & $++--$ & $29 - 56z + 26z^2$ & & & \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:contacts}
+The minimal vectors of $\Lambda_\zeta$ are the vectors $\pm qB(\zeta)$ with $q$ in Table \ref{tab:contacts}. No coordinate of these vectors vanishes, so $\sigma_q$ is the only supporting sign vector of $qB(\zeta)$.
+\end{proposition}
+
+\begin{proof}
+For each $q$ in the table and $1/2 \le z \le 2/3$, we have $\sigma_{q,j} (qM(z))_j \ge 0$ for $j = 1, \dots, 4$ and $\sigma_q \cdot qM(z) = 8$, so $\|qM(z)\| = 8$. Each coordinate of $qM(z)$ is affine in $z$, and none vanishes at $z = \zeta$.
+
+Conversely, let $q \in \Z^4$ satisfy $\|qM(\zeta)\| \le 8$. Interval arithmetic on the entries of $M(z)^{-1}$ for $5239/10000 \le z \le 131/250$, an interval that contains $\zeta$, gives
+\[
+  8 \max_{1 \le i \le 4} |(M(\zeta)^{-1})_{ij}| < \Bigl( \frac{19}{10}, \frac{11}{4}, \frac{17}{10}, \frac{19}{10} \Bigr)_j \qquad (j = 1, \dots, 4).
+\]
+Since $q = (qM(\zeta)) M(\zeta)^{-1}$, we get $|q_j| \le \|qM(\zeta)\| \max_i |(M(\zeta)^{-1})_{ij}|$, and so $|q_1|, |q_3|, |q_4| \le 1$ and $|q_2| \le 2$. A computation over these finitely many $q$ shows that all of them other than $0$ and $\pm q$ with $q$ in the table satisfy $\|qM(\zeta)\| \ge 8 + 5239/5000$.
+\end{proof}
+
+Lemma \ref{lem:gap} applies to $\Lambda_\zeta$, which is admissible by Theorem \ref{thm:family}, since the sign of $\det B_*$ plays no role in the lemma. Moreover, $\Lambda_\zeta$ satisfies the eutaxy condition of Theorem \ref{thm:eutaxy} with strictly positive multipliers, in the following explicit form.
+
+\begin{lemma}\label{lem:kkt}
+Let $f(Y) = -\det Y$. For every $4 \times 4$ matrix $H$,
+\begin{equation}\label{eq:kkt}
+  Df(M(\zeta))[H] = \sum_q \lambda_q(\zeta) \, \sigma_q \cdot (qH),
+\end{equation}
+where $q$ runs through Table \ref{tab:contacts}. Moreover, $\lambda_q(z) > 0$ for every $q$ in the table and $1/2 \le z \le 2/3$.
+\end{lemma}
+
+\begin{proof}
+Both sides of \eqref{eq:kkt} are linear in $H$, and the coefficients of the left-hand side are the negatives of the cofactors of $M(\zeta)$. They are polynomials in $\zeta$, and comparing coefficients modulo $\zeta^3 - 6\zeta + 3$ proves the identity. Each $\lambda_q$ is a polynomial of degree at most $2$, and its minimum on $[1/2, 2/3]$ is positive.
+\end{proof}
+
+The common kernel of the functionals $H \mapsto \sigma_q \cdot (qH)$ is three-dimensional. Write $M(z) = M_0 + zM_1$. A computation by exact row reduction shows that the $15$ functionals have rank $13$, and that their common kernel is spanned by $M_1$ and
+\[
+  U = \begin{pmatrix} 0 & -1 & -1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & -1 \end{pmatrix}, \qquad
+  V = \begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 0 & -1 & -1 \\ 0 & 0 & 0 & 0 \\ -1 & 0 & 1 & 0 \end{pmatrix}.
+\]
+On this kernel, the determinant is given by the polynomial identity
+\begin{equation}\label{eq:detidentity}
+  -\det\bigl(M(z) + uU + vV\bigr) = 256 \, d(z) + 16(z^2 - 2z + 2)u^2 + 16z^2 uv + 8(z^2 - 2z + 4)v^2,
+\end{equation}
+which follows by expanding the determinant. We will use \eqref{eq:detidentity} again in Section \ref{sec:closing}.
+
+\begin{theorem}\label{thm:local}
+The lattice $\Lambda_\zeta$ is a strict local minimum of the determinant on the space of admissible lattices, i.e., there is $\varepsilon > 0$ such that $|\det B| > \Dstar$ for every matrix $B \ne B(\zeta)$ with $\|B - B(\zeta)\| < \varepsilon$ for which $\Z^4 B$ is admissible.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the statement for $Y_* = M(\zeta) = 4B(\zeta)$ at minimum $8$. Let us first describe the admissible matrices near $Y_*$. By Lemma \ref{lem:gap} and Proposition \ref{prop:contacts}, there is $\varepsilon > 0$ such that for $\|H\| < \varepsilon$, the lattice $\Z^4 (Y_* + H)$ is admissible if and only if $\|q(Y_* + H)\| \ge 8$ for all $q$ in Table \ref{tab:contacts}. Since no coordinate of $qY_*$ vanishes, after shrinking $\varepsilon$ we may also assume that the coordinates of $q(Y_* + H)$ have the signs $\sigma_q$, so that $\|q(Y_* + H)\| = 8 + \ell_q(H)$ with $\ell_q(H) = \sigma_q \cdot (qH)$. So $\Z^4 (Y_* + H)$ is admissible if and only if $\ell_q(H) \ge 0$ for all $q$.
+
+Next, $f = -\det$ has a positive definite second derivative on the common kernel of the $\ell_q$. Indeed, a matrix in this kernel has the form $H = aM_1 + uU + vV$, and $Y_* + H = M(\zeta + a) + uU + vV$. By \eqref{eq:detidentity},
+\[
+  D^2 f(Y_*)[H, H] = 256 \, d''(\zeta) a^2 + 2 \bigl( 16(\zeta^2 - 2\zeta + 2)u^2 + 16\zeta^2 uv + 8(\zeta^2 - 2\zeta + 4)v^2 \bigr).
+\]
+Here $d''(\zeta) > 0$, and since $\zeta^2 - 2\zeta + 2 \ge 1$, $\zeta^2 - 2\zeta + 4 \ge 3$ and $16\zeta^2 < 8$, the quadratic form in $u, v$ is at least $16u^2 - 8|uv| + 24v^2$, which is positive unless $u = v = 0$.
+
+Now assume that the theorem fails. Then there are matrices $H_k \ne 0$ with $\|H_k\| \to 0$ such that $\Z^4 (Y_* + H_k)$ is admissible and $f(Y_* + H_k) \le f(Y_*)$. Passing to a subsequence, we may assume that $H_k / \|H_k\|$ converges to a matrix $H$ with $\|H\| = 1$. We have $\ell_q(H_k) \ge 0$ for all $q$, and by \eqref{eq:kkt} and Taylor's theorem,
+\[
+  0 \ge f(Y_* + H_k) - f(Y_*) = \sum_q \lambda_q(\zeta) \, \ell_q(H_k) + O(\|H_k\|^2).
+\]
+All the terms of the sum are nonnegative, so $\ell_q(H_k) = O(\|H_k\|^2)$ for every $q$, and in the limit $\ell_q(H) = 0$. Using the second-order Taylor expansion and the nonnegativity of the first-order term, we get
+\[
+  0 \ge \frac{f(Y_* + H_k) - f(Y_*)}{\|H_k\|^2} \ge \frac12 D^2 f(Y_*) \Bigl[ \frac{H_k}{\|H_k\|}, \frac{H_k}{\|H_k\|} \Bigr] + o(1) = \frac12 D^2 f(Y_*)[H, H] + o(1).
+\]
+The right-hand side is positive for large $k$, since $H$ lies in the common kernel of the $\ell_q$ and $H \ne 0$. This contradiction proves the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:audit}
+The lattice $\Lambda_\zeta$ and the results of this section are due to the audit note \cite{Au}, which found $\Lambda_\zeta$ by optimising the configuration of minimal vectors of the lattice $\Z^4 B(11/21)$ of Miller \cite{Mi2}. Theorem \ref{thm:family} is \cite[Theorem 3.1]{Au}, with the same certificate, and Lemma \ref{lem:descent} is the case of a basis in \cite[Theorem 4.1]{Au}. Table \ref{tab:contacts}, Proposition \ref{prop:contacts}, Lemma \ref{lem:kkt}, the identity \eqref{eq:detidentity} and Theorem \ref{thm:local} are taken from \cite[Section 3]{Au}.
+\end{remark}
+
+
+
+\section{Frames and strata}\label{sec:frames}
+
+In this section we will attach to every admissible lattice whose minimal vectors span $\R^4$ a superlattice of $\Z^4$ of index at most $24$, and we will list these superlattices up to signed permutations. By Proposition \ref{prop:perfection}, this applies to every local minimum.
+
+Let $\Lambda$ be an admissible lattice whose minimal vectors span $\R^4$. A \emph{frame} of $\Lambda$ is a matrix $X$ whose rows are four linearly independent minimal vectors of $\Lambda$. Its \emph{frame lattice} is
+\[
+  \Gamma = \Lambda X^{-1} = \{ c \in \R^4 \mid cX \in \Lambda \},
+\]
+and we call $c$ the \emph{frame coordinates} of $cX$. The frame lattice contains $\Z^4$, and its index $p = [\Gamma : \Z^4] = |\det X| / \det \Lambda$ is the \emph{index} of the frame. A frame is \emph{maximal} if $|\det X|$ is the largest among all frames of $\Lambda$. Maximal frames exist, since $\Lambda$ has only finitely many minimal vectors, and all of them have the same index, which we call the \emph{index} of $\Lambda$. If $P$ is a signed permutation matrix, then $PX$ is a frame with frame lattice $\Gamma P^{-1}$, so the frame lattice of a frame is determined up to signed permutations of the coordinates by the set of its rows up to sign.
+
+\begin{lemma}\label{lem:frame}
+Let $X$ be a frame of $\Lambda$ with frame lattice $\Gamma$ and index $p$. Then:
+\begin{enumerate}
+  \item $\Gamma$ contains no $c$ with $0 < \|c\| < 1$, and $cX$ is a minimal vector for every $c \in \Gamma$ with $\|c\| = 1$.
+  \item $p \le 24$.
+\end{enumerate}
+If moreover $X$ is maximal, then:
+\begin{enumerate}
+  \setcounter{enumi}{2}
+  \item every minimal vector $cX$ satisfies $c \in [-1, 1]^4$ and $\|c\| \ge 1$, and
+  \item $|\det C| \le 1$ for every matrix $C$ whose rows are frame coordinates of minimal vectors.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every $c \in \R^4$, we have $\|cX\| \le \sum_i |c_i| \, \|X_i\| = 2\|c\|$, where $X_1, \dots, X_4$ are the rows of $X$. This gives (1), since $\Lambda$ is admissible. By (1), the interior of $C_4$ contains no nonzero point of $\Gamma$, and Minkowski's convex body theorem gives $2/3 = \vol C_4 \le 2^4 \det \Gamma = 16/p$, i.e., (2).
+
+If $X$ is maximal, then $|\det(CX)| \le |\det X|$, which is (4). Applying (4) to the matrix obtained from the identity matrix by replacing its $i$-th row by $c$, we get $|c_i| \le 1$. Finally, $2 = \|cX\| \le 2\|c\|$ for every minimal vector $cX$.
+\end{proof}
+
+Parts (1) and (2) say that the frame lattice of every frame, maximal or not, is a lattice $\Gamma \supset \Z^4$ of index at most $24$ that contains no nonzero point of the interior of $C_4$. These lattices have a simple description. Since $[\Gamma : \Z^4] = p$, we have $p\Gamma \subset \Z^4$, and the map $c \mapsto pc \bmod p$ identifies $\Gamma / \Z^4$ with a subgroup $G$ of $(\Z/p\Z)^4$ of order $p$. For $r \in \{0, \dots, p-1\}^4$, the smallest norm of a vector in $r/p + \Z^4$ is $w(r)/p$, where
+\[
+  w(r) = \sum_{j=1}^4 \min(r_j, p - r_j)
+\]
+is the Lee weight of $r$. So $\Gamma$ contains no nonzero point of the interior of $C_4$ if and only if $w(r) \ge p$ for every nonzero $r \in G$.
+
+\begin{theorem}\label{thm:strata}
+Up to signed permutations of the coordinates, there are exactly $39$ lattices $\Gamma \supset \Z^4$ with $[\Gamma : \Z^4] \le 24$ that contain no nonzero point of the interior of $C_4$. They are listed in Table \ref{tab:strata}, and their indices are $1, \dots, 10, 12, 16, 18$.
+\end{theorem}
+
+\begin{proof}
+By the discussion above, we need to classify the subgroups $G \subset (\Z/p\Z)^4$ of order $p \le 24$ whose nonzero elements have Lee weight at least $p$, up to signed permutations. We did this by computer in two independent ways. The first enumerates the lattices $\Gamma$ through the Hermite normal forms of their dual lattices, i.e., through the $201\,677$ sublattices of $\Z^4$ of index at most $24$, and tests the Lee weights. The second builds the subgroups $G$ by adding generators one at a time. Since every subgroup of a group with this property has it too, the search can discard a group as soon as an element of small Lee weight appears. Both computations give the same $39$ classes, which consist of $1040$ lattices in total.
+\end{proof}
+
+Bantegnie \todo{cite [Ba]; check the statement} proved that $18$ is the largest index of such a superlattice, in agreement with Theorem \ref{thm:strata}.
+
+\begin{table}[ht]
+\centering
+\caption{The $39$ lattices $\Gamma$ of Theorem \ref{thm:strata}. Each $\Gamma$ is generated by $\Z^4$ and the vectors $r/p$ for the listed $r$.}\label{tab:strata}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\hline
+& $p$ & $r$ & & $p$ & $r$ & & $p$ & $r$ \\
+\hline
+0 & 1 & & 13 & 5 & $(1,1,1,2)$ & 26 & 8 & $(2,2,1,3)$ \\
+1 & 2 & $(0,0,1,1)$ & 14 & 5 & $(1,1,2,2)$ & 27 & 8 & $(0,0,4,4)$, $(2,2,2,2)$ \\
+2 & 2 & $(0,1,1,1)$ & 15 & 6 & $(2,2,3,5)$ & 28 & 8 & $(1,1,3,3)$ \\
+3 & 2 & $(1,1,1,1)$ & 16 & 6 & $(2,2,1,1)$ & 29 & 9 & $(0,3,3,3)$, $(3,0,3,6)$ \\
+4 & 3 & $(0,1,1,1)$ & 17 & 6 & $(3,2,5,5)$ & 30 & 9 & $(3,1,4,7)$ \\
+5 & 3 & $(1,1,1,1)$ & 18 & 6 & $(3,1,1,1)$ & 31 & 10 & $(2,4,1,3)$ \\
+6 & 4 & $(0,0,2,2)$, $(0,2,0,2)$ & 19 & 7 & $(1,1,2,3)$ & 32 & 12 & $(0,0,6,6)$, $(4,2,2,4)$ \\
+7 & 4 & $(0,2,1,1)$ & 20 & 8 & $(0,0,4,4)$, $(0,4,0,4)$, $(4,0,0,4)$ & 33 & 12 & $(4,2,1,5)$ \\
+8 & 4 & $(0,0,2,2)$, $(2,2,0,0)$ & 21 & 8 & $(0,4,0,4)$, $(4,0,2,2)$ & 34 & 16 & $(0,0,8,8)$, $(0,8,0,8)$, $(4,4,4,4)$ \\
+9 & 4 & $(0,0,2,2)$, $(2,2,0,2)$ & 22 & 8 & $(0,4,2,2)$, $(4,0,2,2)$ & 35 & 16 & $(0,8,4,4)$, $(4,4,0,8)$ \\
+10 & 4 & $(2,2,1,1)$ & 23 & 8 & $(0,4,2,2)$, $(4,0,2,6)$ & 36 & 16 & $(0,0,8,8)$, $(2,6,2,6)$ \\
+11 & 4 & $(2,1,1,1)$ & 24 & 8 & $(4,2,1,1)$ & 37 & 16 & $(1,3,5,7)$ \\
+12 & 4 & $(1,1,1,1)$ & 25 & 8 & $(4,2,1,5)$ & 38 & 18 & $(0,6,6,6)$, $(3,3,9,15)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+We number the lattices of Table \ref{tab:strata} from $0$ to $38$ as shown. A frame of $\Lambda$ lies in \emph{stratum} $s$ if its frame lattice is a signed permutation of the lattice number $s$, and the \emph{strata} of $\Lambda$ are the strata of its maximal frames. Theorem \ref{thm:strata} does not use maximality, so the frame lattice of every frame lies in one of the $39$ strata.
+
+For example, consider $\Lambda_\zeta$. In the coordinates of the basis $B(\zeta)$, the largest absolute value of a $4 \times 4$ determinant of vectors $q$ from Table \ref{tab:contacts} is $4$. It is attained, up to the order and the signs of the rows, only by the quadruple $0011$, $1001$, $1010$, $1211$. So $\Lambda_\zeta$ has index $4$ and, up to the order and the signs of the rows, a unique maximal frame, which lies in stratum $11$.
+
+A lattice can have maximal frames in different strata. The following lemma produces them.
+
+\begin{lemma}\label{lem:swap}
+Let $X$ be a maximal frame of $\Lambda$ with frame lattice $\Gamma$, and let $C$ be a matrix whose rows are frame coordinates of minimal vectors and which satisfies $|\det C| = 1$. Then $CX$ is a maximal frame of $\Lambda$, and its frame lattice is $\Gamma C^{-1}$.
+\end{lemma}
+
+\begin{proof}
+The rows of $CX$ are minimal vectors, and $|\det(CX)| = |\det X|$, so $CX$ is a maximal frame. Its frame lattice is $\Lambda (CX)^{-1} = \Gamma C^{-1}$.
+\end{proof}
+
+We will use Lemma \ref{lem:swap} in Section \ref{sec:contacts} to assign every lattice to a single stratum.
+
+
+\section{Exclusion of thirty-three strata}\label{sec:exclusions}
+
+\todo{To be written. Planned content, from STRATUM0, THEORY\_REVIEW, BLOCK\_COUPLING, FACET\_LAYERS, COORDINATE\_SECTIONS, COMMON\_FACET, PAIR\_BOUNDS, STRATUM8, STRATUM14\_SIGNS, STRATUM15, STRATUM17\_BB.}
+
+\begin{itemize}
+  \item Selection: among the minimisers inequivalent to $\Lambda_\zeta$, if there are any, choose one that maximises lexicographically the number of pairs of minimal vectors and then the number of zero coordinates of minimal vectors (REVIEW\_TIER1 G1).
+  \item Theorem: such a minimiser does not lie in the stratum of index one (STRATUM0, Theorem 0(b)).
+  \item Theorem: every admissible lattice in strata $6$--$10$ and $12$--$38$ has determinant greater than $\Dstar$, with the explicit bound per stratum. The bounds for strata $8$, $9$, $10$, $14$, $15$, $17$ rest on finite box branch-and-bound searches, whose precise finite claims are stated here and checked in Appendix \ref{app:computations}.
+\end{itemize}
+
+
+\section{The remaining strata: sets of minimal vectors}\label{sec:contacts}
+
+\todo{To be written. Planned content, from EXACT\_B1 \S1 and CONTACT\_REDUCTION.}
+
+\begin{itemize}
+  \item The parity and primitivity lemmas for minimal vectors (THEORY Lemmas 1.5 and 1.6).
+  \item Proposition: in strata $1$, $2$, $3$, $4$, $5$, $11$, the set of minimal vectors in frame coordinates is one of the explicit sets of an exact enumeration ($15\,286$, $2\,372$, $37$, $41\,139$, $9\,804$, $14\,903$ sets).
+  \item Reductions for the selected minimiser, which leave $291$ sets: equal parity classes, rank, mean and layer arguments, shears that preserve the determinant (CONTACT\_REDUCTION \S\S1--9). A shear segment of minimisers cannot end at a copy of $\Lambda_\zeta$ by the strict local minimality of Section \ref{sec:zeta}.
+\end{itemize}
+
+
+\section{Families of supporting facets}\label{sec:families}
+
+\todo{To be written. Planned content, from STATUS Theorem B.1$'$, Lemmas B.4 and B.5, EXACT\_B1 \S\S2--4.}
+
+\begin{itemize}
+  \item For a fixed set of minimal vectors and supporting sign vectors, the lattice is a local minimum of $|\det|$ on the whole affine space of matrices defined by $\sigma_q \cdot (qY) = 1$, of dimension at most $6$ by Proposition \ref{prop:perfection}.
+  \item A partition lemma: with ties broken towards the sign $+$, every matrix lies in exactly one half-open sign cell, and the cells are cut down by the norm conditions $\|cY\| \le 1$ and by the missing sums $\|(c \pm c')Y\| > 1$.
+  \item A transport lemma: symmetries of the frame lattice and signed permutations map closed sign cells onto closed sign cells, and every later exclusion uses only invariant data (REVIEW\_TIER1 G2).
+  \item Proposition: the search leaves $11\,080$ families, after the integer eutaxy test of Theorem \ref{thm:eutaxy} and the dimension bound. Every rejected cell has an exact Farkas certificate.
+\end{itemize}
+
+
+\section{Closing the families}\label{sec:closing}
+
+\todo{To be written. Planned content, from EXACT\_B1 \S5, RANK\_ONE, POLAR and FINAL\_CELLS.}
+
+\begin{itemize}
+  \item Proposition: no local minimum of $|\det|$ on the affine space of a kept family, in the closed cell of its representative, has determinant in the closed window $[2/3, 808221/10^6]$, except in one family (REVIEW\_TIER1 E1).
+  \item Rank-one directions: the determinant is affine along each of them, so a local minimum lies on a flat of constant determinant, and the elimination ideal of the critical equations on a transverse slice is often the unit ideal ($9\,094$ families).
+  \item Degree lowering and positive combinations of cubic certificates on the closed cell ($1\,985$ families).
+  \item The equality cell: on the last family the frame lattice is $\Z^4$ after a unimodular change of coordinates, the matrix has the form $M(z) + uU + vV$, and the determinant identity forces $u = v = 0$ and $z = \zeta$.
+  \item Proof of Theorem \ref{thm:main}.
+\end{itemize}
+
+
+\appendix
+
+\section{The computations}\label{app:computations}
+
+\todo{To be written. For each computation: the finite claim it proves, what the program checks, the certificates, the second implementation or independent check, and the running time.}
+
+
+% To be compiled from the sources.
+\begin{thebibliography}{99}
+
+\bibitem{Au} \todo{The audit note, \emph{Four-dimensional cross-polytope packing: a corrected candidate and exact structural reductions}, 14 September 2026. How to cite it is the author's decision.}
+
+\bibitem{Mi2} \todo{Miller, the paper on $\ell^1$ theta functions that contains the lattice $\Z^4 B(11/21)$.}
+\end{thebibliography}
+
+\end{document}
