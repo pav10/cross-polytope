@@ -114,3 +114,21 @@ This closes the gap "about 1,213 certificates not recomputed independently" in �
 two implementations. The B1 certificate gap and the single-implementation status of the 9,094 `fast_flat`
 exclusions remain open.
 
+## 5. Certified B1 cover and certificate reruns (22 Dec 2026)
+
+- **B1 is now independently checked** (EXACT_B1 §3a, gate `verify/verify_b1_trace.py`):
+  - `verify/exact_b1.cpp` can write a Farkas certificate for every infeasible LP;
+  - `verify/check_b1_trace.py` rebuilds the §2 branching on its own and checks every certificate in integers;
+  - on all 291 sets, 454,804,637 certificates were accepted, and the derived masks and families equal the archive;
+  - unsound builds and tampered traces are rejected.
+
+  This closes the first gap in §3.
+- **The stratum-15 and stratum-8 certificates were rebuilt from scratch** (`scripts/stratum15_bb/run_cert.sh`,
+  38 min; `scripts/stratum8_bb/run_cert.sh`, 3 min). Both report 0 failures and complete covers. The stratum-15
+  node, leaf, failure and cover counts are identical to the committed logs.
+- **Still open:**
+  - the 9,094 `fast_flat` exclusions (8,244 unit ideals, 815 window clears and the small-strata checks) rest on one
+    implementation (sympy Gröbner bases). A second one, for example msolve, is the natural next step;
+  - a human proof-read of the [P] foundations (THEORY, CONTACT_REDUCTION, EXACT_B1 §2 and §4, FINAL_CELLS)
+    remains.
+

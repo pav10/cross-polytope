@@ -2,6 +2,8 @@
 // bounds and the interpretation of a surviving supporting-facet mask.
 #include <algorithm>
 #include <array>
+#include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <iostream>
 #include <set>
@@ -23,6 +25,11 @@ struct Row {
 int n, p, C[16][4], sig[16];
 Row facet[16][16];
 I nodes, leaves, pivs, calls;
+// Optional trace (env B1_TRACE=path): one line per LP call and per pair-sum
+// test, in search order, with a Farkas certificate for every infeasible LP.
+// verify/check_b1_trace.py replays the cover from the specification and
+// checks every line. Without B1_TRACE the search and its output are unchanged.
+FILE *tracef = nullptr;
 // x = (a[17] - a[0:17] * basis_slacks) / d, x[16] is the margin.
 // Start with the loose upper bounds x_i <= 1 as the entire basis.
 struct LP {
@@ -85,8 +92,18 @@ struct LP {
     calls++;
     for (int step = 0;; step++) {
 
-      if (a[17][16] <= 0)
+      if (a[17][16] <= 0) {
+        if (tracef) {
+          // y = row t of A >= 0, y B = d e_t, y b = z_t <= 0.
+          fputs("I1", tracef);
+          for (int j = 0; j < 17; j++)
+            fprintf(tracef, " %d", ids[j]);
+          for (int j = 0; j < 17; j++)
+            fprintf(tracef, " %lld", a[16][j]);
+          fputc('\n', tracef);
+        }
         return false;
+      }
       int ind = -1;
       I worst = 0;
       Row cut;
@@ -119,8 +136,11 @@ struct LP {
       }
       for (int i = 0; i < int(extra.size()); i++)
         test(extra[i], 300 + i);
-      if (ind < 0)
+      if (ind < 0) {
+        if (tracef)
+          fputs("F\n", tracef);
         return true;
+      }
       if (step > 500)
         throw runtime_error("stall");
       I r[18]{};
@@ -138,11 +158,25 @@ struct LP {
             continue;
           }
           W diff = W(a[16][j]) * r[k] - W(a[16][k]) * r[j];
+#if B1_FAULT == 1
+          if ((void)diff, false)
+#else
           if (diff < 0 || (diff == 0 && ids[j] < ids[k]))
+#endif
             k = j;
         }
-      if (k < 0)
+      if (k < 0) {
+        if (tracef) {
+          // r = f A <= 0, r B = d f, r b = f z > d g: the cut f x <= g fails.
+          fprintf(tracef, "I2 %lld %d", d, ind);
+          for (int j = 0; j < 17; j++)
+            fprintf(tracef, " %d", ids[j]);
+          for (int j = 0; j < 17; j++)
+            fprintf(tracef, " %lld", r[j]);
+          fputc('\n', tracef);
+        }
         return false;
+      }
       if (r[k] >= (I(1) << 55))
         throw runtime_error("basis determinant too large");
       ++pivs;
@@ -166,6 +200,8 @@ I raw = 0, limited = 0;
 bool possible(const LP &lp, int &budget) {
   if (--budget < 0) {
     limited++;
+    if (tracef)
+      fputs("B\n", tracef);
     return true;
   }
   I best = lp.d + 1;
@@ -188,8 +224,14 @@ bool possible(const LP &lp, int &budget) {
       mask = m;
     }
   }
-  if (!bad)
+  if (!bad) {
+    if (tracef)
+      fputs("Z\n", tracef);
     return true;
+  }
+  if (tracef)
+    fprintf(tracef, "P %d %d %d %d %d\n", (*bad)[0], (*bad)[1], (*bad)[2],
+            (*bad)[3], mask);
   for (int h = 0; h < 16; h++) {
     int s = h ^ mask;
     Row r;
@@ -264,6 +306,14 @@ void rec(int depth, LP const &lp, int tie) {
           a.a[16] = 1;
           extra.push_back(a);
         }
+#if B1_FAULT == 2
+    // Unsound on purpose: also require this facet strictly below one.
+    if (depth >= 4) {
+      Row a = facet[depth][s];
+      a.a[16] = 1;
+      extra.push_back(a);
+    }
+#endif
     LP next = lp;
     bool ok = next.solve(extra);
     if (ok) {
@@ -277,6 +327,7 @@ void rec(int depth, LP const &lp, int tie) {
       a.a[16] = 1;
       extra.push_back(a);
     }
+
   }
   extra.resize(start);
 }
@@ -297,11 +348,19 @@ int main() {
         r.a[j] = C[i][j / 4] * ((s >> (j % 4) & 1) ? -1 : 1);
     }
   }
+  if (const char *path = getenv("B1_TRACE")) {
+    tracef = fopen(path, "w");
+    if (!tracef)
+      return 4;
+    setvbuf(tracef, nullptr, _IOFBF, 1 << 20);
+  }
   init_missing();
   rec(0, LP{}, 7);
   cerr << "done " << raw << " " << limited << " " << nodes << " " << leaves
        << " " << pivs << " " << calls << " " << double(clock()) / CLOCKS_PER_SEC
        << endl;
   cout.flush();
+  if (tracef && (fclose(tracef) != 0))
+    return 5;
   return cout ? 0 : 3;
 }

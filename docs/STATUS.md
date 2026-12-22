@@ -23,6 +23,9 @@ in POLAR §6 validated the vertex lists and all 1,985 cubic exclusions.
 This replay and checker were rerun on a second machine on 22 Dec 2026, with
 the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 (REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
+**[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
+independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
+The 9,094 `fast_flat` exclusions are the last step with a single implementation (REVIEW_FINAL_CELLS §5).
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3

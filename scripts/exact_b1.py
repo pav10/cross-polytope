@@ -55,8 +55,10 @@ def execute(binary, S, p, timeout):
     return parse_output(S, r.stdout, r.stderr)
 
 
-def build(binary, audit=False):
+def build(binary, audit=False, fault=0):
     flags = ['-fsanitize=undefined', '-fno-sanitize-recover=all', '-DB1_AUDIT'] if audit else []
+    if fault:  # deliberately unsound builds, only for the negative controls
+        flags.append(f'-DB1_FAULT={fault}')
     subprocess.run(['g++', '-std=c++17', '-O3', '-Wall', '-Wextra', *flags,
                     ROOT / 'verify/exact_b1.cpp', '-o', binary], check=True)
 
@@ -73,6 +75,56 @@ def run_one(job):
     kept, checks = filter_masks(S, st, masks)
     stats.update(checks, filter_cpu=time.process_time() - start)
     return record(sid, k, S, stats, kept)
+
+
+def trace_check(binary, S, p, timeout):
+    """Run the C++ search with B1_TRACE on a FIFO and replay it independently.
+
+    Returns the C++ masks, its statistics and the checker's line counts. Raises
+    unless the checker accepts every certificate and derives the same masks.
+    """
+    sys.path.insert(0, str(ROOT / 'verify'))
+    from check_b1_trace import check
+    text = payload(S, p)
+    rows = [list(map(int, l.split())) for l in text.splitlines()[1:]]
+    with tempfile.TemporaryDirectory() as d:
+        fifo, out, err = Path(d) / 'trace', Path(d) / 'out', Path(d) / 'err'
+        os.mkfifo(fifo)
+        with out.open('w') as fo, err.open('w') as fe:
+            proc = subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=fo, stderr=fe,
+                                    text=True, env=dict(os.environ, B1_TRACE=str(fifo)))
+            proc.stdin.write(text)
+            proc.stdin.close()
+            try:
+                with fifo.open() as trace:
+                    start = time.process_time()
+                    leaves, count = check(rows, p, trace)
+                    check_cpu = time.process_time() - start
+                proc.wait(timeout=timeout)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+        if proc.returncode:
+            raise RuntimeError(f'exact_b1 exited with {proc.returncode}')
+        masks, stats = parse_output(S, out.read_text(), err.read_text())
+    if leaves != masks:
+        raise ValueError('checker and search disagree on the retained masks')
+    if sum(count[k] for k in ('F', 'I1', 'I2')) != stats['calls']:
+        raise ValueError('trace does not account for every LP call')
+    return masks, stats, dict(count, check_cpu=check_cpu)
+
+
+def run_trace(job):
+    binary, timeout, sid, k, S, archive = job
+    st = STRATA[sid]
+    masks, stats, count = trace_check(binary, S, st['p'], timeout)
+    kept, _ = filter_masks(S, st, masks)
+    old = archive.get((sid, k))
+    same = (old is not None and old['masks'] == stats['masks'] and old['nodes'] == stats['nodes']
+            and old['kept'] == [list(m) for m in kept])
+    return dict(sid=sid, index=k, masks=stats['masks'], nodes=stats['nodes'],
+                calls=stats['calls'], kept=len(kept), archive_match=same, **count)
 
 
 def export(row, folder):
@@ -97,6 +149,9 @@ def main():
     parser.add_argument('--timeout', type=int, default=600, help='seconds per C++ search')
     parser.add_argument('--out', type=Path, help='write JSON lines, one completed set per line')
     parser.add_argument('--export', type=Path, help='write B2 pickles in fresh SID subdirectories')
+    parser.add_argument('--trace-check', action='store_true',
+                        help='check every pruned cell by its Farkas certificate '
+                             '(verify/check_b1_trace.py) and compare with results/exact_b1.jsonl')
     args = parser.parse_args()
     if args.only is not None and not args.sid:
         parser.error('--only needs --sid')
@@ -106,6 +161,31 @@ def main():
              if args.only is None or k == args.only]
     if not tasks:
         parser.error('no retained sets requested')
+    if args.trace_check:
+        archive = {}
+        for line in (ROOT / 'results/exact_b1.jsonl').read_text().splitlines():
+            r = json.loads(line)
+            archive[r['sid'], r['index']] = r
+        with tempfile.TemporaryDirectory() as d:
+            binary = Path(d) / 'exact_b1'
+            build(binary)
+            jobs = [(binary, args.timeout, *task, archive) for task in tasks]
+            total, bad = {}, 0
+            with (args.out or Path(os.devnull)).open('w') as f, ProcessPoolExecutor(args.jobs) as pool:
+                for i, row in enumerate(pool.map(run_trace, jobs), 1):
+                    print(json.dumps(row, separators=(',', ':')), file=f, flush=True)
+                    bad += not row['archive_match']
+                    for key in ('I1', 'I2', 'P', 'masks', 'kept'):
+                        total[key] = total.get(key, 0) + row[key]
+                    print(f"{i}/{len(tasks)} stratum {row['sid']} set {row['index']} "
+                          f"certificates {row['I1'] + row['I2']} masks {row['masks']} "
+                          f"kept {row['kept']} archive {'ok' if row['archive_match'] else 'DIFFERS'} "
+                          f"check {row['check_cpu']:.0f}s", flush=True)
+        if bad:
+            sys.exit(f'B1 TRACE CHECK FAILED: {bad} sets differ from the archive')
+        print(f'B1 TRACE CHECK PASS {len(tasks)} sets, {total["I1"] + total["I2"]} certificates, '
+              f'{total["P"]} pair-sum tests, {total["masks"]} masks, {total["kept"]} families')
+        return
     with tempfile.TemporaryDirectory() as d:
         binary = Path(d) / 'exact_b1'
         build(binary)
