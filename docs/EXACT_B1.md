@@ -135,6 +135,50 @@ signed 64 bits. Products and differences fit signed 128 bits since
 where 260·2⁵² < 2⁶³. The audit build checks the basis equations,
 scaled inverse and dual signs at every 997th pivot and enables UBSan.
 
+## 3a. Certificates and an independent replay of the cover [P+C]
+
+With `B1_TRACE=path` the search writes one line per LP call and per pair-sum test of §2,
+in search order. An infeasible LP writes its Farkas certificate:
+
+* **I1, margin.** The row y of A for t, with y ≥ 0, y B = d eₜ and y b = zₜ ≤ 0. So t ≤ 0 holds on every point of
+  the basis rows.
+* **I2, a cut.** r = fA, with r ≤ 0, r B = d f and r b = f z > d g. So f x > g holds on the basis rows, while f x ≤ g
+  is itself a constraint.
+
+`verify/check_b1_trace.py` does not use the solver. It rebuilds the §2 branching from the contact list, including
+the symmetry and tie rules, the strict rows and the pair-sum disjunction. It keeps its own copy of every row:
+the bounds, the 16 closed facets per contact and the constraints of the current node. Every row id that a
+certificate names is resolved in that copy, and the identity is checked in Python integers.
+
+A mask is dropped only if all 16 sign cells of a missing signed pair sum are certified empty. A mask is kept
+without evidence when there is no violation or the 64-node budget runs out, which is always sound.
+
+The masks derived by the checker must equal the C++ output. Their orbit and eutaxy reduction (§4) must equal
+`results/exact_b1.jsonl`. The trace is streamed through a FIFO and never stored.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python scripts/exact_b1.py --trace-check --jobs 4 --timeout 7200 --out /tmp/trace.jsonl
+```
+
+**Result (22 Dec 2026, 4 cores).** All 291 sets pass (`B1 TRACE CHECK PASS`). Counts:
+* **454,804,637 Farkas certificates** accepted: 425,644,076 of kind I1 and 29,160,561 of kind I2.
+* With 31,033,293 feasible results, they account for all 485,837,930 LP calls.
+* 4,144,860 pair-sum tests.
+* 353,568 retained masks, and after §4 the 11,080 families of the archive, set by set.
+* The budget ran out 3 times, all in stratum 5, as recorded in §7.
+
+The checker took 14,347 CPU-s [Num]. Per-set rows are in `results/b1_trace_check.jsonl`, and the log is in
+`results/replay_check/b1_trace.log`.
+
+The gate `verify/verify_b1_trace.py` (G9, about 1.5 min) runs the check on 14 sets:
+* strata 1 and 4, and ζ's set 11/200;
+* two deliberately unsound builds, `-DB1_FAULT=1` (no ratio test) and `-DB1_FAULT=2` (a strict row for the
+  current facet). Both empty the cover of a stratum-1 set and are rejected;
+* a trace with a line dropped and a trace with one multiplier changed. Both are rejected.
+
+So the B1 cover is checked independently of the C++ dual simplex, its overflow guards and its audit invariant.
+The proof still relies on the specification of §2, which is [P], and on the theorems it cites.
+
 ## 4. Symmetry and integer optimality check [P]
 
 After the search, act on the masks by signed row permutations preserving

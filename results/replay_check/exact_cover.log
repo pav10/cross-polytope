@@ -1,0 +1,95 @@
+Source 03a27bd45c0f5a7823fde049ffa152aa89bcdd66 plus verify/audit_polar.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 numpy 2.3.5 scipy 1.17.0 sympy 1.14.0
+g++ (Debian 14.2.0-19) 14.2.0
+OPENBLAS_NUM_THREADS=1 python -u scripts/exact_b1.py --jobs 4 --timeout 1800 --out /tmp/repro03/cover.jsonl
+archive SHA256 515ccc98e2605650f335502e40b0b04b5c9bfab01ef74768871397a86b9568f2
+fresh SHA256 0c07ada889d76ef8d7bc4887b716bbd193349a61ba211793bc948b4f4f167d29
+1 {'sets': 4, 'raw': 1816, 'masks': 570, 'kept': 87, 'cpu': 2.857403402}
+2 {'sets': 10, 'raw': 182325, 'masks': 71098, 'kept': 6401, 'cpu': 249.204745487}
+3 {'sets': 2, 'raw': 28341, 'masks': 22242, 'kept': 354, 'cpu': 30.708219446}
+4 {'sets': 9, 'raw': 673, 'masks': 587, 'kept': 2, 'cpu': 8.949282570999989}
+5 {'sets': 116, 'raw': 1620671, 'masks': 144605, 'kept': 3603, 'cpu': 1916.7016952340005}
+11 {'sets': 150, 'raw': 1875569, 'masks': 114466, 'kept': 633, 'cpu': 1871.7051267220013}
+total {'sets': 291, 'raw': 3709395, 'masks': 353568, 'kept': 11080, 'cpu': 4080.1264728620017}
+Matching SHA256 excluding search_cpu and filter_cpu, sorted keys, compact JSON lines with LF f6b833e26e6d0daa0cd44f6a2673479811066aab2a4c2536ae1e25217302a27d
+set -e
+export OPENBLAS_NUM_THREADS=1
+for check in verify_exact_stage_a verify_contact_reduction verify_exact_b1 verify_fast_flat verify_small_b1
+do
+  python -u verify/$check.py
+done
+python -u verify/verify_polar.py --full
+python -u verify/verify_polar.py --extended --full
+python -u verify/verify_final_cells.py --full
+
+1 visited 463549 expanded 15286 saved 605 extra 0 missing 0
+2 visited 179171 expanded 2372 saved 88 extra 0 missing 0
+3 visited 13843 expanded 37 saved 4 extra 0 missing 0
+4 visited 1331933 expanded 41139 saved 3807 extra 0 missing 0
+5 visited 640607 expanded 9804 saved 581 extra 0 missing 0
+11 visited 1247963 expanded 14903 saved 1469 extra 0 missing 0
+EXACT STAGE A PASS
+1 605 4 Counter({'two_pairs': 360, 'rank': 108, 'shear': 96, 'frame': 31, 'squares': 6})
+2 88 10 Counter({'shear': 52, 'frame': 26})
+3 4 2 Counter({'shear': 2})
+4 3807 9 Counter({'two_pairs': 1267, 'layer': 1244, 'rank': 660, 'mean_layer': 426, 'mean_shear': 166, 'frame': 34, 'norm': 1})
+5 581 116 Counter({'shear': 153, 'two_pairs': 135, 'frame': 126, 'rank': 39, 'squares': 8, 'norm': 4})
+9 2159 0 Counter({'two_pairs': 1305, 'pair_frame': 603, 'rank': 187, 'layer': 64})
+10 1320 0 Counter({'two_pairs': 747, 'pair_frame': 289, 'rank': 170, 'layer': 114})
+11 1469 150 Counter({'rank': 252, 'two_pairs': 240, 'mean_layer': 238, 'layer': 217, 'mean_shear': 179, 'shear': 74, 'norm': 69, 'frame': 34, 'squares': 16})
+14 16572 0 Counter({'stratum14': 16572})
+CONTACT REDUCTION PASS
+D4 with zeros passed
+zeta passed {'raw': 192, 'limited': 0, 'nodes': 47814, 'masks': 192, 'pivots': 2114840, 'calls': 761673, 'search_cpu': 9.0188} {'orbits': 16, 'eutaxy': 13, 'rank': 0}
+EXACT B1 PASS
+FAST FLAT PASS
+1 169 69 2
+1 171 272 32
+1 263 132 10
+1 265 97 43
+stratum 1 sets 4 families Counter({'empty': 76, 'clear': 9, 'slice-empty': 2})
+4 1296 3 2
+4 1299 0 0
+4 1328 0 0
+4 2792 0 0
+4 2793 0 0
+4 2795 0 0
+4 2801 0 0
+4 2830 30 0
+4 2868 554 0
+stratum 4 sets 9 families Counter({'clear': 2})
+SMALL B1 PASS
+Counter({(2, 'direct'): 706, (2, 'pair'): 57, (2, 'bisect'): 4}) 43.876 CPU seconds
+POLAR PASS
+Counter({(5, 'direct'): 672, (2, 'direct'): 375, (5, 'pair'): 6, (2, 'pair'): 4}) 177.212 CPU seconds
+POLAR PASS
+Counter({(11, 'direct'): 130, (3, 'direct'): 25, (3, 'pair'): 3, (3, 'bisect'): 2, (11, 'equality'): 1, (11, 'pair'): 1})
+FINAL CELLS PASS
+
+python verify/audit_polar.py
+Counter({2: 100})
+Counter({2: 200})
+Counter({2: 300})
+Counter({2: 400})
+Counter({2: 500})
+Counter({2: 600})
+Counter({2: 700})
+Counter({2: 800})
+Counter({2: 900})
+Counter({2: 1000})
+Counter({2: 1100})
+Counter({2: 1146, 5: 54})
+Counter({2: 1146, 5: 154})
+Counter({2: 1146, 5: 254})
+Counter({2: 1146, 5: 354})
+Counter({2: 1146, 5: 454})
+Counter({2: 1146, 5: 554})
+Counter({2: 1146, 5: 654})
+Counter({2: 1146, 5: 678, 11: 46, 3: 30})
+Counter({2: 1146, 5: 678, 11: 131, 3: 30}) and equality polytope
+POLAR AUDIT PASS
+
+OPENBLAS_NUM_THREADS=1 python verify/verify_final_cells.py --full --cover /tmp/repro03/cover.jsonl
+B1 cover matched 11080
+Counter({(11, 'direct'): 130, (3, 'direct'): 25, (3, 'pair'): 3, (3, 'bisect'): 2, (11, 'equality'): 1, (11, 'pair'): 1})
+FINAL CELLS PASS

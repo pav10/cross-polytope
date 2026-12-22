@@ -99,3 +99,36 @@ rechecking them. Those foundations, and the minor gaps, are listed in §3. Taggi
   - the −2+2e typo in CONTACT_REDUCTION §7;
   - the STRATUM0 sentence on how the remaining exclusions apply;
   - a regression control of the covolume factor 16p³ at p = 2, 3, 4 (`verify_polar.py`, `controls()`).
+
+## 4. Addendum (22 Dec 2026, commit 5a405f7)
+
+Commit 5a405f7 records a fresh B1 cover on the owner's machine and adds a second checker, `verify/audit_polar.py`,
+for all 1,985 cubic exclusions and the equality polytope (POLAR §6). The second checker recovers the vertices by
+its own rank-test double description and checks the cubic coefficients through integer third differences, not
+mixed cofactors. On the reviewer's machine:
+- the archived cover, the owner's fresh cover and the reviewer's fresh cover (21 Dec) have the same
+  timing-free SHA-256, `f6b833e26e6d0daa0cd44f6a2673479811066aab2a4c2536ae1e25217302a27d`;
+- `python3 verify/audit_polar.py` prints POLAR AUDIT PASS (60 s).
+
+This closes the gap "about 1,213 certificates not recomputed independently" in §3: all 1,985 are now checked by
+two implementations. The B1 certificate gap and the single-implementation status of the 9,094 `fast_flat`
+exclusions remain open.
+
+## 5. Certified B1 cover and certificate reruns (22 Dec 2026)
+
+- **B1 is now independently checked** (EXACT_B1 §3a, gate `verify/verify_b1_trace.py`):
+  - `verify/exact_b1.cpp` can write a Farkas certificate for every infeasible LP;
+  - `verify/check_b1_trace.py` rebuilds the §2 branching on its own and checks every certificate in integers;
+  - on all 291 sets, 454,804,637 certificates were accepted, and the derived masks and families equal the archive;
+  - unsound builds and tampered traces are rejected.
+
+  This closes the first gap in §3.
+- **The stratum-15 and stratum-8 certificates were rebuilt from scratch** (`scripts/stratum15_bb/run_cert.sh`,
+  38 min; `scripts/stratum8_bb/run_cert.sh`, 3 min). Both report 0 failures and complete covers. The stratum-15
+  node, leaf, failure and cover counts are identical to the committed logs.
+- **Still open:**
+  - the 9,094 `fast_flat` exclusions (8,244 unit ideals, 815 window clears and the small-strata checks) rest on one
+    implementation (sympy Gröbner bases). A second one, for example msolve, is the natural next step;
+  - a human proof-read of the [P] foundations (THEORY, CONTACT_REDUCTION, EXACT_B1 §2 and §4, FINAL_CELLS)
+    remains.
+

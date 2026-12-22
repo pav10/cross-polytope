@@ -138,6 +138,7 @@ def g9():
                         ('verify/verify_contact_reduction.py', 'CONTACT REDUCTION PASS'),
                         ('verify/verify_exact_stage_a.py', 'EXACT STAGE A PASS'),
                         ('verify/verify_exact_b1.py', 'EXACT B1 PASS'),
+                        ('verify/verify_b1_trace.py', 'B1 TRACE GATE PASS'),
                         ('verify/verify_fast_flat.py', 'FAST FLAT PASS'),
                         ('verify/verify_polar.py', 'POLAR PASS'),
                         ('verify/verify_final_cells.py', 'FINAL CELLS PASS'),
