@@ -50,6 +50,16 @@ def matrices(C, s):
 
 def excludes(C, s):
     """Return True only on a verified integer dual separation."""
+    return eutaxy_certificate(C, s) is not None
+
+
+def eutaxy_certificate(C, s):
+    """Integer multipliers (y, z) proving the §4 eutaxy exclusion, or None.
+
+    y has 32 entries for the two identities (rows (a,b) of sum M_i Z_i = I, then of sum Z_i M_i = I),
+    followed by n(n-1) entries u (block i: the equalities c_j Z_i s_j - c_0 Z_i s_0 = 0, j = 1..n-1);
+    z has 4n*n entries <= 0 (block i: rows (j,k) of -s_jk (c_j Z_i)_k <= 0). Checked independently by
+    verify/audit_b1_filter.py."""
     n = len(C)
     A, b, F, G = matrices(C, s)
     # Numerical proposal. Project out F and recover its multipliers below.
@@ -61,18 +71,20 @@ def excludes(C, s):
     result = linprog([0]*size + [1], J, np.zeros(4*n*n), H, b,
                      bounds=[(None, None)]*size + [(0, 1.1)], options={'presolve': False})
     if not result.success or result.fun < .99:
-        return False
+        return None
     y, z = result.eqlin.marginals, result.ineqlin.marginals
     err = (y @ A).reshape(n, 16) + z.reshape(n, -1) @ G
     y = np.r_[y, (-err @ np.linalg.pinv(F)).ravel()]
     if not (np.abs(y).max() < 1e6 and np.abs(z).max() < 1e6):
-        return False
+        return None
     y = np.rint(y * 10**7).astype(np.int64)
     z = np.minimum(0, np.rint(z * 10**7).astype(np.int64))
     # No projected matrices or floating-point values enter this decision.
     residual = ((y[:32] @ A).reshape(n, 16) + y[32:].reshape(n, -1) @ F
                 + z.reshape(n, -1) @ G)
-    return bool(y[:32] @ b > 4 * abs(residual).sum(axis=1).max())
+    if y[:32] @ b > 4 * abs(residual).sum(axis=1).max():
+        return y, z
+    return None
 
 
 def leaf(S, p, masks):

@@ -132,4 +132,8 @@ exclusions remain open.
     [Num] (msolve has no certificate) on top of the exact sympy verdicts;
   - a human proof-read of the [P] foundations (THEORY, CONTACT_REDUCTION, EXACT_B1 §2 and §4, FINAL_CELLS)
     remains.
+- **The §4 filter is checked too** (EXACT_B1 §4a, 22 Dec 2026). The step from the 353,568 certified masks to the
+  11,080 families had not been independently checked (the §3a check re-ran the same code).
+  `verify/audit_b1_filter.py` verifies the symmetries exactly, recomputes the classes, checks the 114,845 eutaxy
+  certificates in integers from the definitions, and recomputes the 17 rank rejections. All 291 sets match.
 
