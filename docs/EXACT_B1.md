@@ -61,6 +61,19 @@ just counts. The standard strata gate verifies the group input.
 | 11 | 1247963 | 14903 | 1469 |
 
 This independently covers all 6,554 input sets of the six open strata.
+
+**Second implementation [P+C].** `verify/audit_stage_a.py` (Python, written from this section) defines the
+admissible sets declaratively:
+- the forced candidates are present;
+- there are at least ten elements;
+- every quadruple passes the tests above.
+
+It enumerates them by include/exclude with forcing, so the branching order is irrelevant. The minors come from
+generalized cross products, and quadruple verdicts are memoised by frozenset. The symmetry group is re-derived
+from all 384 signed permutations. For all six strata the sets equal the stored lists expanded by that group
+(15,286; 2,372; 37; 41,139; 9,804; 14,903), in about one minute [Num]. A control without the residue rule gives
+14,893 sets in stratum 3 instead of 37. Rows: `results/audit_stage_a.jsonl`. Gate:
+`verify/verify_audit_independent.py`.
 The old Qhull runs and their discarded nodes are unnecessary.
 
 ## 2. B1 cover by facets [P]

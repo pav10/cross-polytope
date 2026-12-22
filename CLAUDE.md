@@ -75,6 +75,9 @@ OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --time
                                        # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
 OPENBLAS_NUM_THREADS=1 python3 verify/audit_b1_filter.py --jobs 4   # independent check of the §4 filter (orbits,
                                        # eutaxy certificates, rank), ~25 min; EXACT_B1 §4a; gate verify_audit_b1_filter.py
+python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of strata 9, 10, 14, 17 (identical node
+                                       # counts, ~19 min); audit_stage_a.py: second exact Stage A (~1 min); gate
+                                       # verify_audit_independent.py
 python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
                                        # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json

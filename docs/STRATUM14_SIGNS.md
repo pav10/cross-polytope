@@ -228,3 +228,9 @@ inequality, has an interval determinant beyond the cutoff, or has
 the affine certificate of §5. A surviving terminal box causes the
 verifier to fail. Hence the fourteen tests alone rule out D ≤ 81/100.
 Since the actual lattice satisfies all fourteen, this proves the theorem. ∎
+
+**Second implementation.** PAIR_BOUNDS §3 describes it. Its §5 bound is computed from this section with
+overflow-checked integers. The 2,176 singleton cases and the 501 balanced cases all close, with the same
+group totals (122,348; 1,746,523; 5,939,694; 443,424,532 nodes). The L14 box closes at 86/100 and stays open
+at 87/100. A deliberately unsound build, with no terminal error and floor rounding, wrongly closes it at 87;
+the gate checks this.

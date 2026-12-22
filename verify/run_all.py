@@ -140,6 +140,7 @@ def g9():
                         ('verify/verify_exact_b1.py', 'EXACT B1 PASS'),
                         ('verify/verify_b1_trace.py', 'B1 TRACE GATE PASS'),
                         ('verify/verify_audit_b1_filter.py', 'B1 FILTER AUDIT GATE PASS'),
+                        ('verify/verify_audit_independent.py', 'MASS BOUNDS AND STAGE A AUDIT GATE PASS'),
                         ('verify/verify_fast_flat.py', 'FAST FLAT PASS'),
                         ('verify/verify_audit_fast_flat.py', 'FAST FLAT AUDIT GATE PASS'),
                         ('verify/verify_polar.py', 'POLAR PASS'),

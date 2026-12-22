@@ -1,0 +1,7 @@
+{"sid": 1, "candidates": 58, "visits": 248826, "quadruples": 46799, "found": 15286, "expected": 15286, "stored": 605, "extra": 0, "missing": 0, "ok": true, "seconds": 12.0}
+{"sid": 2, "candidates": 52, "visits": 92509, "quadruples": 8401, "found": 2372, "expected": 2372, "stored": 88, "extra": 0, "missing": 0, "ok": true, "seconds": 2.3}
+{"sid": 3, "candidates": 48, "visits": 6874, "quadruples": 543, "found": 37, "expected": 37, "stored": 4, "extra": 0, "missing": 0, "ok": true, "seconds": 0.1}
+{"sid": 4, "candidates": 64, "visits": 710047, "quadruples": 49123, "found": 41139, "expected": 41139, "stored": 3807, "extra": 0, "missing": 0, "ok": true, "seconds": 27.5}
+{"sid": 5, "candidates": 56, "visits": 331162, "quadruples": 7917, "found": 9804, "expected": 9804, "stored": 581, "extra": 0, "missing": 0, "ok": true, "seconds": 5.9}
+{"sid": 11, "candidates": 68, "visits": 639954, "quadruples": 11493, "found": 14903, "expected": 14903, "stored": 1469, "extra": 0, "missing": 0, "ok": true, "seconds": 14.5}
+STAGE A AUDIT PASS 6

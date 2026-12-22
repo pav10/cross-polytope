@@ -80,6 +80,19 @@ short-vector enumeration and requires the search to leave their sign
 patterns unresolved at the false threshold 85/100. The G9 option
 `--quick` checks the inputs, orbits and these controls only.
 
+**Second implementation [P+C].** `verify/mass_bounds_rs` (Rust, overflow-checked) re-implements
+the subdivision of §§2–3 from this text, together with STRATUM14_SIGNS §5 and COMMON_FACET §8.
+`verify/audit_mass_bounds.py` re-derives the inputs from `data/strata.json` and the documents:
+- the test vectors;
+- the sign cases, as orbits with a coverage check;
+- the initial bounds, as exact fractions rounded down;
+- the negative controls, with exact short vectors.
+
+It does not import the original drivers. All 2,736 cases of strata 9, 10, 14 and 17 close, with node counts
+identical to the C++ replay, case by case (group totals for 14). That is 1.03·10⁹ nodes in about 19 minutes on
+4 cores [Num]. The two negative controls also give the archived node counts (733,410 and 8,011,937). Log:
+`results/replay_check/audit_mass_bounds.log`. Gate: `verify/verify_audit_independent.py` (G9).
+
 ## 4. A repeated parity forces index at most four [P given the exclusions]
 
 Let a,b have equal parity. Put u=(a+b)/2 and v=(a−b)/2. By disjoint
