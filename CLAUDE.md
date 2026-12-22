@@ -10,7 +10,8 @@ Owner: Pavlo Yatsyna (Charles University). Everything except the finite computat
 1. `docs/STATUS.md` — every established fact with its tag ([P], [P+C], [Cite], [Num], [Conj]) and §0 conventions.
 2. `docs/PLAN.md` — the reduction tree, the gates, Stages A/B/C, measured costs, decision rules.
 3. `docs/DEAD_ENDS.md` — false statements and failed computations. **Never revive one without new math.**
-4. As needed: `docs/THEORY.md` (full proofs), `docs/audit_note.tex` (external audit), `docs/SLICING.md`, `docs/REFERENCES.md`.
+4. For the proof-read and the write-up: `docs/PROOF_MAP.md` (the chain, the hand proofs, a reading order by risk).
+5. As needed: `docs/THEORY.md` (full proofs), `docs/audit_note.tex` (external audit), `docs/SLICING.md`, `docs/REFERENCES.md`.
 
 ## Hard rules
 * All thresholds are **determinants** (`D*`, window `[2p/3, p·D*)` in frame coordinates), never densities.
@@ -75,6 +76,9 @@ OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --time
                                        # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
 OPENBLAS_NUM_THREADS=1 python3 verify/audit_b1_filter.py --jobs 4   # independent check of the §4 filter (orbits,
                                        # eutaxy certificates, rank), ~25 min; EXACT_B1 §4a; gate verify_audit_b1_filter.py
+python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of strata 9, 10, 14, 17 (identical node
+                                       # counts, ~19 min); audit_stage_a.py: second exact Stage A (~1 min); gate
+                                       # verify_audit_independent.py
 python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
                                        # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json

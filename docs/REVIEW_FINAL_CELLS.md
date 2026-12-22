@@ -138,6 +138,7 @@ exclusions remain open.
   certificates in integers from the definitions, and recomputes the 17 rank rejections. All 291 sets match.
 - **Scope note (22 Dec 2026).** The independent checks in §§4–5 cover the six-stratum pipeline. The exclusions of
   strata 9, 10, 14 and 17 (PAIR_BOUNDS, STRATUM14_SIGNS, COMMON_FACET §8) and the CONTACT_REDUCTION replay are exact
-  searches with a single implementation. They were replayed with identical node counts, but they have no
-  certificate stream and no second checker yet (STATUS).
+  searches. They now have second implementations: a Rust engine for 9, 10, 14 and 17, with identical node
+  counts, and a declarative Python Stage A (STATUS, PAIR_BOUNDS §3, EXACT_B1 §1). CONTACT_REDUCTION is checked
+  from stored witnesses; its hand-proved reasons rest on the text.
 

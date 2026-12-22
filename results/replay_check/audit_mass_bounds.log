@@ -1,0 +1,67 @@
+controls: 9, 10 open at 85; 17 open at 94; L14 closed at 86, open at 87
+cases 2736
+heartbeat 50/2736 399s
+heartbeat 100/2736 433s
+heartbeat 150/2736 433s
+heartbeat 200/2736 433s
+heartbeat 250/2736 433s
+heartbeat 300/2736 433s
+heartbeat 350/2736 434s
+heartbeat 400/2736 434s
+heartbeat 450/2736 434s
+heartbeat 500/2736 434s
+heartbeat 550/2736 434s
+heartbeat 600/2736 434s
+heartbeat 650/2736 434s
+heartbeat 700/2736 434s
+heartbeat 750/2736 434s
+heartbeat 800/2736 434s
+heartbeat 850/2736 434s
+heartbeat 900/2736 434s
+heartbeat 950/2736 434s
+heartbeat 1000/2736 434s
+heartbeat 1050/2736 434s
+heartbeat 1100/2736 434s
+heartbeat 1150/2736 434s
+heartbeat 1200/2736 434s
+heartbeat 1250/2736 434s
+heartbeat 1300/2736 434s
+heartbeat 1350/2736 435s
+heartbeat 1400/2736 435s
+heartbeat 1450/2736 435s
+heartbeat 1500/2736 435s
+heartbeat 1550/2736 435s
+heartbeat 1600/2736 435s
+heartbeat 1650/2736 435s
+heartbeat 1700/2736 435s
+heartbeat 1750/2736 435s
+heartbeat 1800/2736 435s
+heartbeat 1850/2736 435s
+heartbeat 1900/2736 435s
+heartbeat 1950/2736 435s
+heartbeat 2000/2736 435s
+heartbeat 2050/2736 435s
+heartbeat 2100/2736 435s
+heartbeat 2150/2736 435s
+heartbeat 2200/2736 435s
+heartbeat 2250/2736 463s
+heartbeat 2300/2736 505s
+heartbeat 2350/2736 562s
+heartbeat 2400/2736 606s
+heartbeat 2450/2736 635s
+heartbeat 2500/2736 647s
+heartbeat 2550/2736 651s
+heartbeat 2600/2736 706s
+heartbeat 2650/2736 953s
+heartbeat 2700/2736 1055s
+total ('pair', 10) 317365042 
+total ('pair', 9) 168167570 
+total ('s14', 'one_block') 5939694 (archive 5939694)
+total ('s14', 'remaining') 443424532 (archive 443424532)
+total ('s14', 'singleton') 122348 (archive 122348)
+total ('s14', 'sparse') 1746523 (archive 1746523)
+total ('s17', 0, 81) 46567839 
+total ('s17', 1, 81) 1665574 
+total ('s17', 1, 90) 44174054 
+node-count differences from the archive: 0 []
+MASS BOUNDS AUDIT PASS 2736 cases closed identical node counts

@@ -518,4 +518,8 @@ As a negative control the driver checks the frame with rows
 A basis consists of (x+R+S)/2, (P+R+S)/3, R, S by inclusion and
 determinant. The exact short-vector check gives minimum two.
 At T = 94 the box restricted to this point must remain unresolved.
+
+**Second implementation.** PAIR_BOUNDS §3 describes it. All three rows of the table above (default,
+`--strong`, `--unlabelled`) close, with node counts identical mask by mask. The control at T = 94 stays
+unresolved.
 This restriction is used only for the negative control. ∎

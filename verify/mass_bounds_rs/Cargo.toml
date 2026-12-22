@@ -1,0 +1,17 @@
+[package]
+name = "mass_bounds_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Second implementation of the dyadic mass-bound subdivision (PAIR_BOUNDS §§2-3, STRATUM14_SIGNS §5, COMMON_FACET §8)"
+
+[features]
+# Deliberately unsound build for the gate: the unique-choice tightening rounds down instead of
+# up, and the terminal test drops the per-column error. It must close the stratum-17 control box
+# (an admissible frame) that the sound build leaves open.
+fault = []
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+debug-assertions = true
+panic = "abort"

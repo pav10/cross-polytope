@@ -28,17 +28,21 @@ independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks a
 **[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
 construction and msolve in place of sympy, and all 9,094 agree. The §4 filter (symmetry classes, eutaxy, rank: 353,568 masks → 11,080 families) is checked
 independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer eutaxy certificates, all 291 sets match.
-In the six-stratum pipeline (exact Stage A → B1 → §4 filter → fast B2 → POLAR → FINAL_CELLS), every step now has
-an independently checked certificate or two implementations. **Outside this pipeline, five exact computations still
-have one implementation** (each replayed with identical counts, but with no certificate and no second checker):
-- PAIR_BOUNDS (strata 9 and 10; 168M + 317M nodes, `verify/pair_bounds.cpp`);
-- STRATUM14_SIGNS (stratum 14, `verify/stratum14_signs.cpp`);
-- the stratum-17 search of COMMON_FACET §8 (`verify/stratum17.cpp`);
-- the CONTACT_REDUCTION replay (26,605 → 291 sets, `verify/verify_contact_reduction.py`);
-- the exact Stage A enumeration (EXACT_B1 §1), which agrees with the legacy float Stage A.
+**[P+C] Second implementations of the remaining exact searches (22 Dec 2026).**
+- **Strata 9, 10, 14 and 17** (PAIR_BOUNDS, STRATUM14_SIGNS, COMMON_FACET §8): `verify/mass_bounds_rs` is a Rust
+  engine written from the documents, with inputs re-derived by `verify/audit_mass_bounds.py`. All 2,736 cases close,
+  with node counts identical to the C++ replay (1.03·10⁹ nodes).
+- **Exact Stage A** (EXACT_B1 §1): `verify/audit_stage_a.py` reproduces the six open lists exactly.
+- **CONTACT_REDUCTION** (26,605 → 291) is checked from stored witnesses by `verify/verify_contact_reduction.py`:
+  frame maps, determinants, relations, ranks and norm certificates. For the hand-proved reasons (shear, mean_shear,
+  mean_layer, triple, two pairs, high index) it checks the preconditions only; those cases rest on the [P] text.
+- Gate: `verify/verify_audit_independent.py` (G9).
 
-Strata 8 and 15 already have two exact checkers each. What remains besides these five is a human proof-read of the
-[P] foundations, and the write-up.
+Every exact computation of the proof now has an independently checked certificate or two implementations; strata 8
+and 15 have two exact checkers each. What remains is a human proof-read of the [P] foundations, and the
+write-up. **[PROOF_MAP](PROOF_MAP.md)** lists the chain, every hand-proved link, what has been reviewed, and a
+reading order by risk. The Tier 1 review ([REVIEW_TIER1](REVIEW_TIER1.md), 22 Dec 2026) found no error that affects
+the proof. It lists the text fixes still to make: four minor gaps, the Cor B.2 statement, and wording.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3
