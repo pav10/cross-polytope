@@ -25,7 +25,9 @@ the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 (REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
 **[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
 independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
-The 9,094 `fast_flat` exclusions are the last step with a single implementation (REVIEW_FINAL_CELLS §5).
+**[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
+construction and msolve in place of sympy, and all 9,094 agree. Every computational step now has a certificate
+checked independently or two implementations. What remains is a human proof-read of the [P] foundations.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3

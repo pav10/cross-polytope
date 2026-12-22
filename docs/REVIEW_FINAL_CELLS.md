@@ -127,8 +127,9 @@ exclusions remain open.
   38 min; `scripts/stratum8_bb/run_cert.sh`, 3 min). Both report 0 failures and complete covers. The stratum-15
   node, leaf, failure and cover counts are identical to the committed logs.
 - **Still open:**
-  - the 9,094 `fast_flat` exclusions (8,244 unit ideals, 815 window clears and the small-strata checks) rest on one
-    implementation (sympy Gröbner bases). A second one, for example msolve, is the natural next step;
+  - ~~the 9,094 `fast_flat` exclusions rest on one implementation~~: **closed the same day** (EXACT_B1 §5a).
+    `verify/audit_fast_flat.py` rederives all 9,094 with its own construction and with msolve, and all agree. This is
+    [Num] (msolve has no certificate) on top of the exact sympy verdicts;
   - a human proof-read of the [P] foundations (THEORY, CONTACT_REDUCTION, EXACT_B1 §2 and §4, FINAL_CELLS)
     remains.
 
