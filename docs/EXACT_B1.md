@@ -263,6 +263,36 @@ ID 200 have dimensions 2, 2, 3. The first two clear, and ζ survives in
 the third. The ordinary B2 check with its floating filter disabled gives
 the same two exclusions and the expected cubic in the third.
 
+### 5a. Second implementation [Num]
+
+`verify/audit_fast_flat.py` rederives all 9,094 exclusions:
+- 8,244 unit ideals and 815 window clears from `results/fast_flat.jsonl`;
+- the 2 + 33 forced slices of `results/exact_budget.json`.
+
+It shares only the rank-one shears with the code above, and treats them as proposals. Each shear is checked
+exactly: tangent to every contact equation, of rank one, and independent of the others. The rest is independent:
+- the affine space comes from Fraction elimination with c Y σ = 1;
+- the transverse coordinates are its own;
+- the determinant is a Leibniz expansion;
+- the ideals and elimination polynomials are computed by msolve (multi-modular F4, version 0.6.5), not sympy.
+
+Root counts in the window, 16p³|D| ∈ [2/3, 808221/10⁶] with both signs, are exact.
+
+**Result (22 Dec 2026).** All 9,094 agree (`FAST FLAT AUDIT PASS 9094`, 249 s wall on 4 cores):
+- flat families: 8,244 empty and 815 clear;
+- forced slices: 2 empty and 33 clear.
+
+Each verdict is the same as the sympy verdict. The rows are in `results/audit_fast_flat.jsonl`, and the log is in
+`results/replay_check/audit_fast_flat.log`.
+
+The gate `verify/verify_audit_fast_flat.py` (G9, about 20 s) covers:
+- all of stratum 1;
+- 40 families from each of strata 2, 3, 5 and 11;
+- the known answer at stratum 11 set 200. There the two dimension-2 families clear, and ζ's family does not. Its
+  elimination polynomial vanishes at the covolume D*, which is checked modulo z³ − 6z + 3.
+
+msolve gives no certificate, so this is a [Num] cross-check of the [P+C] sympy verdicts, not a replacement.
+
 ### Additional forced zeros and small strata
 
 If m is the mean of signed contacts then its chosen sign also supports
