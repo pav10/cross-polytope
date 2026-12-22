@@ -20,7 +20,9 @@ using the determinant identity of THEORY §3.
 **[P+C]** FINAL_CELLS §4 records the fresh six-stratum replay.
 All 291 B1 records agreed after removing timings. The second checker
 in POLAR §6 validated the vertex lists and all 1,985 cubic exclusions.
-Independent review of the full argument remains pending.
+This replay and checker were rerun on a second machine on 22 Dec 2026, with
+the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
+(REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3

@@ -99,3 +99,18 @@ rechecking them. Those foundations, and the minor gaps, are listed in §3. Taggi
   - the −2+2e typo in CONTACT_REDUCTION §7;
   - the STRATUM0 sentence on how the remaining exclusions apply;
   - a regression control of the covolume factor 16p³ at p = 2, 3, 4 (`verify_polar.py`, `controls()`).
+
+## 4. Addendum (22 Dec 2026, commit 5a405f7)
+
+Commit 5a405f7 records a fresh B1 cover on the owner's machine and adds a second checker, `verify/audit_polar.py`,
+for all 1,985 cubic exclusions and the equality polytope (POLAR §6). The second checker recovers the vertices by
+its own rank-test double description and checks the cubic coefficients through integer third differences, not
+mixed cofactors. On the reviewer's machine:
+- the archived cover, the owner's fresh cover and the reviewer's fresh cover (21 Dec) have the same
+  timing-free SHA-256, `f6b833e26e6d0daa0cd44f6a2673479811066aab2a4c2536ae1e25217302a27d`;
+- `python3 verify/audit_polar.py` prints POLAR AUDIT PASS (60 s).
+
+This closes the gap "about 1,213 certificates not recomputed independently" in §3: all 1,985 are now checked by
+two implementations. The B1 certificate gap and the single-implementation status of the 9,094 `fast_flat`
+exclusions remain open.
+
