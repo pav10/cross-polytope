@@ -72,7 +72,9 @@ Risk means how much rests on the step, how new and unrefereed it is, and how sub
 computations cannot repair a wrong hypothesis: each checker verifies the stated finite claim, not the reduction
 to it.
 
-**Tier 1: load-bearing and never independently read (about 900 lines).**
+**Tier 1: load-bearing and never independently read (about 900 lines).** *Reviewed 22 Dec 2026 by five
+independent referees ([REVIEW_TIER1](REVIEW_TIER1.md)): no error affects the proof; one known statement is wrong
+as written and unused (Cor B.2); four minor gaps and some wording remain.*
 1. FINAL_CELLS §1 together with CONTACT_REDUCTION §§7–8: the global selection by maximal contact count across
    strata, and how uniqueness survives it (THEORY 3.1, discreteness). It is the most delicate logic in the proof.
 2. THEORY §§5–6: Thm 5.1/5.2 (rank ≥ 10, eutaxy for every facet choice), Lemma 5.0, Thm 6.1 (frame
@@ -107,8 +109,12 @@ implies the exclusion: the domain, the test vectors and the symmetry reduction.
 - THEORY 3.1: state the neighbourhood claim at minimum 8, then scale by 1/4 (THEORY_REVIEW §4.6).
 - THEORY §7 title: "classified" means the contact combinatorics only (THEORY_REVIEW §4.6).
 - Legacy script names in THEORY; use the STATUS mapping.
-- STATUS Cor B.2 is stronger than what the proof uses. The proof needs only "no local minimum of |det| in the
-  closed window except Λ_ζ" (REVIEW_FINAL_CELLS §2A). State the weaker form in the paper.
+- STATUS Cor B.2 does not match what the proof uses. It is stronger in excluding every critical value, where
+  POLAR and the r > 0 verdicts of EXACT_B1 §5 exclude only local minima. Its uniqueness clause is too weak: it is
+  wrong as written (REVIEW_TIER1 E1). The paper should state: no local minimum of |det| on A′, in the closed cell
+  of a kept representative, has covolume in the closed window [2/3, 808221/10⁶], except in the equality cell,
+  which FINAL_CELLS §2 settles.
+- All other text fixes found by the Tier 1 review are listed in [REVIEW_TIER1](REVIEW_TIER1.md) §§1–2.
 
 ## 5. Suggested shape of the paper
 

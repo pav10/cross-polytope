@@ -34,14 +34,15 @@ independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer e
   with node counts identical to the C++ replay (1.03·10⁹ nodes).
 - **Exact Stage A** (EXACT_B1 §1): `verify/audit_stage_a.py` reproduces the six open lists exactly.
 - **CONTACT_REDUCTION** (26,605 → 291) is checked from stored witnesses by `verify/verify_contact_reduction.py`:
-  frame maps, determinants, relations, ranks and norm certificates. For the hand-proved reasons (shear, triple,
-  two pairs, high index) it checks the preconditions only; those cases rest on the [P] text.
+  frame maps, determinants, relations, ranks and norm certificates. For the hand-proved reasons (shear, mean_shear,
+  mean_layer, triple, two pairs, high index) it checks the preconditions only; those cases rest on the [P] text.
 - Gate: `verify/verify_audit_independent.py` (G9).
 
 Every exact computation of the proof now has an independently checked certificate or two implementations; strata 8
 and 15 have two exact checkers each. What remains is a human proof-read of the [P] foundations, and the
 write-up. **[PROOF_MAP](PROOF_MAP.md)** lists the chain, every hand-proved link, what has been reviewed, and a
-reading order by risk.
+reading order by risk. The Tier 1 review ([REVIEW_TIER1](REVIEW_TIER1.md), 22 Dec 2026) found no error that affects
+the proof. It lists the text fixes still to make: four minor gaps, the Cor B.2 statement, and wording.
 
 Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
 G9 checks the new certificates and equality cell. See FINAL_CELLS §3
