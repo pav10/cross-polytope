@@ -329,7 +329,7 @@ two throughout this two-parameter family.
 
 Before the first new contact on I+tK, neither a nor b can have norm
 greater than two. If a did, add a sufficiently small negative e. Then
-a stays long while r(I+tK+eH)b=−2+2e<−2, so b is long too.
+a stays long while r(I+tK+eH)b=−2+4e<−2, so b is long too.
 If b were long use positive e to make a long. In both cases no new
 contact appears by the uniform gap at the current lattice. This gives
 an admissible global minimum with at most nine contacts, impossible.

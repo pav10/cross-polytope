@@ -170,6 +170,12 @@ def controls():
         first, second = diff(u @ L)
         assert z @ A @ u == 6*first
         assert z @ D == 128*6*diff(Y[0, 1:])[0]
+        # the covolume factor for every index in use (strata 2, 3: p = 2; 5: p = 3; 11: p = 4):
+        # X = 2pY, so det(ZX^{-1}...) gives |det X|/p = (2p)^4 |det Y| / p = 16 p^3 |det Y|
+        for p in (2, 3, 4):
+            assert z @ forms(Y, L, p)[1] == 16*p**3*6*diff(Y[0, 1:])[0]
+            M = (Y[0, 1:]).reshape(4, 4).tolist()
+            assert abs(det([[2*p*x for x in r] for r in M]))/p == 16*p**3*abs(det(M))
         assert z @ Q == 24*Y[0, 0]*mass**3
         assert z @ cut(data, 1, 'H', u) == -6*mass*second
         v = sample(n)

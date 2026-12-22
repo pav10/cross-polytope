@@ -8,7 +8,7 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 
 ---
 
-## Proposed computer-assisted proof — independent review pending
+## Proposed computer-assisted proof — reviewed 22 Dec 2026, no error found ([REVIEW_FINAL_CELLS](REVIEW_FINAL_CELLS.md))
 
 [FINAL_CELLS](FINAL_CELLS.md) assembles the argument and replay
 instructions. EXACT_B1 gives an integer Stage A replay for the six

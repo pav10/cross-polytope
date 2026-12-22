@@ -29,8 +29,10 @@ which holds for every G.
 - Suppose D_pack = D* but some minimiser is not equivalent to Λ_ζ. Then (b) gives such a minimiser outside
   stratum 0.
 - In both cases it suffices to rule out minimisers with det ≤ D*, other than Λ_ζ, in the 38 other strata.
-  This is exactly what the remaining exclusions and searches do: each applies to every global minimum of its
-  stratum.
+  The remaining exclusions do this in two ways. The structural bounds (`EXCLUDED_REALIZATIONS`) apply to every
+  realization. The joint search of strata 1, 2, 3, 4, 5 and 11 (FINAL_CELLS) applies to the minimiser with the most
+  contact pairs (CONTACT_REDUCTION §§7–8). An (N, Z)-maximal minimiser is also N-maximal, so both selections pick a
+  compatible lattice. Theorem 0′ (§6) removes stratum 0 independently of any selection.
 
 **Caveat.** Theorem 0 does **not** say that every stratum-0 lattice has det > D*, unlike the bounds for the
 strata in `cp4.strata.EXCLUDED`. So stratum 0 is listed separately as `cp4.strata.EXCLUDED_EXTREMAL`. The

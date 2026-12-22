@@ -2,8 +2,9 @@
 
 This is a proposed computer-assisted proof, using the structural results
 and exact enumerations cited below. The last step needs a determinant
-identity on just one closed cell. Independent review of the full proof
-and reproduction of the upstream searches remain important.
+identity on just one closed cell. An independent review and a full replay on a second machine,
+including a fresh B1 cover, found no error (REVIEW_FINAL_CELLS, 22 Dec 2026). The gaps it lists are
+not errors.
 
 ## 1. Reduction to the saved families
 
@@ -12,7 +13,8 @@ THEORY 2.1 is admissible and has covolume D*. If the claimed minimum
 or uniqueness fails, Mahler compactness (THEORY §4) gives a global
 minimizer inequivalent to the candidate. Among such minimizers choose
 one with the most contact pairs, possible by the uniform contact bound.
-Its covolume lies in [2/3,D*] by THEORY 1.4, inside the rational
+Its covolume lies in [2/3,D*] by THEORY Cor 1.4 (lower bound) and
+THEORY 2.1 (the candidate is admissible: upper bound), inside the rational
 window of EXACT_B1 §5. In particular it is below 81/100.
 
 1. THEORY §§4–6 give the maximal contact frame and 39 strata.
