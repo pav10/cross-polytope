@@ -158,3 +158,56 @@ the inputs to [FINAL_CELLS](FINAL_CELLS.md) are precisely
 the remaining lists for strata 3 and 11, with 30 and 132 families
 respectively across 29 sets. The argument concerns global minimizers
 with the stated frame assignment.
+
+## 6. Second check of the cubic exclusions [P+C]
+
+Run `python verify/audit_polar.py`. The checker uses the same saved
+masks, frame order and certificate labels. It takes the ordered vertex
+and tangent lists from `cell` as proposals. It checks the affine
+equations, the tangent rank and the following two claims by separate
+calculations. The equality cell also gets the vertex check. Its lattice
+transport and determinant identity are checked in FINAL_CELLS.
+
+### Vertex coverage from inequality evaluations
+
+Write a homogeneous vertex as (h,X), representing X/h. Use one
+proposed vertex and the tangent vectors with first entry zero as
+columns of a basis for the homogenized supporting equations. This is
+a basis since the vertex has h positive and the tangent check accounts
+for the entire nullspace at h zero. Reconstruct every signed coordinate
+inequality and any extra missing-pair inequality directly in this basis.
+Let A be their matrix, with d columns.
+
+Retain each ray by its vector of evaluations on **all** rows of A,
+dividing out the positive gcd. An invertible d-row submatrix B starts
+the calculation with the columns of A B⁻¹. These evaluation vectors
+distinguish rays since A has full column rank. Add inequalities in
+reverse input order, using the following rank test for an edge.
+For rays of opposite signs on the new row, the minimal old face
+containing both is cut out by their common tight rows. Their sum is
+strict on all other old rows, so the face dimension is d minus the
+rank of the common rows, even for a lower dimensional cone. Intersect
+the pair with the new hyperplane exactly when that rank is d−2.
+Every new extreme ray must come from such a face by §3. Compare the
+resulting set of primitive evaluations with those of the proposals.
+The check uses integer row elimination in place of the incidence test
+in the original enumerator.
+
+### Third differences in place of mixed cofactors
+
+Let F be the homogeneous cubic in §2 obtained by applying the supplied
+weights. Its third difference at zero in coordinate directions i,j,k is
+
+    F(eᵢ+eⱼ+eₖ) − F(eᵢ+eⱼ) − F(eᵢ+eₖ) − F(eⱼ+eₖ)
+    + F(eᵢ) + F(eⱼ) + F(eₖ).
+
+For each triple this equals the coefficient of the corresponding
+monomial times the product of the factorials of its multiplicities.
+The test includes repeated indices. The checker evaluates 2F, folding
+all first derivatives into one direction by linearity. For a direction
+U it computes g(t) = det(W+tU) at −2, −1, 0, 1, 2 by expansion along
+the first row. The five-point formulas for 12g′(0) and 12g″(0) are
+exact through degree four. All operations here are on Python integers.
+Strict positivity of every third difference proves the desired
+exclusion, including on the boundary. Each missing pair and midpoint
+split is reconstructed from its indices and checked in both orientations.

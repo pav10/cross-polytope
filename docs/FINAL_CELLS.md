@@ -116,3 +116,37 @@ indices. To regenerate the 161 new certificates, use
 `python verify/verify_final_cells.py --generate /tmp/final.jsonl`
 with a fresh path. The format follows POLAR §5. The equality case
 is checked directly and has no exclusion record.
+
+## 4. Fresh six-stratum replay and second cubic check [P+C]
+
+On revision `03a27bd` the six Stage A expansions matched exactly.
+The contact reductions, B1 controls, small-strata searches and all full
+downstream commands above passed. A fresh four-worker B1 run produced
+291 records. Comparing parsed records in order after dropping only
+`search_cpu` and `filter_cpu` gave equality in every field, including
+all 11,080 retained masks. The new B1 kernel times totalled 4,080.13
+CPU-seconds [Num]. See [the replay log](../results/replay_check/exact_cover.log)
+for the commands, versions and per-stratum counts.
+
+To reproduce the timing-independent digest on either cover, run this
+from the repository root, substituting the new cover path as needed.
+
+```sh
+python - results/exact_b1.jsonl <<'PY'
+import hashlib, json, sys
+digest = hashlib.sha256()
+with open(sys.argv[1]) as records:
+    for row in map(json.loads, records):
+        del row['search_cpu'], row['filter_cpu']
+        line = json.dumps(row, sort_keys=True, separators=(',', ':'))
+        digest.update((line + '\n').encode())
+print(digest.hexdigest())
+PY
+```
+
+The separate command `python verify/audit_polar.py` passed on all
+1,985 exclusions and the equality polytope. See POLAR §6 for its
+independent rank and polynomial calculations. This replay shares the
+upstream search code and saved inputs. It covers the joint six-stratum
+calculation. The separate structural exclusions in §1 retain their
+own verification requirements.
