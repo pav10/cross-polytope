@@ -84,7 +84,7 @@ because Δ − σeS = x_c y_d − x_d y_c for σ = sign(y_c − y_d).
 **Lemma 3 [P+C].** If D ∈ [0, 81/100], e ∈ [0,1] and δ ∈ [0,1), then some window
 {δ+j, δ+j+1, δ+j+2, δ+j+3}, j ∈ {−4,…,1}, has sum of (4) below 4. *Certificate:* on the rational grid of step
 1/40 in (D, e, δ) the smallest window sum is at most 5903/1600 = 3.69 < 4 − 1/5. Each window sum is
-8-Lipschitz in the sup-distance to the nearest grid point: |∂g/∂D| ≤ 1, |∂g/∂e| ≤ |s|/2 ≤ 5/2 and
+16-Lipschitz (corrected 22 Dec 2026; the margin 1/5 still holds since the grid point is within 1/80) in the sup-distance to the nearest grid point: |∂g/∂D| ≤ 1, |∂g/∂e| ≤ |s|/2 ≤ 5/2 and
 |∂g/∂δ| ≤ 1/2 on these windows, summed over four terms with half a step in each parameter.
 Without the grid, the bound found numerically is about D ≥ 0.959 [Num]; it is about 1 at e = 0.
 

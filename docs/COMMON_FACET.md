@@ -148,10 +148,10 @@ parts of y and c^± = max_r (C_r)^±. Weight the N's by α = (det M + 2c⁺ − 
     |det X| ≥ det M (1 + E + ⅔F) + c⁺(E₃ + F) − c⁻(1 − E₆ + ⅓F).
 
 Crude bounds finish it:
-* det M ≥ 8 − 4L (the same Laplacian expansion with diagonal 2 − f_a);
+* det M ≥ 8 − 4L (the row sums of M are 2 − f_a, so the Laplacian expansion does not apply directly: apply it to M + diag(f) and lower the diagonal one entry at a time, each step costing at most 4 f_a; paper Lemma C-block(1), 22 Dec 2026);
 * c⁻ ≤ 2 f_max E (only the off-diagonal cofactors can make C_r negative);
 * f_j ≤ ¼ (from q⁻_l ≥ 0) and 3E + 5F ≤ 3 (from Σq⁻ ≥ 0, since Σn ≥ E);
-* β ≥ 0, since det M ≥ 4 ≥ 4F ≥ c⁺.
+* α ≥ 0 and β ≥ 0, since det M ≥ 4, c⁺ ≤ 4F ≤ 12/5 and c⁻ ≤ 1/2 (the check α ≥ 0 was missing before 22 Dec 2026).
 
 Together, |det X| ≥ min over that triangle of (8 − 4E − 4F)(1 + E + ⅔F) − 2 min(¼, F)E(1 + ⅓F) = 7.84 > 7.29,
 attained at E = 0, F = 3/5. Numerically the displayed bound itself is ≥ 8 (68 000 feasible leak samples).
@@ -214,7 +214,7 @@ are checked exactly in the verifier:
 The map s ↦ s′ is a 3-cycle, so if some but not all shifts fail, some failing s has a non-failing s′. In
 every case x_t = 2 − Σ|y_r| ≥ 1 + L, and the Lemma of §3b gives |det X| ≥ 8.
 
-**Step 4 (x_t < 0): |det X| ≥ 196/25.**
+**Step 4 (x_t < 0): |det X| ≥ 196/25 [P+C]; by hand |det X| ≥ 37/5 [P]** (the 196/25 minimum is found by the verifier; the paper, Prop C-30, uses the cruder bound c⁻(1 + F/3) ≤ 3E/5, whose minimum 37/5 at E = 1, F = 0 is elementary; det Λ ≥ 37/45 > 81/100).
 * *No failure.* This is the main configuration with τ = −, so §3b applies. The minimum of the crude bound
   there, over the triangle 3E + 5F ≤ 3, is exactly 196/25 = 7.84, at E = 0, F = 3/5 (checked exactly in
   the verifier).

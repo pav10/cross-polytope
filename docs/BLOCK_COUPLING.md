@@ -74,7 +74,7 @@ Applying the same argument to j-e_1 and j-e_2 gives delta >= 3/2. Therefore
 This excludes every admissible realization of this stratum at or below D*,
 without using local minimality or further properties of a max-det frame.
 
-## 3. Stratum 31: determinant at least 9/10 [P]
+## 3. Stratum 31: determinant at least 10/9 [P] (first proved 9/10, sharpened below)
 
 Here p=10. Among the forced unit-shell contacts are
 

@@ -1,6 +1,6 @@
 """Gate G9 (fast part of Theorem 15, docs/STRATUM15.md §6 / docs/STRATUM15_BB.md).  ~10 s.
 
-The full certificate (317 775 leaves, two exact checkers, cover replay) is `bash scripts/stratum15_bb/run_cert.sh`
+The full certificate (318 275 leaves, two exact checkers, cover replay) is `bash scripts/stratum15_bb/run_cert.sh`
 (~25 min on 4 cores).  This gate checks, exactly:
   1. the 9 core vectors (scripts/stratum15_bb/named15.py) lie in Gamma_15 and are those of verify_stratum15;
   2. the 39 axis-case vectors are exactly the non-automatic vectors of norm <= 2 of Gamma_15;

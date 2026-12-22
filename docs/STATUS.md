@@ -234,7 +234,7 @@ the verdicts and the scripts are in the docs named.
 
 **Stratum 30 excluded, 10 November 2026 [P] (exact checks: G9). 26 of 39 strata excluded; 13 remain:
 0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 17.** `docs/COMMON_FACET.md` §3–3c. Every admissible realization of
-stratum 30 has **det Λ ≥ 196/225 = 0.871 > 81/100 > D***; 8/9 is attained (sharp axis lattice, 16 minimal pairs).
+stratum 30 has **det Λ ≥ 196/225 = 0.871 > 81/100 > D*** [P+C] (the 196/25 minimum of COMMON_FACET §3c is found by the verifier); **by hand det Λ ≥ 37/45 = 0.822 > 81/100 [P]** (paper Prop C-30, 22 Dec 2026; the paper uses this bound); 8/9 is attained (sharp axis lattice, 16 minimal pairs).
 The proof uses only six vectors of Γ₃₀: three of norm 10/9 and three of norm 11/9. [Num] The three 10/9 vectors
 alone allow |det X| ≈ 7.31, so the 11/9 ones are essential. The steps:
 * *Per-coordinate form.* Each constraint reads Σ_k min(Pos_k + 3x_k⁺, Neg_k + 3x_k⁻) ≤ 1 or ≤ 2.
@@ -370,7 +370,7 @@ unchanged.
 
 **Further theoretical reduction, 8 November 2026 [P].** The explicit residue
 coupling in strata **28** and **31** gives determinant lower bounds **9/8** and
-**9/10**, respectively. These exceed D*, so both strata are excluded. The proofs
+**10/9** (sharpened from 9/10, BLOCK_COUPLING §3, 23 Nov), respectively. These exceed D*, so both strata are excluded. The proofs
 use forced-contact sign compatibility and two planar row-width inequalities;
 no new enumeration or numerical optimization is needed. See
 `docs/BLOCK_COUPLING.md`. Together with the next paragraph, **17 of 39 strata
