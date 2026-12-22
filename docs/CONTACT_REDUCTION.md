@@ -7,6 +7,8 @@ contacts. Use the complete contact set at the putative minimum.
 
 ## 1. At most one repeated parity [P+C]
 
+*Note (22 Dec 2026).* At maximum index ≤ 4, which is all the paper needs, this section is [P] given the stratum bounds for 7 and 8 (paper Lemma E2-classes, using Props C-7-25 and D1-box); the index-six case does not arise.
+
 **Claim.** At most one parity occurs twice and none occurs three times.
 In particular N ≤ 16. The argument uses admissibility and the index bound,
 so it also applies away from local minima when these hypotheses hold.
@@ -35,7 +37,7 @@ because the frame spans. The four signed minors formed from three of
 a,b,c,d and w, in a lattice basis, give a nonzero relation. Each minor is
 even because it contains a same-parity pair. Absolute value six is impossible.
 An index-six frame containing a same-parity pair has an order-two residue
-of weight two, hence type 15, 16 or 18 by the residue classification
+of weight two, hence type 15 or 16 by the residue classification (corrected 22 Dec 2026; type 18 does not contain (0,0,3,3)/6)
 (only 15 and 16 have that residue). These have realization-wide bounds by
 STRATUM15 §6 and FACET_LAYERS. Thus the primitive relation has coefficients
 of magnitude at most two.
