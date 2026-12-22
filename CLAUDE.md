@@ -71,6 +71,10 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
 ## Commands
 ```
 python3 verify/run_all.py              # all cheap gates, ~2 min; must print ALL PASS
+OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --timeout 7200   # certified B1 cover, ~1.5 h on 4 cores
+                                       # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
+python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
+                                       # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json
                                        # stratum 11: 1 469 sets in ~2 min
 python3 scripts/stageB_faces_zeta.py [seconds] [--facet-only] [--static] [--determine] [--prefilter]

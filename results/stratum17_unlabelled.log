@@ -1,0 +1,6 @@
+mask 3 labelled 0 threshold 81 closed 10740491
+mask 1 labelled 0 threshold 81 closed 15002011
+mask 0 labelled 0 threshold 81 closed 20825337
+nodes 46567839
+mask 0 labelled 0 threshold 94 unresolved 1
+STRATUM17 PASS

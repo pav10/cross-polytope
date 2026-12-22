@@ -1,5 +1,7 @@
 # Stratum 0 (index one) holds no extremal minimiser [P]
 
+For the sharp local value and a family attaining it, see §6 (Theorem 0′).
+
 21 December 2026. A short proof needing no search. Its finite ingredients are checked exactly by gate G9,
 `verify/verify_stratum0.py` (< 1 s).
 
@@ -27,8 +29,10 @@ which holds for every G.
 - Suppose D_pack = D* but some minimiser is not equivalent to Λ_ζ. Then (b) gives such a minimiser outside
   stratum 0.
 - In both cases it suffices to rule out minimisers with det ≤ D*, other than Λ_ζ, in the 38 other strata.
-  This is exactly what the remaining exclusions and searches do: each applies to every global minimum of its
-  stratum.
+  The remaining exclusions do this in two ways. The structural bounds (`EXCLUDED_REALIZATIONS`) apply to every
+  realization. The joint search of strata 1, 2, 3, 4, 5 and 11 (FINAL_CELLS) applies to the minimiser with the most
+  contact pairs (CONTACT_REDUCTION §§7–8). An (N, Z)-maximal minimiser is also N-maximal, so both selections pick a
+  compatible lattice. Theorem 0′ (§6) removes stratum 0 independently of any selection.
 
 **Caveat.** Theorem 0 does **not** say that every stratum-0 lattice has det > D*, unlike the bounds for the
 strata in `cp4.strata.EXCLUDED`. So stratum 0 is listed separately as `cp4.strata.EXCLUDED_EXTREMAL`. The
@@ -152,8 +156,137 @@ stratum 0 to begin with.) ∎
    - the ten functionals have rank 10, and dim V_exact = 6;
    - the gap map of Lemma 3 is a bijection from ker C onto V_exact;
    - a repeated cut, {1, 3, 4} in coordinates 0 and 1, gives the rank-one H of Lemma 4 inside V_exact;
-   - det is affine along H, with slope −63/256 ≠ 0. So this lattice is not a local minimum, as Theorem 0
-     predicts for any index-one lattice.
+   - det is affine along H, with slope −63/256 ≠ 0. So this lattice is not a local minimum, consistent with Theorem 0′.
 
 Origin: the cut argument was proposed in an external assessment (December 2026) and checked here. Its first half
 (the extremal minimiser) is RANK_ONE §4.
+
+## 6. Sharp classification of the local minimum value [P+C]
+
+**Theorem 0′.** Every local minimum of covolume among admissible lattices whose
+maximum frame index at the minimum is one has covolume **exactly 1**. Such local
+minima exist in a relatively open six-dimensional family. Here local minimality
+allows all nearby admissible lattices, including changes of contact pattern.
+Theorem 0 above suffices for the global campaign. This stronger statement also
+handles local minima without the extremality assumption. It gives no bound on
+an arbitrary lattice admitting an index-one frame.
+
+The finite calculation is `python3 verify/verify_index_one.py` (G9, SymPy with
+assertions enabled). It uses THEORY 7.1, Facts 1–2 and Lemma 2 above, and the
+rank-one reduction of RANK_ONE Thm 4.
+
+### Orders and free variables
+
+Put the five vertices in increasing order in each of four coordinates, breaking
+ties arbitrarily. Use those orders for the ten supporting signs. By Fact 2 the
+absolute determinant has a local minimum on the entire affine space of the ten
+signed distance equations. In particular we may differentiate across a tied
+gap. Independently, Lemma 2 implies that a gap zero at the minimum must be
+identically zero on this affine space.
+
+Use all 16 consecutive gaps, including tied ones, as linear coordinates after
+translating vertex 0 to the origin. A cut contributes its gap to every edge
+crossing it. Group gaps by the smaller side of the cut. In each column two
+cuts are singletons and two are pairs, so the number m of distinct cuts is
+at most 5 + 8 = 13. Only their totals occur in the ten equations, of rank ten
+by Fact 1. Thus d = m − 10 ≤ 3 totals are free after row reduction.
+
+For each cut use its last occurrence as the remainder and vary every other
+occurrence against it. These 16 − m transfers are independent rank-one
+directions by the formula in Lemma 4. In coordinates a for free totals and b
+for transfers the signed determinant f is multi-affine in b. At a local minimum
+with nonzero determinant the sign is locally fixed. At fixed a the value at
+the centre of any sufficiently small b-box is the average of its corner values.
+Every corner therefore has the same value. By polynomial identity f is constant
+in b at those totals. Nearby points on this flat are also local minima, so all
+first derivatives in a vanish identically in b there.
+
+If a column has no cut unique to it, transfer all its gaps to other columns.
+The determinant would vanish, a contradiction. This use of the polynomial
+identity does not require the transferred lattice to be admissible.
+
+### Exact elimination and checks
+
+Permuting the vertices changes the star basis unimodularly. Signed coordinate
+permutations preserve absolute determinant. Choose an oriented column and
+relabel its vertices to 01234. Enumerate the other three columns as a multiset
+of orders modulo reversal. Keep the least representative over all eight choices
+of oriented column, sorting the columns after normalising reversals. This also
+covers all refinements of tied orders.
+
+Write f as a polynomial in b with coefficients in the free totals. Set every
+nonconstant coefficient to zero and every a-derivative of every coefficient
+to zero. Adjoin z times the constant coefficient minus one. Lexicographic
+elimination gives a necessary polynomial in z, the reciprocal signed determinant.
+The checker verifies that all its roots are rational by counting multiplicities.
+
+| First disposition | Order classes |
+|---|---:|
+| A column can vanish | 2,679 |
+| Inconsistent or deficient rank | 409 |
+| Negative fixed total | 422 |
+| Identically zero constant coefficient | 157 |
+| Nonzero constant equation | 1,273 |
+| Unit ideal after elimination | 125 |
+| Roots requiring further checks | 32 |
+| Total | 5,097 |
+
+For each root reduce the gap expressions modulo the ideal with that z fixed.
+Negative totals are impossible. A repeated cut needs a strictly positive total,
+since each occurrence can vary and hence cannot vanish by Lemma 2. A single
+gap forced to zero at the root must vanish on the original supporting family
+as well. In one quadratic case split the root with |det| = 3/2 by the verified
+relation t₂² = 1. Both signs force a negative total.
+
+Two additional obstructions apply to the roots below one.
+
+* At 49/54, x₁ + x₂ − x₃ − x₄ is independent of the transfers and has norm 2
+  exactly. Its coefficients give an eleventh minimal pair, contradicting THEORY 7.1.
+* At 15/16 the determinant is independent of all transfers. The leading 2 by 2
+  block of the Hessian of its absolute value in the free totals has diagonal
+  entries 2 and 6 and off-diagonal entry 7/2. Its determinant is −1/4, which
+  contradicts second-order necessity on the supporting family.
+
+Exactly one order class survives, represented by 01234, 01432, 02431, 03421.
+Direct polynomial expansion gives **f = −1 identically** there. As a second
+check, the verifier solves the ten supporting equations directly in the 16 matrix
+entries and expands the resulting six-parameter determinant by Berkowitz's method.
+
+There can be no ties at a local minimum in this class. Each gap is an
+affine function on the family, as the following list of consecutive gaps shows.
+Here a is the one free total and b, c, d, e, h are the five transfer variables.
+
+    b                 e        1/2 − a   1/2
+    c                 a − e    1/2       1/2 − a
+    d                 a        1/2       h
+    1/2 − a − b − c − d   1/2  a         1/2 − a − h
+
+The four constant gaps are strictly positive. Every other gap varies, so Lemma 2
+precludes zero.
+
+### Attainment
+
+Take the rows of
+
+    X = [[ 1,  1, 15, 15],
+         [ 3, 15,  1, 13],
+         [ 7, 11, 13,  1],
+         [15,  3,  5,  9]] / 16.
+
+The checker verifies the strict orders, signed determinant −1, and exactly
+the ten edge contacts with no shorter vector by `exact_short_vectors`.
+Every independent quadruple of edges is a spanning tree and a lattice basis,
+so the maximum index is one. The ten multipliers for log absolute determinant
+in lexicographic edge order are (8,14,21,21,16,24,24,32,32,64)/128, all positive.
+
+Complete the ten independent signed edge lengths to linear coordinates with
+six complementary coordinates. Near X, the ten lengths are actual norms by
+strict ordering. The partial derivatives of log absolute determinant in the
+ten length coordinates at X equal the multipliers. They remain positive in
+a small rectangular neighbourhood by continuity. For any admissible point
+there, decrease its lengths one at a time to 2 with the other coordinates
+fixed. The log covolume decreases whenever a length changes and ends at zero
+by the polynomial identity. Hence every nearby admissible point has covolume
+at least one. On the slice of lengths 2, all nearby points are admissible by
+THEORY Lemma 5.0, with precisely the same contacts. This proves attainment
+and the claimed family dimension.

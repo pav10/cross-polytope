@@ -480,6 +480,9 @@ def _next_contact(C, signs, rhos, ctx):
     contact with the fewest facets still allowed by the covector column filter (contact_order='filter'; LP-free).
     Any order is sound: the children of a node partition its cell (Lemma B.4)."""
     und = [i for i in range(len(C)) if i not in signs]
+    for i in ctx.get('short14', ()):
+        if i not in signs:
+            return i
     if ctx['contact_order'] != 'filter' or ctx['colfilter'] is None:
         return und[0]
     zok = {i: tuple(sg[j] == rhos[i][j] for j in range(4)) for i, sg in signs.items() if i in rhos}
@@ -514,7 +517,8 @@ def _setup(S, p, dynamic, signvecs, prefilter, frame_group, supporting, ball, st
 
 def enumerate_face_data(S, p, max_dim=6, log_every=None, time_limit=None, dynamic=True, signvecs='all',
                         determine=False, resume=None, prefix_depth=3, on_heartbeat=None, prefilter=False,
-                        frame_group=None, supporting=False, ball=False, contact_order='static', eutaxy=False):
+                        frame_group=None, supporting=False, ball=False, contact_order='static', eutaxy=False,
+                        signs14=False):
     """S: list of contacts as numerator tuples over p.  Returns (leaves, stats).
     leaves: dict(signs, x0, basis (affine family), dim, prefix[, rho]).
     signvecs='facet' restricts every contact to a facet interior (a validation pass, NOT complete).
@@ -532,6 +536,7 @@ def enumerate_face_data(S, p, max_dim=6, log_every=None, time_limit=None, dynami
     contact.  ball=True adds ||cX||_1 <= 2 for every contact to every LP (Lemma B.5).
     contact_order='filter' (supporting + prefilter): branch next on the non-frame contact with the fewest facets
     allowed by the covector filter (LP-free).  Sound, but no reliable gain (DEAD_ENDS B20): use 'static'.
+    signs14=True requires canonical stratum 14 at D <= 81/100 (STRATUM14_SIGNS).
     eutaxy=True: a leaf is recorded only if the l1-eutaxy relaxation (eutaxy_residual, Lemma B.6) is feasible
     (residual <= EUTAXY_TOL); stats['eutaxy_dead'] counts the others."""
     import time
@@ -545,6 +550,13 @@ def enumerate_face_data(S, p, max_dim=6, log_every=None, time_limit=None, dynami
              'supporting': supporting, 'ball': ball, 'contact_order': contact_order, 'eutaxy': eutaxy, 'eutaxy_dead': 0}
     order, C, ctx = _setup(S, p, dynamic, signvecs, prefilter, frame_group, supporting, ball, stats, contact_order,
                            eutaxy)
+    if signs14:
+        if not supporting or p != 5:
+            raise ValueError('signs14 requires supporting mode and the canonical stratum 14 frame')
+        from .signs14 import compatible, short_indices
+        indices14 = short_indices(order, S)
+        ctx['short14'] = indices14
+        stats['signs14_dead'] = 0
     back = lambda sg: {order[i]: v for i, v in sg.items()}
     vecs = ctx['vecs']
 
@@ -580,6 +592,10 @@ def enumerate_face_data(S, p, max_dim=6, log_every=None, time_limit=None, dynami
             return
         ci, kids = res
         for img, sub, e1, s1, n1, rho in kids:
+            if signs14 and (ci in (1, 3) or ci in indices14):
+                if not compatible({**signs, ci: img}, indices14):
+                    stats['signs14_dead'] += 1
+                    continue
             path.append((ci, img))
             signs[ci] = img
             if rho is not None:
@@ -588,6 +604,9 @@ def enumerate_face_data(S, p, max_dim=6, log_every=None, time_limit=None, dynami
                 L = _read_off(C, e1, signs, vecs, rhos if supporting else None)
                 if L != 'branch':
                     stats['rank16'] += 1
+                    if signs14 and L is not None and not compatible(L['signs'], indices14):
+                        stats['signs14_dead'] += 1
+                        L = None
                     if L is not None and eutaxy and \
                             eutaxy_residual(C, L['signs'], e1, list(s1) + list(n1)) > EUTAXY_TOL:
                         stats['eutaxy_dead'] += 1; L = None

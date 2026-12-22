@@ -8,6 +8,32 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 
 ---
 
+## Proposed computer-assisted proof — reviewed 22 Dec 2026, no error found ([REVIEW_FINAL_CELLS](REVIEW_FINAL_CELLS.md))
+
+[FINAL_CELLS](FINAL_CELLS.md) assembles the argument and replay
+instructions. EXACT_B1 gives an integer Stage A replay for the six
+structural inputs and 11,080 B1 masks on 291 reduced contact sets.
+Its symbolic tests clear 9,094 masks. POLAR certificates clear 1,985.
+The remaining cell in stratum 11, set 200, has a direct equality proof
+using the determinant identity of THEORY §3.
+
+**[P+C]** FINAL_CELLS §4 records the fresh six-stratum replay.
+All 291 B1 records agreed after removing timings. The second checker
+in POLAR §6 validated the vertex lists and all 1,985 cubic exclusions.
+This replay and checker were rerun on a second machine on 22 Dec 2026, with
+the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
+(REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
+**[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
+independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
+**[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
+construction and msolve in place of sympy, and all 9,094 agree. Every computational step now has a certificate
+checked independently or two implementations. What remains is a human proof-read of the [P] foundations.
+
+Keep all six inputs in OPEN_STRATA for the canonical frame assignment.
+G9 checks the new certificates and equality cell. See FINAL_CELLS §3
+for the additional full calculations required to reproduce the argument.
+Older progress counts below record intermediate stages of the search.
+
 ## §0 Conventions (load-bearing — two earlier campaigns died on normalisation slips)
 
 * `‖x‖ = ‖x‖₁` on ℝ⁴; `C₄ = {‖x‖ ≤ 1}`, `vol C₄ = 2/3`; body `K = 2C₄`.
@@ -21,7 +47,7 @@ Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not t
 * **Frame coordinates.** For a frame `X` (4×4, rows = 4 independent minimal vectors), `Γ = ΛX⁻¹ ⊇ ℤ⁴`, `p = [Γ:ℤ⁴] = |det X|/det Λ`, and `F(c) = ‖cX‖₁` (so `F(eᵢ) = 2`). In data files a frame-coordinate point is stored as its **integer numerator** `n = p·c`.
 * Symmetries: signed permutations (order 384) act (a) on ambient coordinates = columns of `X`, (b) on frame coordinates = rows of `X` / coordinates of `c`. Both preserve everything.
 
-**Target Theorem Z [Conj].** `D_pack = D*`, attained exactly by the signed-permutation images of `Λ_ζ`.
+**Target Theorem Z (proposed proof in FINAL_CELLS).** `D_pack = D*`, attained exactly by the signed-permutation images of `Λ_ζ`.
 
 ---
 
@@ -64,6 +90,42 @@ Status: `2/3 ≤ D_pack ≤ D* < det L₄`.
 
 ## §3 New results of this campaign set-up (14 Oct 2026) — proofs here
 
+**33 of 39 excluded [P+C].** The six open strata are **1, 2, 3, 4,
+5 and 11**. PAIR_BOUNDS §§1–3 gives D > 81/100 for every
+realization of 9 and 10. Run `python3 verify/verify_pair_bounds.py`
+for both full trees. G9 runs the controls. Section 4 shows that at
+maximum index five or six below the cutoff all contacts have different
+parities. See `cp4.strata.OPEN_STRATA` for current coverage. The historical
+frame-swap list is unchanged to preserve saved set IDs.
+
+**Stratum 14 [P+C].** STRATUM14_SIGNS proves D > 81/100 for every
+realization using only fourteen short vectors. The affine estimate in
+§5 combines the determinant expansion with the forced sign inequalities.
+Run `python3 verify/verify_stratum14_signs.py` for all 451,233,097 nodes.
+G9 checks the singleton cases, orbits and controls. The exact sharp
+constant in HEAVY_STRATA §3.3 is still conjectural.
+
+**Contact reductions [P+C].** At D < 81/100 and maximum index ≤ 6,
+at most one parity class repeats and it contains at most two contacts.
+Thus N ≤ 16. Forced common facets and equivalent frames further reduce B1.
+CONTACT_REDUCTION §§1–9, G9 `verify/verify_contact_reduction.py`: 26,605
+saved sets reduce to 291, including 116 in 5 and 150 in 11.
+The rank-ten mean lemma excludes local minima. The norm inequalities exclude incomplete contact lists. The shear lemmas select
+a global counterexample with maximal contact count across all strata,
+preserving the uniqueness question by strictness at ζ.
+EXACT_B1 §1 verifies coverage of the six inputs. Use `scripts/exact_b1.py` for the exact run.
+
+**Stratum 17 [P+C].** COMMON_FACET §§7–8 proves D > 9/10 for every
+realization. G9 runs the 81/100 proof. The stronger proof and the
+independent check of the column reduction are described in §8.
+All open strata now have maximum frame index at most four.
+
+**Sharp index-one value [P+C].** Every local minimum with maximum frame index one
+has determinant exactly 1. A six-dimensional family attains it. See STRATUM0 §6,
+Theorem 0′ and G9 (`verify/verify_index_one.py`, 5 097 order classes). This strengthens
+the extremal exclusion below. The bound
+requires local minimality and maximum index one, so the frame-swap list stays separate.
+
 **Stratum 0 holds no extremal minimiser, 21 December 2026 [P]** (`docs/STRATUM0.md`, Theorem 0; gate G9
 `verify/verify_stratum0.py`, < 1 s; `cp4.strata.EXCLUDED_EXTREMAL`). An index-one local minimum has exactly ten
 contacts (THEORY 7.1). Their multipliers are all nonzero for every supporting choice. So the zero equations are
@@ -72,7 +134,7 @@ The 15 cuts of five points have nullity 5, so some cut must repeat in two coordi
 rank-one direction in V_exact. This contradicts
 RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniqueness version holds as well.
 This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
-**29 of 39 excluded; 10 remain: 1, 2, 3, 4, 5, 9, 10, 11, 14, 17.**
+At that stage 29 of 39 were excluded. PAIR_BOUNDS above subsequently removed 9 and 10.
 
 **Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
 scripts in `scripts/mas/strategy_review/`).

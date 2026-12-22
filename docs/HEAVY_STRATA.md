@@ -46,6 +46,9 @@ via exact_min_and_minimal / exact_short_vectors; strata of all frames via frames
 
 ## 3. Stratum 14 (p = 5, Gamma = Z^4 + Z g, g = (1,1,2,2)/5; 16 572 Stage-A sets, 9.6e9 B1 nodes)
 
+**Update.** STRATUM14_SIGNS uses the fourteen tests in §3.3 to
+prove D > 81/100 in all sign patterns, excluding stratum 14. The sharp value conjecture remains open.
+
 ### 3.1 Short vectors and budgets [P] (`hs_shells.py`)
 No unit shell beyond the frame. Mod +-, Gamma \ Z^4 has: norm 6/5 (budget 2/5): (1,1,2,2), (2,2,-1,-1);
 7/5: (1,1,-3,2), (1,1,2,-3), (2,-3,-1,-1), (3,-2,1,1); 8/5: (1,1,-3,-3), (3,3,1,1); 9/5: 4 vectors; 2: 8 vectors

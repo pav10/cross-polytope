@@ -1,0 +1,32 @@
+{
+ "stratum": 5,
+ "sets": 116,
+ "complete": 0,
+ "partial": 0,
+ "untouched": 116,
+ "nodes": 0,
+ "cpu_seconds": 0,
+ "leaves_by_dim": {},
+ "zeta": null,
+ "options": {
+  "dynamic": false,
+  "determine": true,
+  "prefilter": true,
+  "frame_symmetry": true,
+  "supporting": true,
+  "ball": true,
+  "contact_order": "static",
+  "eutaxy": true,
+  "slack_tol": 1e-09,
+  "setfile": "stageA_5.json"
+ },
+ "original_sets": 581,
+ "reductions": {
+  "two_pairs": 135,
+  "squares": 8,
+  "frame": 126,
+  "shear": 153,
+  "rank": 39,
+  "norm": 4
+ }
+}

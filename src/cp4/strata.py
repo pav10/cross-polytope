@@ -25,6 +25,10 @@ REMAINING = sorted(set(range(39)) - EXCLUDED)
 # This is not a determinant bound, so it is kept out of EXCLUDED (the frame-swap rule reads EXCLUDED as
 # det >= 81/100) and out of the REMAINING order; p is a lattice invariant, so no swap reaches stratum 0 anyway.
 EXCLUDED_EXTREMAL = frozenset({0})
+# Preserve the original frame-swap order and saved set IDs. PAIR_BOUNDS, STRATUM14_SIGNS, COMMON_FACET §8
+# and STRATUM15 also apply to frames that do not have maximal index.
+EXCLUDED_REALIZATIONS = EXCLUDED | {9, 10, 14, 15, 17}
+OPEN_STRATA = sorted(set(range(39)) - EXCLUDED_REALIZATIONS - EXCLUDED_EXTREMAL)
 
 def _diagonals(p, n):
     if n == 1:

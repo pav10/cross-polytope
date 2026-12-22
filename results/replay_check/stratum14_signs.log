@@ -1,0 +1,12 @@
+frame sign patterns 116336 kept 41976
+L14 control passed at 86 and 87 hundredths
+10000 boxes, 6996 points above cutoff, 2190 affine exclusions, 1448 missed by interval alone
+singleton cases 2176 nodes 122348
+balanced cases 179 nodes 1746523
+balanced cases 58 nodes 5939694
+balanced cases 264 nodes 443424532
+STRATUM14 FULL PASS
+
+real	4m18.252s
+user	7m18.325s
+sys	0m0.449s

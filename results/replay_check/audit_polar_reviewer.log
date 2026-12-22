@@ -1,0 +1,25 @@
+Counter({2: 100})
+Counter({2: 200})
+Counter({2: 300})
+Counter({2: 400})
+Counter({2: 500})
+Counter({2: 600})
+Counter({2: 700})
+Counter({2: 800})
+Counter({2: 900})
+Counter({2: 1000})
+Counter({2: 1100})
+Counter({2: 1146, 5: 54})
+Counter({2: 1146, 5: 154})
+Counter({2: 1146, 5: 254})
+Counter({2: 1146, 5: 354})
+Counter({2: 1146, 5: 454})
+Counter({2: 1146, 5: 554})
+Counter({2: 1146, 5: 654})
+Counter({2: 1146, 5: 678, 11: 46, 3: 30})
+Counter({2: 1146, 5: 678, 11: 131, 3: 30}) and equality polytope
+POLAR AUDIT PASS
+
+real	0m59.665s
+user	0m59.352s
+sys	0m0.263s
