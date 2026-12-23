@@ -1,6 +1,6 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 3 (23 Dec 2026): Λ_ζ admissible; §2 perfection. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 4 (23 Dec 2026): Λ_ζ admissible; §2 in full (perfection and eutaxy). Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -53,6 +53,9 @@ split into its sections as their data (strata, sets 𝓚_s, families) are brough
 | `perfection` | Prop perfection: at a local minimum, `B·T ∈ E` with `T` symmetric forces `T = 0`. Proof via the spectral theorem: `det(I+tT) = ∏(1+tλᵢ) < exp(t tr T) ≤ 1` for small `t` with `t tr T ≤ 0` (replaces the paper's second-order expansion) |
 | `perfection_rank` | Prop perfection, consequences: the functionals `ℓ_q` (q ∈ S) have rank ≥ 10 and `|S| ≥ 10` |
 | `minVecs_span`, `exists_frame_of_span`, `minimiser_frame` | Prop perfection, spanning; a minimiser has a frame |
+| `caratheodory`, `farkas` (Eutaxy.lean) | Farkas' lemma for finitely many vectors (Carathéodory for cones, closedness of simplicial cones, Hahn–Banach); Mathlib has separation but not closedness of finitely generated cones |
+| `trace_nonneg` | the derivative step of Thm eutaxy: `tr(B⁻¹H) ≥ 0` when `ℓ_q(H) ≥ 0` for all q (via `det(I+tA) = 1 + t tr A + O(t²)`) |
+| `eutaxy`, `eutaxy_sum` | Thm eutaxy: `λ_q ≥ 0` with `∑ λ_q σ_qᵀ v_q = I₄`, and `∑ λ_q = 2` for every such family. We use `tr(B⁻¹H)` instead of `det B·tr(B⁻¹H)`, so the sign of `det B` plays no role |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
 
@@ -65,7 +68,6 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. Theorem eutaxy (§2, Farkas).
-2. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
-3. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
+1. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
+2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).

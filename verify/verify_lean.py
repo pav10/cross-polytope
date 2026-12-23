@@ -37,6 +37,11 @@ THEOREMS = [
     'CrossPolytope.minVecs_span',
     'CrossPolytope.perfection_rank',
     'CrossPolytope.minimiser_frame',
+    'CrossPolytope.caratheodory',
+    'CrossPolytope.farkas',
+    'CrossPolytope.trace_nonneg',
+    'CrossPolytope.eutaxy',
+    'CrossPolytope.eutaxy_sum',
     'CrossPolytope.parity',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)

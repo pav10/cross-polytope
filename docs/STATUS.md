@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 4, 23 December 2026 [Lean]**: Theorem eutaxy in Lean (lean/CrossPolytope/Eutaxy.lean), so paper §2 is
+formalised in full. Includes a finite Farkas lemma (Carathéodory for cones, closed simplicial cones, Hahn–Banach),
+since Mathlib lacks closedness of finitely generated cones. The proof uses `tr(B⁻¹H)` in place of
+`det B·tr(B⁻¹H)`, which removes the paper's assumption `det B_* > 0`.
+
 **Lean milestone 3, 23 December 2026 [Lean]**: paper §2 in Lean (lean/CrossPolytope/Local.lean): local minima for the
 ℓ¹ operator norm, Lemma gap, Proposition perfection (E ∩ B·Sym₄ = {0}; proof by the spectral theorem and
 `1 + x < eˣ` instead of the second-order expansion), rank ≥ 10 and |S| ≥ 10, spanning, and frames of minimisers.
