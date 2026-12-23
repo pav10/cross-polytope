@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 5a, 23 December 2026 [Lean]**: the 39 strata of Table 3 in Lean (lean/CrossPolytope/Strata.lean; data
+from `scripts/lean_strata_cert.py`, transcription checked against data/strata.json). The step "no selected
+minimiser" is split into Theorem strata, Theorem indexone, the seven propositions of Table 4 and §§6–8
+(`remaining`); Theorem exclusions is proved in Lean from them.
+
 **Lean milestone 4, 23 December 2026 [Lean]**: Theorem eutaxy in Lean (lean/CrossPolytope/Eutaxy.lean), so paper §2 is
 formalised in full. Includes a finite Farkas lemma (Carathéodory for cones, closed simplicial cones, Hahn–Banach),
 since Mathlib lacks closedness of finitely generated cones. The proof uses `tr(B⁻¹H)` in place of

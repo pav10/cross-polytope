@@ -9,4 +9,6 @@ import CrossPolytope.Parity
 import CrossPolytope.ZetaAdm
 import CrossPolytope.Local
 import CrossPolytope.Eutaxy
+import CrossPolytope.StrataData
+import CrossPolytope.Strata
 import CrossPolytope.Chain
