@@ -1,7 +1,7 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
 Status: milestone 6a (23 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced and
-C-6 of Table 4 (19 of the 33 excluded strata need no assumption); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+C-6 of Table 4 (16 of the 33 excluded strata need no assumption); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
