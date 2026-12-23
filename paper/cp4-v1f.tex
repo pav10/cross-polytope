@@ -164,7 +164,7 @@ By Farkas' lemma \todo{cite}, the linear functional $H \mapsto \det B_* \tr(B_*^
 Multiplying from the right by $B_*$ and dividing by $\det B_* > 0$, we get \eqref{eq:eutaxy} with $\lambda_q = \mu_q / \det B_*$. Taking traces in \eqref{eq:eutaxy} and using $\tr(\sigma_q^{\top} v_q) = \sigma_q \cdot v_q = 2$, we get $4 = 2 \sum_q \lambda_q$.
 \end{proof}
 
-Proposition \ref{prop:perfection} and Theorem \ref{thm:eutaxy} are invariant under signed permutations of the coordinates, since these preserve $\|\cdot\|$ and map supporting sign vectors to supporting sign vectors. They also hold, with the same proofs, when the basis $B_*$ is replaced by a matrix whose rows are linearly independent vectors of $\Lambda_*$ that generate a sublattice of finite index. We will use them in this form in Section \ref{sec:families}. \todo{Check this sentence against its use in Section 7.}
+Proposition \ref{prop:perfection} and Theorem \ref{thm:eutaxy} are invariant under signed permutations of the coordinates, since these preserve $\|\cdot\|$ and map supporting sign vectors to supporting sign vectors. In Section \ref{sec:families} we will apply Lemma \ref{lem:gap}, Proposition \ref{prop:perfection} and Theorem \ref{thm:eutaxy} to a frame in place of the basis $B_*$, by a linear change of variables (Lemma \ref{lem:F-frame}).
 
 The number of minimal vectors is also bounded from above. Miller \todo{cite [Mi, Theorem 2], check the item} proved that the lattice kissing number of $C_4$ is $40$, i.e., that an admissible lattice has at most $20$ pairs of minimal vectors. Together with Proposition \ref{prop:perfection}, this gives the following.
 
@@ -2148,16 +2148,245 @@ Only the properties (R6) and (R7) use the selection beyond the lists themselves,
 % global_search; rejected sets never use the reasons shear or mean_shear).
 
 
+%% FRAGMENT F: Section 7, Families of supporting facets (\label{sec:families}). Label prefix F-.
+%% Sources: docs/STATUS.md Thm B.1', Lemmas B.4-B.6'; docs/EXACT_B1.md Sections 2, 3, 3a, 4, 4a;
+%% docs/REVIEW_TIER1.md items E1, G2, G3; docs/FINAL_CELLS.md Section 1 step 3; docs/REVIEW_FINAL_CELLS.md.
+%% Code: verify/exact_b1.cpp, verify/check_b1_trace.py, scripts/exact_b1.py, src/cp4/exact_b1.py,
+%% verify/audit_b1_filter.py.
 \section{Families of supporting facets}\label{sec:families}
 
-\todo{To be written. Planned content, from STATUS Theorem B.1$'$, Lemmas B.4 and B.5, EXACT\_B1 \S\S2--4.}
+In this section we will reduce the selected minimiser to finitely many explicit affine families of matrices. A choice of supporting sign vectors for all minimal vectors, the rows of the frame included, defines an affine space of dimension at most $6$ on which the frame is a local minimum of the absolute value of the determinant (Section \ref{sec:F-affine}). An exact search lists the choices that can occur for the $291$ sets of Proposition \ref{prop:E2-291} (Section \ref{sec:F-cover}). Symmetries, the eutaxy condition and the dimension bound then leave $11\,080$ families (Sections \ref{sec:F-symmetry} and \ref{sec:F-filter}), which we will close in Section \ref{sec:closing}.
 
-\begin{itemize}
-  \item For a fixed set of minimal vectors and supporting sign vectors, the lattice is a local minimum of $|\det|$ on the whole affine space of matrices defined by $\sigma_q \cdot (qY) = 1$, of dimension at most $6$ by Proposition \ref{prop:perfection}.
-  \item A partition lemma: with ties broken towards the sign $+$, every matrix lies in exactly one half-open sign cell, and the cells are cut down by the norm conditions $\|cY\| \le 1$ and by the missing sums $\|(c \pm c')Y\| > 1$.
-  \item A transport lemma: symmetries of the frame lattice and signed permutations map closed sign cells onto closed sign cells, and every later exclusion uses only invariant data (REVIEW\_TIER1 G2).
-  \item Proposition: the search leaves $11\,080$ families, after the integer eutaxy test of Theorem \ref{thm:eutaxy} and the dimension bound. Every rejected cell has an exact Farkas certificate.
-\end{itemize}
+Throughout this section, $s$ is one of the strata $1$, $2$, $3$, $4$, $5$ and $11$, $p$ is the index of $\Gamma_s$, and $S$ is a set in $\mathcal{K}_s$. So $S \subset \Gamma_s$ contains $e_1, \dots, e_4$, and $pc \in \Z^4$ for every $c \in S$, since $p\Gamma_s \subset \Z^4$.
+
+\subsection{Affine families}\label{sec:F-affine}
+
+We will first transfer Lemma \ref{lem:gap}, Proposition \ref{prop:perfection} and Theorem \ref{thm:eutaxy} from a basis of the lattice to a frame.
+
+\begin{lemma}\label{lem:F-frame}
+Let $\Lambda$ be a local minimum of the determinant on the space of admissible lattices, let $X$ be a frame of $\Lambda$ with frame lattice $\Gamma$, and let $T \subset \Gamma$ contain exactly one of $c$ and $-c$ for every minimal vector $cX$ of $\Lambda$.
+\begin{enumerate}
+  \item There is $\varepsilon > 0$ such that every matrix $Y$ with $\|Y - X\| < \varepsilon$ is invertible and satisfies $\|cY\| > 2$ for all $c \in \Gamma \setminus (T \cup -T \cup \{0\})$, and such that $|\det Y| \ge |\det X|$ for every such $Y$ for which $\Gamma Y$ is admissible.
+  \item Let $\sigma_c$ \textup{(}$c \in T$\textup{)} be supporting sign vectors of the vectors $cX$. Then the common kernel $E$ of the functionals $H \mapsto \sigma_c \cdot (cH)$ satisfies $E \cap X \Sym_4 = \{0\}$, and $\dim E \le 6$. Moreover, there are $\lambda_c \ge 0$ with $\sum_{c \in T} \lambda_c = 2$ and $\sum_{c \in T} \lambda_c \, \sigma_c^{\top} (cX) = I_4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $B$ be a basis matrix of $\Lambda$ with $\det B > 0$. The rows of $X$ lie in $\Lambda$, so $X = UB$ with an integer matrix $U$ of nonzero determinant. For $c \in \R^4$ we have $cX \in \Lambda$ if and only if $cU \in \Z^4$, so $c \mapsto cU$ maps $\Gamma$ bijectively onto $\Z^4$, and it maps $T$ onto a set $T_B \subset \Z^4$ that contains exactly one of $q$ and $-q$ for every minimal vector $qB$. For every matrix $Y$,
+\[
+  \Gamma Y = \Z^4 U^{-1} Y, \qquad \|cY\| = \|(cU)(U^{-1}Y)\|, \qquad |\det Y| = |\det U| \, |\det U^{-1}Y|,
+\]
+and $\|U^{-1}Y - B\| \le \|U^{-1}\| \, \|Y - X\|$. So (1) follows from Lemma \ref{lem:gap}, applied to $\Lambda_* = \Lambda$, $B_* = B$ and the set $T_B$, and from the definition of a local minimum, after shrinking $\varepsilon$ so that the matrices near $X$ are invertible.
+
+For (2), the vector $\sigma_c$ is a supporting sign vector of $(cU)B = cX$, and $\sigma_c \cdot (cH) = \ell_{cU}(U^{-1}H)$ for the functionals $\ell_q$ ($q \in T_B$) of Section \ref{sec:local}. Hence $E = U E_B$, where $E_B$ is the common kernel of the $\ell_q$, and $X \Sym_4 = U B \Sym_4$. Proposition \ref{prop:perfection} gives $E \cap X \Sym_4 = U(E_B \cap B\Sym_4) = \{0\}$, and so $\dim E \le 16 - 10$. Theorem \ref{thm:eutaxy}, applied to the same supporting sign vectors, gives the numbers $\lambda_c$, since $v_{cU} = cX$.
+\end{proof}
+
+A \emph{sign assignment} for $S$ is a family $\sigma = (\sigma_c)_{c \in S}$ of vectors $\sigma_c \in \{\pm 1\}^4$. We call the pair $(S, \sigma)$ a \emph{family}, and we attach to it the affine space and the \emph{closed sign cell}
+\begin{align*}
+  A_\sigma &= \{ Y \in \R^{4 \times 4} \mid \sigma_c \cdot (cY) = 2 \text{ for every } c \in S \}, \\
+  \Delta_\sigma &= \{ Y \in A_\sigma \mid \sigma_{c,j} (cY)_j \ge 0 \text{ for every } c \in S \text{ and } j = 1, \dots, 4 \}.
+\end{align*}
+For $x \in \R^4$ and $\tau \in \{\pm 1\}^4$ we have $\tau \cdot x \le \|x\|$, with equality if and only if $\tau_j x_j \ge 0$ for $j = 1, \dots, 4$. Hence a matrix $Y$ lies in $\Delta_\sigma$ if and only if $\|cY\| = 2$ and $\sigma_c$ is a supporting sign vector of $cY$ for every $c \in S$. The cell $\Delta_\sigma$ is a polyhedron, and after multiplication by $p$, the equations and inequalities that define $A_\sigma$ and $\Delta_\sigma$ have integer coefficients.
+
+\begin{lemma}\label{lem:F-family}
+Let $\Lambda$ be a local minimum of the determinant on the space of admissible lattices, and let $X$ be a frame of $\Lambda$ with frame lattice $\Gamma_s$ such that the minimal vectors of $\Lambda$ are exactly the vectors $\pm cX$ with $c \in S$. Let $\sigma$ be a sign assignment for $S$ with $X \in \Delta_\sigma$. Then:
+\begin{enumerate}
+  \item $X$ is a local minimum of $|\det|$ on $A_\sigma$, i.e., there is $\varepsilon > 0$ such that $|\det Y| \ge |\det X|$ for every $Y \in A_\sigma$ with $\|Y - X\| < \varepsilon$.
+  \item $\dim A_\sigma \le 6$.
+  \item There are $\lambda_c \ge 0$ \textup{(}$c \in S$\textup{)} with $\sum_{c \in S} \lambda_c = 2$ and
+  \begin{equation}\label{eq:F-eutaxy}
+    \sum_{c \in S} \lambda_c \, \sigma_c^{\top} (cX) = I_4 \qquad \text{and} \qquad \sum_{c \in S} \lambda_c \, X \sigma_c^{\top} c = I_4.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $X \in \Delta_\sigma$, the vector $\sigma_c$ is a supporting sign vector of $cX$ for every $c \in S$, and $X \in A_\sigma$. The first nonzero coordinate of every element of $S$ is positive, so $S$ contains exactly one of $c$ and $-c$ for every minimal vector $cX$, and we may apply Lemma \ref{lem:F-frame} with $T = S$. Let $\varepsilon$ be as in its part (1), and let $Y \in A_\sigma$ with $\|Y - X\| < \varepsilon$. Then $\|cY\| \ge \sigma_c \cdot (cY) = 2$ for $c \in S$, and $\|cY\| > 2$ for all other nonzero $c \in \Gamma_s$. So $\Gamma_s Y$ is admissible, and $|\det Y| \ge |\det X|$. This is (1).
+
+The affine space $A_\sigma$ is $X + E$, where $E$ is the common kernel of Lemma \ref{lem:F-frame}(2), so (2) holds. The same lemma gives $\lambda_c$ with the first identity of \eqref{eq:F-eutaxy}. It says that $MX = I_4$ for $M = \sum_c \lambda_c \sigma_c^{\top} c$, hence $XM = I_4$, which is the second identity.
+\end{proof}
+
+The lemma holds for every sign assignment of supporting sign vectors, the rows of the frame included, also when some coordinates of minimal vectors vanish, and it needs no equations for the vanishing coordinates. So it suffices to know which sign assignments $\sigma$ satisfy $X \in \Delta_\sigma$.
+
+\subsection{Sign cells and the cover}\label{sec:F-cover}
+
+We will now list, for each set $S$, finitely many sign assignments that contain all those that can occur. The list comes from a search over half-open cells, in which every matrix has exactly one sign assignment.
+
+For $x \in \R^4$, let $s^+(x) \in \{\pm 1\}^4$ be the vector with $s^+(x)_j = -1$ if $x_j < 0$ and $s^+(x)_j = 1$ otherwise. If $\|cY\| = 2$ for every $c \in S$, we put $\sigma^+(Y) = (s^+(cY))_{c \in S}$. It is the sign assignment of supporting sign vectors that takes the sign $+1$ at the vanishing coordinates, and $Y \in \Delta_{\sigma^+(Y)}$. The \emph{half-open cell} of a sign assignment $\sigma$ is the set of the matrices $Y \in \Delta_\sigma$ with $(cY)_j < 0$ whenever $\sigma_{c,j} = -1$. So it consists of the matrices $Y$ with $\|cY\| = 2$ for every $c \in S$ and $\sigma^+(Y) = \sigma$, and the half-open cells of all sign assignments partition the set of these matrices.
+
+The search finds $s^+(x)$ by linear conditions. The \emph{mask} of $\tau \in \{\pm 1\}^4$ is the integer $\sum_{j \colon \tau_j = -1} 2^{j-1} \in \{0, \dots, 15\}$, and we order sign vectors by their masks. Let $x \in \R^4$ satisfy $\|x\| \le 2$. Then $\tau \cdot x \le 2$ for every $\tau \in \{\pm 1\}^4$, and $\tau \cdot x = 2$ holds if and only if $\|x\| = 2$ and $\tau$ is a supporting sign vector of $x$. The supporting sign vectors of $x$ agree at the nonzero coordinates of $x$, so the one with the smallest mask is $s^+(x)$. Hence, if $\|x\| = 2$, then $s^+(x)$ is the first $\tau$ in the order of masks with $\tau \cdot x = 2$, and every earlier $\tau$ satisfies $\tau \cdot x < 2$. This uses the inequality $\|x\| \le 2$, which the search imposes on all the vectors $cY$ with $c \in S$ in all its linear systems.
+
+The search also uses the signed permutations of the coordinates, which act by $Y \mapsto YQ$ and preserve $\|cY\|$. For a matrix $Y$, let $b_{kj} = 1$ if $Y_{kj} < 0$ and $b_{kj} = 0$ otherwise. We call $Y$ \emph{normalised} if its first row is nonnegative and the words $(b_{2j}, b_{3j}, b_{4j})$ are lexicographically nondecreasing in $j$. For every $Y$, there is a signed permutation matrix $Q$ such that $YQ$ is normalised. Indeed, we first change the signs of the columns $j$ with $Y_{1j} < 0$, and then we sort the columns by their words. Finally, let
+\[
+  \mathcal{D}_S = \{ c + \varepsilon c' \mid c, c' \in S, \ c \ne c', \ \varepsilon \in \{\pm 1\} \} \setminus (S \cup -S \cup \{0\})
+\]
+be the set of the missing signed sums of two elements of $S$.
+
+\begin{lemma}\label{lem:F-cover}
+For every $s \in \{1, 2, 3, 4, 5, 11\}$ and every $S \in \mathcal{K}_s$, there is a finite set $\mathcal{O}_S$ of sign assignments for $S$, listed by the computation described in the proof, with the following property. If a normalised matrix $Y$ satisfies $\|cY\| = 2$ for every $c \in S$ and $\|vY\| > 2$ for every $v \in \mathcal{D}_S$, then $\sigma^+(Y) \in \mathcal{O}_S$. The sets $\mathcal{O}_S$ have $353\,568$ elements in total, distributed over the strata as in Table \textup{\ref{tab:F-counts}}.
+\end{lemma}
+
+\begin{proof}
+We will first describe the search and how it discards linear systems, and then follow a matrix $Y$ as in the lemma through it.
+
+The program orders $S$ as $c_1, \dots, c_n$ with $c_i = e_i$ for $i \le 4$. It explores a tree whose nodes of depth $k$ are sequences $(\tau_1, \dots, \tau_k)$ of sign vectors, where $\tau_i$ is meant to be $s^+(c_iY)$. To each node it attaches a finite system of linear inequalities in the entries of $Y$, some of them strict, which consists of the following rows.
+\begin{enumerate}
+  \item[(a)] The \emph{ball rows} $\tau \cdot (cY) \le 2$ for all $c \in S$ and $\tau \in \{\pm 1\}^4$, i.e., $\|cY\| \le 2$.
+  \item[(b)] The rows $\tau_i \cdot (c_iY) \ge 2$ for $i \le k$.
+  \item[(c)] The rows $Y_{ij} < 0$ for $i \le \min(k, 4)$ and the $j$ with $\tau_{i,j} = -1$.
+  \item[(d)] For $5 \le i \le k$, the rows $\tau \cdot (c_iY) < 2$ for those $\tau$ with a smaller mask than $\tau_i$ for which the node $(\tau_1, \dots, \tau_{i-1}, \tau)$ was not discarded.
+\end{enumerate}
+The children of a node of depth $k < n$ are its extensions by a sign vector $\tau_{k+1}$, which the program processes one at a time in the order of masks. For $k = 0$ it uses only $\tau_1 = (1, 1, 1, 1)$. For $k \in \{1, 2, 3\}$ it skips the vectors $\tau_{k+1}$ that would give two adjacent columns $j$, $j + 1$ with equal entries in the rows $\tau_1, \dots, \tau_k$ and with $\tau_{k+1,j} = -1 < \tau_{k+1,j+1}$. The program discards a child if it proves that its system has no solution, and otherwise it processes the subtree of the child before the next child.
+
+At a node of depth $n$, the program tests the missing sums. It takes a solution $Y_0$ of the system of the node. If $\|vY_0\| > 2$ for every $v \in \mathcal{D}_S$, it keeps the node. Otherwise it chooses $v \in \mathcal{D}_S$ with $\|vY_0\| \le 2$, and it processes in the same way the $16$ systems obtained by adding the strict row $\tau \cdot (vY) > 2$, for $\tau \in \{\pm 1\}^4$. It discards the node only if each of these $16$ systems is discarded, either because it has no solution or because all its own $16$ extensions are discarded. After $64$ tests at one node, it keeps the node. The set $\mathcal{O}_S$ consists of the sequences $(\tau_1, \dots, \tau_n)$ of the kept nodes, read as sign assignments $(\tau_i)_{c_i \in S}$.
+
+The program decides whether a system has a solution by a dual simplex method in exact integer arithmetic. It writes every strict row $f \cdot y < g$ as $f \cdot y + t \le g$ with one common variable $t$, where $y \in \R^{16}$ is the vector of entries of $Y$, and it adds the rows $t \le 1$ and upper bounds for the entries of $Y$ that follow from the ball rows of $e_1, \dots, e_4$. The strict system has a solution if and only if the closed system in $x = (y, t)$ has a solution with $t > 0$. The program discards a system only together with a Farkas certificate of one of the following two kinds, where $Bx \le b$ consists of $17$ rows of the closed system.
+\begin{enumerate}
+  \item[(I1)] Multipliers $\eta \ge 0$ with $\eta B = \lambda e_t$ for some $\lambda > 0$, where $e_t$ is the coordinate of $t$, and $\eta \cdot b \le 0$. Then every solution satisfies $\lambda t = \eta B x \le \eta \cdot b \le 0$.
+  \item[(I2)] Multipliers $r \le 0$ and a further row $f \cdot x \le g$ of the system with $rB = df$ for some $d > 0$ and $r \cdot b > dg$. Then every solution satisfies $d (f \cdot x) = r B x \ge r \cdot b > dg$, which contradicts $f \cdot x \le g$.
+\end{enumerate}
+In both cases the strict system has no solution.
+
+Now let $Y$ be as in the lemma, and put $\tau_i = s^+(c_iY)$. Let us show that $Y$ satisfies the system of every node $(\tau_1, \dots, \tau_k)$. The ball rows hold since $\|cY\| = 2$, and the rows (b) hold since $\tau_i$ is a supporting sign vector of $c_iY$. The rows (c) hold since $c_iY$ is the $i$-th row of $Y$ for $i \le 4$. By the discussion of masks, $\tau \cdot (c_iY) < 2$ for every $\tau$ with a smaller mask than $\tau_i$, which gives (d). Since $Y$ is normalised, $\tau_1 = (1, 1, 1, 1)$, and the columns of $(\tau_{i,j})_{i \le 4}$ have nondecreasing words, so the program does not skip $\tau_{k+1}$. So $(Y, t)$ satisfies the closed system for all sufficiently small $t > 0$, no certificate (I1) or (I2) exists for these systems, and the program processes the node $(\tau_1, \dots, \tau_n)$.
+
+At this node, the vector $\tau = s^+(vY)$ satisfies $\tau \cdot (vY) = \|vY\| > 2$ for every $v \in \mathcal{D}_S$. So for every chosen $v$, one of the $16$ extended systems has the solution $Y$. By induction on the number of tests that remain in the budget of the node, a system with the solution $Y$ is never discarded at this node. Hence the node $(\tau_1, \dots, \tau_n)$ is kept, i.e., $\sigma^+(Y) \in \mathcal{O}_S$.
+\end{proof}
+% Computation: verify/exact_b1.cpp (C++ search and dual simplex) with the driver scripts/exact_b1.py, on the 291 sets
+% of Proposition E2-291 (results/exact_b1.jsonl, contacts in frame-first order, masks per contact, bit j-1 <-> column j).
+% Variables x = (vec(Y/(2p)) row-major, t), integer rows in the numerators pc, bounds x_i <= 1, t <= 1. Totals:
+% 30 244 551 nodes, 485 837 930 LP calls, 3 709 395 nodes of depth n, 353 568 kept masks; the 64-test budget ran out
+% 3 times (stratum 5), keeping the masks. Integer storage below 2^55, products in signed 128 bits (EXACT_B1 Section 3).
+% Certified replay (EXACT_B1 Section 3a): with B1_TRACE the C++ search writes every LP verdict and certificate;
+% verify/check_b1_trace.py rebuilds the tree of the proof from S alone (rules (a)-(d), column rule, missing sums,
+% 64-test budget), keeps its own copy of every row, checks each certificate in Python integers and derives the
+% kept masks, which must equal the C++ output. Run: scripts/exact_b1.py --trace-check --jobs 4 (about 1.5 h).
+% Result (22 Dec 2026): all 291 sets pass, 454 804 637 certificates accepted (425 644 076 of kind I1 and
+% 29 160 561 of kind I2), with 31 033 293 feasible verdicts = all 485 837 930 LP calls; 4 144 860 pair-sum tests;
+% 353 568 masks; checker 14 347 CPU-s. Rows results/b1_trace_check.jsonl, log results/replay_check/b1_trace.log.
+% Gate verify/verify_b1_trace.py (G9): strata 1 and 4 and set 11/200, 1 896 791 certificates; the unsound builds
+% B1_FAULT=1, 2 and two tampered traces are rejected (B1 TRACE GATE PASS, 76 s on 23 Dec 2026).
+% A fresh cover on two further machines has the same timing-free SHA-256 (FINAL_CELLS Section 4,
+% REVIEW_FINAL_CELLS Section 4).
+
+The proof uses neither the correctness of the dual simplex method nor the way in which the program finds its solutions $Y_0$ and its vectors $v$. It uses only the description of the tree, the certificates, and that a kept node needs no justification. We have therefore checked the computation by a second program, written from this description and independent of the first. It rebuilds the tree from $S$, keeps its own copy of every row, reads the verdicts and certificates of the first program in the order of the search, verifies each certificate in integer arithmetic, and derives the kept nodes. They agree with $\mathcal{O}_S$ for all $291$ sets. A feasibility verdict of the first program is not checked, since a wrong one would only keep more nodes.
+
+\subsection{Symmetries}\label{sec:F-symmetry}
+
+Different sign assignments can describe the same lattice in different frames. We will keep one sign assignment from each class of the following equivalence relation.
+
+Let $\mathcal{G}_S$ be the group of the signed permutation matrices $P$ with $\Gamma_s P = \Gamma_s$ and $SP \subset S \cup -S$. For $P \in \mathcal{G}_S$ and $c \in S$ we write $cP = \varepsilon_c(P) \, \pi_P(c)$ with $\pi_P(c) \in S$ and $\varepsilon_c(P) \in \{\pm 1\}$. The map $\pi_P$ is a permutation of $S$, since $c \mapsto cP$ is injective and $S$ contains at most one of $c'$ and $-c'$ for every $c'$. For a sign assignment $\sigma$, an element $P \in \mathcal{G}_S$ and a signed permutation matrix $Q$, we define the sign assignment $P \cdot \sigma \cdot Q$ by
+\[
+  (P \cdot \sigma \cdot Q)_c = \varepsilon_c(P) \, \sigma_{\pi_P(c)} Q \qquad (c \in S).
+\]
+Since $c(P'P) = \varepsilon_c(P') \, \varepsilon_{\pi_{P'}(c)}(P) \, \pi_P(\pi_{P'}(c))$, we have $P' \cdot (P \cdot \sigma \cdot Q) \cdot Q' = (P'P) \cdot \sigma \cdot (QQ')$. So the relation in which $\sigma$ and $P \cdot \sigma \cdot Q$ are \emph{equivalent} for all $P$ and $Q$ is an equivalence relation.
+
+\begin{lemma}\label{lem:F-transport}
+Let $\sigma$ be a sign assignment for $S$, let $P \in \mathcal{G}_S$, let $Q$ be a signed permutation matrix, and put $\sigma' = P \cdot \sigma \cdot Q$.
+\begin{enumerate}
+  \item The linear map $Y \mapsto PYQ$ maps $A_\sigma$ onto $A_{\sigma'}$ and $\Delta_\sigma$ onto $\Delta_{\sigma'}$, it preserves $|\det|$, and it maps local minima of $|\det|$ on $A_\sigma$ to local minima of $|\det|$ on $A_{\sigma'}$.
+  \item Let $\Lambda$ be a selected minimiser with smallest stratum $s$, and let $X$ be a maximal frame of $\Lambda$ with frame lattice $\Gamma_s$ whose set is $S$. Then $\Lambda Q$ is a selected minimiser with smallest stratum $s$, and $PXQ$ is a maximal frame of $\Lambda Q$ with frame lattice $\Gamma_s$ whose set is $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $c \in S$ we have $c(PYQ) = \varepsilon_c(P) \, \pi_P(c) Y Q$. Since $Q$ is a signed permutation matrix, $(xQ) \cdot (x'Q) = x \cdot x'$ for $x, x' \in \R^4$, and the products $(xQ)_k (x'Q)_k$ are the products $x_j x'_j$ in some order. Applied to $x = \sigma_{\pi_P(c)}$ and $x' = \pi_P(c)Y$, this shows that $\sigma'_c \cdot (cPYQ) = \sigma_{\pi_P(c)} \cdot (\pi_P(c) Y)$, and that the numbers $\sigma'_{c,k} (cPYQ)_k$ are the numbers $\sigma_{\pi_P(c),j} (\pi_P(c)Y)_j$ in some order. Since $\pi_P$ is a permutation of $S$, we get $Y \in A_\sigma$ if and only if $PYQ \in A_{\sigma'}$, and likewise for the cells. Finally, $|\det(PYQ)| = |\det Y|$, and $Y \mapsto PYQ$ is a linear bijection with a continuous inverse.
+
+(2) Signed permutations of the coordinates preserve admissibility, the determinant, the numbers $N$ and $Z$, and the set $\mathcal{M}$, so $\Lambda Q$ is a selected minimiser. The frames of $\Lambda Q$ are the matrices $X''Q$ with frames $X''$ of $\Lambda$, and $X''Q$ has the same frame lattice as $X''$, so $\Lambda Q$ has the same strata as $\Lambda$, and its smallest stratum is $s$. The rows of $PXQ$ are the rows of $XQ$ up to order and sign, so $PXQ$ is a frame of $\Lambda Q$, it is maximal since $|\det(PXQ)| = |\det X|$, and its frame lattice is $\Lambda Q (PXQ)^{-1} = \Gamma_s P^{-1} = \Gamma_s$. The minimal vectors of $\Lambda Q$ are the vectors $\pm cXQ = \pm (cP^{-1})(PXQ)$ with $c \in S$, and $\{\pm cP^{-1} \mid c \in S\} = S \cup -S$ since $P^{-1} \in \mathcal{G}_S$. So the set of $PXQ$ is $S$.
+\end{proof}
+
+The half-open cells are not compatible with these maps, since a sign change in $Q$ or the signs $\varepsilon_c(P)$ move the tie side $+1$ of a vanishing coordinate to $-1$. This is why we will use the closed sign cells $\Delta_\sigma$ from now on.
+
+The program groups the sign assignments of $\mathcal{O}_S$ by a key. For $P \in \mathcal{G}_S$ with $\varepsilon_{e_1}(P) = 1$, it writes $P \cdot \sigma$ as the $|S| \times 4$ array of signs with rows indexed by $c_1, \dots, c_n$, multiplies every column by its entry in the row of $e_1$, and sorts the columns lexicographically. The key of $\sigma$ is the smallest of the resulting arrays. The two operations on the columns are $P \cdot \sigma \mapsto P \cdot \sigma \cdot Q$ for a signed permutation matrix $Q$. So two sign assignments with the same key are equivalent, by the composition rule above. The restriction to $\varepsilon_{e_1}(P) = 1$ does not change the key, since $-P \in \mathcal{G}_S$, $(-P) \cdot \sigma = -(P \cdot \sigma)$, and the normalisation by the row of $e_1$ removes a common sign of all rows. Soundness needs only that equal keys imply equivalence. Let $\mathcal{O}'_S \subset \mathcal{O}_S$ be the set of the first sign assignments, in the order of the search, with each key. Every sign assignment of $\mathcal{O}_S$ is equivalent to one in $\mathcal{O}'_S$, and the sets $\mathcal{O}'_S$ have $125\,942$ elements in total.
+% Computation: src/cp4/exact_b1.py (reduce_orbits; frame_stabilizer and contact_action in src/cp4/faces.py).
+% Independent check verify/audit_b1_filter.py (EXACT_B1 Section 4a): it enumerates the 384 signed permutations,
+% keeps those with Gamma P = Gamma (mod p) and S P = +-S, computes the actions c_i P = eps_i c_pi(i) directly, checks
+% that every action used by reduce_orbits is one of them, and recomputes the classes with its own canonical form.
+
+\subsection{The eutaxy test and the kept families}\label{sec:F-filter}
+
+We will now discard the sign assignments of $\mathcal{O}'_S$ whose closed cells cannot contain a frame that satisfies the two identities \eqref{eq:F-eutaxy}, or whose affine spaces are too large. Lemma \ref{lem:F-family} gives the following linear necessary conditions, in which the unknowns $Z_c$ absorb the products of the multipliers $\lambda_c$ with $X$.
+
+\begin{lemma}\label{lem:F-eutaxy}
+Let $\Lambda$, $X$ and $\sigma$ be as in Lemma \textup{\ref{lem:F-family}}.
+\begin{enumerate}
+  \item There are real matrices $Z_c$ and numbers $\mu_c \ge 0$ \textup{(}$c \in S$\textup{)} with $\sum_{c \in S} \mu_c = 4$ such that
+  \begin{align}
+    & \sum_{c \in S} \sigma_c^{\top} (pc) Z_c = I_4, \qquad \sum_{c \in S} Z_c \, \sigma_c^{\top} (pc) = I_4, \label{eq:F-E1} \\
+    & (pd) Z_c \sigma_d^{\top} = (pe_1) Z_c \sigma_{e_1}^{\top}, \qquad \sigma_{d,k} \, \bigl( (pd) Z_c \bigr)_k \ge 0 \qquad (c, d \in S, \ k = 1, \dots, 4), \label{eq:F-E2}
+  \end{align}
+  and every entry of $Z_c$ has absolute value at most $\mu_c$.
+  \item Assume that a linear combination of the equations \eqref{eq:F-E1} and of the equations of \eqref{eq:F-E2}, plus a combination with nonnegative coefficients of the inequalities of \eqref{eq:F-E2}, has the left-hand side $\sum_{c \in S} \sum_{i,j} (R_c)_{ij} (Z_c)_{ij}$ and the right-hand side $\beta$. Then
+  \[
+    \beta \le 4 \max_{c \in S} \|R_c\|_1, \qquad \text{where} \qquad \|R\|_1 = \sum_{i,j} |R_{ij}|.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\lambda_c$ be as in Lemma \ref{lem:F-family}(3), and put $Z_c = \lambda_c X / p$ and $\mu_c = 2\lambda_c$. Then \eqref{eq:F-E1} is \eqref{eq:F-eutaxy}. For $d \in S$ we have $(pd) Z_c \sigma_d^{\top} = \lambda_c \, \sigma_d \cdot (dX) = 2\lambda_c$ and $\sigma_{d,k} ((pd) Z_c)_k = \lambda_c \, \sigma_{d,k} (dX)_k \ge 0$, since $X \in \Delta_\sigma$. The rows of $X$ have norm $2$, so the entries of $Z_c$ have absolute value at most $2\lambda_c / p \le \mu_c$. Finally, $\sum_c \mu_c = 2 \sum_c \lambda_c = 4$.
+
+(2) Evaluate the combination at the matrices $Z_c$ of (1). The equations contribute their right-hand sides, and the inequalities contribute nonnegative amounts, so
+\[
+  \beta \le \sum_{c \in S} \sum_{i,j} (R_c)_{ij} (Z_c)_{ij} \le \sum_{c \in S} \mu_c \|R_c\|_1 \le 4 \max_{c \in S} \|R_c\|_1. \qedhere
+\]
+\end{proof}
+
+The coefficients of \eqref{eq:F-E1} and \eqref{eq:F-E2} are integers. For every $\sigma \in \mathcal{O}'_S$, the program solves a linear program in floating-point arithmetic to propose multipliers, multiplies them by $10^7$, rounds them to integers, and replaces the negative coefficients of the inequalities by $0$. It accepts the multipliers only if they violate the inequality of Lemma \ref{lem:F-eutaxy}(2), which it decides in integer arithmetic. In that case no frame $X$ as in Lemma \ref{lem:F-family} lies in $\Delta_\sigma$, and we say that $\sigma$ is \emph{excluded by eutaxy}. Floating-point arithmetic only proposes the multipliers, and a failed proposal leaves $\sigma$ in the list. For the remaining $\sigma$, the program computes $\dim A_\sigma$ by exact Gaussian elimination. If $A_\sigma$ is empty or $\dim A_\sigma > 6$, then $\Delta_\sigma$ contains no frame as in Lemma \ref{lem:F-family} by its part (2), and we say that $\sigma$ is \emph{excluded by rank}. Let $\mathcal{F}_S \subset \mathcal{O}'_S$ be the set of the sign assignments excluded neither by eutaxy nor by rank. We call the families $(S, \sigma)$ with $S \in \mathcal{K}_s$ and $\sigma \in \mathcal{F}_S$ the \emph{kept families} of stratum $s$.
+% Computation: src/cp4/exact_b1.py (filter_masks, eutaxy_certificate, leaf), in the variables Z_i = mu_i Y with
+% Y = X/(2p) and M_i = sigma_i^T (p c_i), i.e., the matrices Z_c above; the second set of equations of (F-E2) is
+% written relative to the first contact e_1, and the inequalities as -sigma_{d,k} ((pd) Z_c)_k <= 0 with
+% multipliers <= 0. Multipliers below 10^13, every residual entry below (32*4 + 15*8 + 64*4)*10^13, signed 64 bits.
+% Independent check verify/audit_b1_filter.py (EXACT_B1 Section 4a): it rebuilds the identity from M_i = sigma_i^T c_i
+% and the rows above, checks the sign of the multipliers and y.b > 4 max_i ||R_i||_1 in Python integers for all
+% 114 845 exclusions, and recomputes the 17 rank rejections with sympy (rank of the system and of the augmented
+% system). Result (22 Dec 2026): B1 FILTER AUDIT PASS 291, 1 502 CPU-s; rows results/audit_b1_filter.jsonl, log
+% results/replay_check/audit_b1_filter.log. Gate verify/verify_audit_b1_filter.py (G9): strata 1 and 4 and set
+% 11/200 with negative controls (a non-symmetry, two corrupted certificates, kept-family rank); B1 FILTER AUDIT GATE
+% PASS, 37 s on 23 Dec 2026. All 17 rank rejections have consistent systems of dimension > 6; no system is empty.
+% Dimensions of the kept families (exact elimination, 23 Dec 2026): stratum 1: 4-6, 2: 3-6, 3: 4-6, 4: 2-3,
+% 5: 2-6, 11: 2-6.
+
+\begin{table}[ht]
+\centering
+\caption{The computations of Sections \ref{sec:F-cover}--\ref{sec:F-filter}. For each stratum $s$, the table lists the number of sets in $\mathcal{K}_s$, the total numbers of sign assignments in the sets $\mathcal{O}_S$ and $\mathcal{O}'_S$ with $S \in \mathcal{K}_s$, the numbers of them excluded by eutaxy and by rank, the number of kept families, and the range of their dimensions $\dim A_\sigma$.}\label{tab:F-counts}
+\begin{tabular}{rrrrrrrc}
+\hline
+$s$ & $|\mathcal{K}_s|$ & $\sum |\mathcal{O}_S|$ & $\sum |\mathcal{O}'_S|$ & eutaxy & rank & $\sum |\mathcal{F}_S|$ & $\dim A_\sigma$ \\
+\hline
+$1$ & $4$ & $570$ & $247$ & $160$ & $0$ & $87$ & $4$--$6$ \\
+$2$ & $10$ & $71\,098$ & $28\,898$ & $22\,491$ & $6$ & $6\,401$ & $3$--$6$ \\
+$3$ & $2$ & $22\,242$ & $941$ & $587$ & $0$ & $354$ & $4$--$6$ \\
+$4$ & $9$ & $587$ & $156$ & $154$ & $0$ & $2$ & $2$--$3$ \\
+$5$ & $116$ & $144\,605$ & $51\,323$ & $47\,712$ & $8$ & $3\,603$ & $2$--$6$ \\
+$11$ & $150$ & $114\,466$ & $44\,377$ & $43\,741$ & $3$ & $633$ & $2$--$6$ \\
+\hline
+total & $291$ & $353\,568$ & $125\,942$ & $114\,845$ & $17$ & $11\,080$ & \\
+\hline
+\end{tabular}
+\end{table}
+
+For example, the set of $\Lambda_\zeta$ in $\mathcal{K}_{11}$ has $192$ sign assignments in $\mathcal{O}_S$, $16$ in $\mathcal{O}'_S$, and three kept families, of dimensions $2$, $2$ and $3$.
+
+We can now state the result of this section.
+
+\begin{proposition}\label{prop:F-families}
+There are $11\,080$ kept families, distributed over the strata as in Table \textup{\ref{tab:F-counts}}, and $\dim A_\sigma \le 6$ for each of them. Let $\Lambda$ be a selected minimiser with smallest stratum $s$. Then there is a signed permutation matrix $Q$ such that the selected minimiser $\Lambda Q$ has a maximal frame $X'$ with frame lattice $\Gamma_s$ and the following properties. The set $S$ of $X'$ lies in $\mathcal{K}_s$, and there is $\sigma \in \mathcal{F}_S$ such that $X' \in \Delta_\sigma$ and $X'$ is a local minimum of $|\det|$ on $A_\sigma$. Moreover,
+\[
+  \frac{2p}{3} \le |\det X'| = p \det \Lambda \le p \Dstar.
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:E2-291}, $\Lambda$ has a maximal frame $X$ with frame lattice $\Gamma_s$ whose set $S$ lies in $\mathcal{K}_s$. Choose a signed permutation matrix $Q_1$ such that $XQ_1$ is normalised. By Lemma \ref{lem:F-transport}(2) with $P = I_4$, the matrix $Y = XQ_1$ is a maximal frame of the selected minimiser $\Lambda Q_1$ with frame lattice $\Gamma_s$ and set $S$. So the minimal vectors of $\Lambda Q_1$ are the vectors $\pm cY$ with $c \in S$, and $\|cY\| = 2$ for $c \in S$. Every $v \in \mathcal{D}_S$ is a nonzero element of $\Gamma_s$ with $\pm v \notin S$, so $vY$ is a nonzero vector of $\Lambda Q_1$ that is not a minimal vector, and $\|vY\| > 2$. Lemma \ref{lem:F-cover} gives $\sigma^+(Y) \in \mathcal{O}_S$, and $Y \in \Delta_{\sigma^+(Y)}$.
+
+Let $\sigma \in \mathcal{O}'_S$ be equivalent to $\sigma^+(Y)$, say $\sigma = P \cdot \sigma^+(Y) \cdot Q_2$ with $P \in \mathcal{G}_S$. Put $Q = Q_1 Q_2$ and $X' = PYQ_2$. By Lemma \ref{lem:F-transport}, $X' \in \Delta_\sigma$, and $X'$ is a maximal frame of the selected minimiser $\Lambda Q$ with frame lattice $\Gamma_s$ and set $S$. The lattice $\Lambda Q$ is a local minimum whose minimal vectors are exactly the vectors $\pm cX'$ with $c \in S$. By Lemma \ref{lem:F-family}, $X'$ is a local minimum of $|\det|$ on $A_\sigma$, and $A_\sigma$ is not empty and has dimension at most $6$. So $\sigma$ is not excluded by rank, and by Lemma \ref{lem:F-eutaxy}, it is not excluded by eutaxy. Hence $\sigma \in \mathcal{F}_S$. Finally, $|\det X'| = p \det \Lambda Q = p \det \Lambda$, and $2/3 \le \det \Lambda \le \Dstar$ by Section \ref{sec:exclusions}.
+\end{proof}
+
+The proposition uses the choice of the selected minimiser only through Proposition \ref{prop:E2-291}. In Section \ref{sec:closing} we will show that, except for one family, no local minimum $Y$ of $|\det|$ on the affine space $A_\sigma$ of a kept family with $Y \in \Delta_\sigma$ satisfies
+\[
+  \frac23 \le \frac{|\det Y|}{p} \le \frac{808221}{10^6},
+\]
+an interval that contains $[2/3, \Dstar]$.
 
 
 \section{Closing the families}\label{sec:closing}
