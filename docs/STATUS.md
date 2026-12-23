@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 3, 23 December 2026 [Lean]**: paper §2 in Lean (lean/CrossPolytope/Local.lean): local minima for the
+ℓ¹ operator norm, Lemma gap, Proposition perfection (E ∩ B·Sym₄ = {0}; proof by the spectral theorem and
+`1 + x < eˣ` instead of the second-order expansion), rank ≥ 10 and |S| ≥ 10, spanning, and frames of minimisers.
+`minimiser_frame` is removed from `Steps`; two steps remain: Mahler and §§4–8 (no selected minimiser).
+
 **Lean milestone 2, 23 December 2026 [Lean]**: `zeta_admissible : Admissible (Bz ζ)` is proved in Lean
 (lean/CrossPolytope/ZetaAdm.lean) and removed from `Steps`. Argument: if `‖qM(ζ)‖ < 8`, then
 `q·det M = (qM)·adj M` and bounds on `adj M(ζ)` give `|q₁|,|q₃|,|q₄| ≤ 1, |q₂| ≤ 2`; the 134 nonzero q of this box

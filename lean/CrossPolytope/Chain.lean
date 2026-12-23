@@ -1,6 +1,7 @@
 import CrossPolytope.Statement
 import CrossPolytope.Frames
 import CrossPolytope.ZetaAdm
+import CrossPolytope.Local
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -32,26 +33,23 @@ def Selected (B : Mat) : Prop := InM B ∧ ∀ B' : Mat, InM B' → N B' ≤ N B
 structure Steps : Prop where
   /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
-  /-- Paper §2, Proposition perfection [P]: a minimiser is a local minimum, and the minimal vectors of a local
-  minimum span `ℝ⁴`; so a minimiser has a frame. -/
-  minimiser_frame : ∀ B : Mat, Admissible B → |B.det| = Dpack → ∃ X, IsFrame B X
   /-- Paper §§4–8 [P+C]: there is no selected minimiser. This is Theorem exclusions (§5), Proposition
   E2-kept (§6), Proposition F-families (§7) and Theorem G-closing (§8); it will be split into these as
   their data are formalised. -/
   no_selected : ∀ B : Mat, ¬ Selected B
 
 /-- `N(Λ) ≤ 49⁴` for every lattice of `𝓜` (paper §5 introduction, by Lemma frame). -/
-theorem N_le_of_InM (H : Steps) {B : Mat} (hB : InM B) : N B ≤ 49 ^ 4 := by
-  obtain ⟨X, hX⟩ := exists_maxFrame hB.1.1 (H.minimiser_frame B hB.1 hB.2.1)
+theorem N_le_of_InM {B : Mat} (hB : InM B) : N B ≤ 49 ^ 4 := by
+  obtain ⟨X, hX⟩ := exists_maxFrame hB.1.1 (minimiser_frame hB.1 hB.2.1)
   have := ncard_minVecs_le hB.1 hX
   unfold N
   exact (Nat.div_le_self _ _).trans this
 
 /-- If `𝓜` is not empty, then a selected minimiser exists. -/
-theorem exists_selected (H : Steps) {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
+theorem exists_selected {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
   set S : Set ℕ := N '' {B | InM B}
   have hne : S.Nonempty := ⟨_, B, hB, rfl⟩
-  have hbdd : BddAbove S := ⟨49 ^ 4, by rintro _ ⟨B', hB', rfl⟩; exact N_le_of_InM H hB'⟩
+  have hbdd : BddAbove S := ⟨49 ^ 4, by rintro _ ⟨B', hB', rfl⟩; exact N_le_of_InM hB'⟩
   obtain ⟨B₀, hB₀, hN⟩ := Nat.sSup_mem hne hbdd
   refine ⟨B₀, hB₀, fun B' hB' => ?_⟩
   rw [hN]
@@ -59,7 +57,7 @@ theorem exists_selected (H : Steps) {B : Mat} (hB : InM B) : ∃ B', Selected B'
 
 /-- `𝓜` is empty. -/
 theorem M_empty (H : Steps) {B : Mat} (hB : InM B) : False := by
-  obtain ⟨B', hB'⟩ := exists_selected H hB
+  obtain ⟨B', hB'⟩ := exists_selected hB
   exact H.no_selected B' hB'
 
 /-- **Theorem Z**, from the named steps. -/

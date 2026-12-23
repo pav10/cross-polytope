@@ -1,6 +1,6 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 2 (23 Dec 2026): Λ_ζ admissible. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 3 (23 Dec 2026): Λ_ζ admissible; §2 perfection. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -30,7 +30,6 @@ to the trusted base; a later decision).
 | field | paper | tag |
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
-| `minimiser_frame` : a minimiser has a frame | §2, Prop perfection (minimal vectors of a local min span) | [P] |
 | `no_selected : ∀ B, ¬ Selected B` | §§4–8: Thm exclusions, Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
 
 `InM B` (the set 𝓜 of §5) and `Selected B` (N maximal in 𝓜) are defined in Chain.lean. `no_selected` will be
@@ -49,6 +48,11 @@ split into its sections as their data (strata, sets 𝓚_s, families) are brough
 | `maxFrame_coord`, `maxFrame_det_le` | Lemma frame (3), (4) |
 | `minVecs_finite`, `exists_maxFrame`, `ncard_minVecs_le` | §5: finitely many minimal vectors, maximal frames exist, `2N < 49⁴` |
 | `abs_det_eq_of_lat_eq`, `IsSignedPerm.admissible` | bases of one lattice; signed permutations preserve admissibility and det |
+| `IsLocalMin`, `opNorm` (Local.lean) | §2 definitions: local minimum w.r.t. the ℓ¹ operator norm (= largest ℓ¹ norm of a row; `opNorm_isLeast`) |
+| `gap` | Lemma gap |
+| `perfection` | Prop perfection: at a local minimum, `B·T ∈ E` with `T` symmetric forces `T = 0`. Proof via the spectral theorem: `det(I+tT) = ∏(1+tλᵢ) < exp(t tr T) ≤ 1` for small `t` with `t tr T ≤ 0` (replaces the paper's second-order expansion) |
+| `perfection_rank` | Prop perfection, consequences: the functionals `ℓ_q` (q ∈ S) have rank ≥ 10 and `|S| ≥ 10` |
+| `minVecs_span`, `exists_frame_of_span`, `minimiser_frame` | Prop perfection, spanning; a minimiser has a frame |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
 
@@ -61,7 +65,7 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. §2: `minimiser_frame` (perfection).
+1. Theorem eutaxy (§2, Farkas).
 2. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
 3. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).
