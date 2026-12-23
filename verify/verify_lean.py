@@ -22,6 +22,8 @@ THEOREMS = [
     'CrossPolytope.Dpack_bounds',
     'CrossPolytope.two_thirds_le_det',
     'CrossPolytope.det_Bζ',
+    'CrossPolytope.zeta_admissible',
+    'CrossPolytope.cert_zbox',
     'CrossPolytope.Dstar_lt_Dplus',
     'CrossPolytope.frame_one_le',
     'CrossPolytope.frame_minVec',

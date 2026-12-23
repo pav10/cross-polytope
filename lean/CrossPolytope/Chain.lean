@@ -1,5 +1,6 @@
 import CrossPolytope.Statement
 import CrossPolytope.Frames
+import CrossPolytope.ZetaAdm
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -29,8 +30,6 @@ def Selected (B : Mat) : Prop := InM B ∧ ∀ B' : Mat, InM B' → N B' ≤ N B
 
 /-- The steps of the proof of Theorem Z that are not yet formalised. -/
 structure Steps : Prop where
-  /-- Paper §3 [P+C]: `Λ_ζ` is admissible (Lemma descent and the `1156` pairs of the set `T`). -/
-  zeta_admissible : Admissible (Bz ζ)
   /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Paper §2, Proposition perfection [P]: a minimiser is a local minimum, and the minimal vectors of a local
@@ -65,7 +64,7 @@ theorem M_empty (H : Steps) {B : Mat} (hB : InM B) : False := by
 
 /-- **Theorem Z**, from the named steps. -/
 theorem theorem_Z_of_steps (H : Steps) : TheoremZ := by
-  have hζ : Admissible (Bz ζ) := H.zeta_admissible
+  have hζ : Admissible (Bz ζ) := zeta_admissible
   have hle : Dpack ≤ Dstar := abs_det_Bζ ▸ Dpack_le hζ
   -- every signed permutation image of `Λ_ζ` is admissible, of determinant `D*`
   have hP : ∀ P : Mat, IsSignedPerm P → Admissible (Bz ζ * P) ∧ |(Bz ζ * P).det| = Dstar :=
@@ -86,7 +85,7 @@ theorem theorem_Z_of_steps (H : Steps) : TheoremZ := by
 
 /-- The bounds `2/3 ≤ D_pack ≤ D* < 81/100` of paper §5 (Minkowski, §3 and eq:Dplus). -/
 theorem Dpack_bounds (H : Steps) : 2 / 3 ≤ Dpack ∧ Dpack ≤ Dstar ∧ Dstar < 81 / 100 := by
-  refine ⟨?_, abs_det_Bζ ▸ Dpack_le H.zeta_admissible, ?_⟩
+  refine ⟨?_, abs_det_Bζ ▸ Dpack_le zeta_admissible, ?_⟩
   · obtain ⟨B, hB, hdet⟩ := H.mahler
     rw [← hdet]; exact two_thirds_le_det hB
   · obtain ⟨h1, h2⟩ := Dstar_lt_Dplus

@@ -6,4 +6,5 @@ import CrossPolytope.Minkowski
 import CrossPolytope.Frames
 import CrossPolytope.Layers
 import CrossPolytope.Parity
+import CrossPolytope.ZetaAdm
 import CrossPolytope.Chain

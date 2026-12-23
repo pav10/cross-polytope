@@ -1,6 +1,6 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 1 (23 Dec 2026). Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 2 (23 Dec 2026): Λ_ζ admissible. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -29,7 +29,6 @@ to the trusted base; a later decision).
 ## Steps still assumed (fields of `Steps`)
 | field | paper | tag |
 |---|---|---|
-| `zeta_admissible : Admissible (Bz ζ)` | §3 (Lemma descent, the 1156 pairs of T) | [P+C] |
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
 | `minimiser_frame` : a minimiser has a frame | §2, Prop perfection (minimal vectors of a local min span) | [P] |
 | `no_selected : ∀ B, ¬ Selected B` | §§4–8: Thm exclusions, Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
@@ -42,6 +41,7 @@ split into its sections as their data (strata, sets 𝓚_s, families) are brough
 |---|---|
 | `theorem_Z_of_steps` | the glue: §5 selection (N bounded on 𝓜, a selected minimiser exists), §8 conclusion |
 | `two_thirds_le_det`, `Dpack_bounds` | §2 Minkowski bound `det Λ ≥ 2/3`; `2/3 ≤ D_pack ≤ D* < 81/100` |
+| `zeta_admissible` (ZetaAdm.lean) | §3: `Λ_ζ` admissible. If `‖qM(ζ)‖ < 8`, the adjugate of `M(ζ)` gives `|q₁|,|q₃|,|q₄| ≤ 1`, `|q₂| ≤ 2` (as in Prop contacts); the 134 nonzero `q` of this box pass the sign certificate of Theorem family (`cert_zbox`, `decide +kernel`, ~20 s). Replaces Lemma descent and the 1156 pairs of T for the single lattice Λ_ζ |
 | `det_Bζ`, `abs_det_Bζ` | §1: `det B(ζ) = −D*` (det B(z) = z⁴/16 − 3z²/4 + 3z/4 − 1, reduced by the cubic) |
 | `ζ_bounds`, `Dstar_lt_Dplus` | `523976·10⁻⁶ < ζ < 131/250`; eq:Dplus `D* < D⁺ < 81/100` |
 | `frame_one_le`, `frame_minVec` | Lemma frame (1) |
@@ -61,8 +61,7 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. §3: `zeta_admissible` (Lemma descent; the 1156 inequalities by `norm_num`/`decide` on ℚ(ζ)).
-2. §2: `minimiser_frame` (perfection).
-3. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
-4. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
-5. Mahler's selection theorem (or keep it as [Cite]).
+1. §2: `minimiser_frame` (perfection).
+2. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
+3. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
+4. Mahler's selection theorem (or keep it as [Cite]).

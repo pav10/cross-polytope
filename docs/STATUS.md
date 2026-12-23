@@ -36,6 +36,12 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 2, 23 December 2026 [Lean]**: `zeta_admissible : Admissible (Bz ζ)` is proved in Lean
+(lean/CrossPolytope/ZetaAdm.lean) and removed from `Steps`. Argument: if `‖qM(ζ)‖ < 8`, then
+`q·det M = (qM)·adj M` and bounds on `adj M(ζ)` give `|q₁|,|q₃|,|q₄| ≤ 1, |q₂| ≤ 2`; the 134 nonzero q of this box
+pass the sign certificate of Theorem family, checked by the kernel (`decide +kernel`; negative control with
+threshold 17 fails). Three steps remain: Mahler, §2 frames of a minimiser, §§4–8.
+
 **Lean milestone 1, 23 December 2026 [Lean]** (docs/LEAN.md, `lean/`, gate `verify/verify_lean.py`: LEAN PASS).
 Lean proves `theorem_Z_of_steps : Steps → TheoremZ`, a sorry-free reduction of Theorem Z to four named steps:
 §3 admissibility of Λ_ζ, Mahler, §2 spanning of minimal vectors, and §§4–8 (no selected minimiser).
