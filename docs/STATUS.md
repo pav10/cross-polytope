@@ -36,6 +36,12 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 6a, 23 December 2026 [Lean]**: Propositions B-forced (15 strata) and C-6 in Lean
+(lean/CrossPolytope/Exclusions.lean, Forced.lean, Axis.lean); the fields `prop_B_forced` and `prop_C6` leave
+`Steps`. Lemma B-graph by kernel-checked witnesses (generator `scripts/lean_table4_cert.py` recomputes the sign-graph
+components and agrees with Table 5 and `verify/verify_support_reduction.py`). Prop C-6 uses a direct choice of
+`c ∈ Γ₆` in place of the projection of Lemma C-axis (same bound `det ≥ 1`); the paper is unchanged.
+
 **Lean milestone 5b, 23 December 2026 [Lean]**: Theorem strata (§4) in Lean (lean/CrossPolytope/HNF.lean,
 StrataCert.lean, StrataCheck0–3.lean, StrataProof.lean), so the field `strata` leaves `Steps`. Column HNF existence;
 a kernel-checked certificate (`decide +kernel`, no `native_decide`) over all 201 677 HNFs of index ≤ 24: each is

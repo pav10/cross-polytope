@@ -16,4 +16,8 @@ import CrossPolytope.StrataTable
 import CrossPolytope.StrataCert
 import CrossPolytope.StrataAll
 import CrossPolytope.StrataProof
+import CrossPolytope.Exclusions
+import CrossPolytope.Table4Data
+import CrossPolytope.Forced
+import CrossPolytope.Axis
 import CrossPolytope.Chain

@@ -3,6 +3,7 @@ import CrossPolytope.Frames
 import CrossPolytope.ZetaAdm
 import CrossPolytope.Local
 import CrossPolytope.StrataProof
+import CrossPolytope.Axis
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -39,8 +40,6 @@ structure Steps : Prop where
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition C-6 (§5.4) [P]. -/
-  prop_C6 : ∀ B : Mat, FrameIn B 6 → 1 ≤ |B.det|
   /-- Proposition C-7-25 (§5.4) [P+C]. -/
   prop_C7_25 : ∀ s ∈ ({7, 25} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D1-box (§5.5) [P+C]. -/
@@ -50,8 +49,6 @@ structure Steps : Prop where
   /-- Proposition B-layers (§5.3) [P]. -/
   prop_B_layers : ∀ s ∈ ({12, 13, 16, 18, 19, 28, 31} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s →
     5 / 6 ≤ |B.det|
-  /-- Proposition B-forced (§5.2) [P], with the bounds `forcedBound s` of Table 4. -/
-  prop_B_forced : ∀ s ∈ forcedStrata, ∀ B : Mat, FrameIn B s → (forcedBound s : ℝ) ≤ |B.det|
   /-- Proposition C-30 (§5.4) [P+C]. -/
   prop_C30 : ∀ B : Mat, FrameIn B 30 → 37 / 45 ≤ |B.det|
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
@@ -81,12 +78,14 @@ theorem exists_selected {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
 theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 : s ≠ 0) {B : Mat}
     (hB : FrameIn B s) : 81 / 100 < |B.det| := by
   rcases table4_cover s hs h0 with h | h | h | h | h | h | h
-  · subst h; linarith [H.prop_C6 B hB]
+  · subst h
+    obtain ⟨hB', X, hX, hs⟩ := hB
+    linarith [prop_C6 hB' hX hs]
   · exact H.prop_C7_25 s h B hB
   · exact H.prop_D1_box s h B hB
   · exact H.prop_D2_masses s h B hB
   · linarith [H.prop_B_layers s h B hB]
-  · have h1 := H.prop_B_forced s h B hB
+  · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
     have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h
     push_cast at h2
     linarith

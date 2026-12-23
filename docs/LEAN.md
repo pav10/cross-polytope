@@ -1,7 +1,7 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 5b (23 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4) proved; Theorem exclusions
-proved from Table 4. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 6a (23 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced and
+C-6 of Table 4 (19 of the 33 excluded strata need no assumption); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -32,7 +32,7 @@ to the trusted base; a later decision).
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
 | `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
-| `prop_C6`, `prop_C7_25`, `prop_D1_box`, `prop_D2_masses`, `prop_B_layers`, `prop_B_forced`, `prop_C30` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
+| `prop_C7_25`, `prop_D1_box`, `prop_D2_masses`, `prop_B_layers`, `prop_C30` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
 | `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
 
 `InM B` (the set 𝓜 of §5), `Selected B` (N maximal in 𝓜) and `FrameIn B s` are defined in Chain.lean;
@@ -64,6 +64,10 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `exists_hnf`, `abs_det_eq_of_hnf`, `det_hnf` (HNF.lean) | column Hermite normal form of a 4×4 integer matrix with `det ≠ 0`: `H = UN'`, `U = HN`, `H` lower triangular, `H i i > 0`, `0 ≤ H i j < H i i` (j < i) |
 | `quadB_ok` (StrataCert.lean, StrataCheck0–3.lean, StrataAll.lean; table StrataTable.lean) | the kernel certificate of Thm strata: each of the 201 677 HNFs of index ≤ 24 (408 diagonals, one `decide +kernel` theorem each) is either rejected by an explicit `k` (a point `w/p` of `{c : cH ∈ ℤ⁴}` with `0 < ‖w/p‖ < 1`) or matched by a table entry (stratum `s`, signed permutation `P` with `p ∣ adj(H)Pᵀ H_s` and `p ∣ A_s P H`). 1040 entries; kernel time ≈ 530 s sequential (4 files, ≈ 2.5 min each, ≤ 6 GB each) |
 | `checkH_sound`, `strata` (StrataProof.lean) | Thm strata: `X = UB`, so `Γ = {c : cU ∈ ℤ⁴} = {c : cH ∈ ℤ⁴}` for the HNF `H` of `U`, `∏ Hᵢᵢ = |det U| ≤ 24`; a rejection contradicts Lemma frame (1), a match gives `Γ = Γ_s P` |
+| `inStratum_normal`, `abs_det_frame`, `B_sign`, `B_disjoint`, `planar_minkowski` (Exclusions.lean) | a frame in stratum s can be taken with frame lattice exactly Γ_s, and then `|det X| = p·|det B|`; Lemma B-sign; Minkowski for the ℓ¹ norm in the plane (`|det M| ≥ r²/2`) |
+| `witOK_all` (Forced.lean, data Table4Data.lean) | Lemma B-graph: kernel-checked witnesses `c, d ∈ Γ_s` of norm 1 with `cᵢcⱼ > 0 > dᵢdⱼ` for every pair in different components (15 strata, 87 pairs; generator `scripts/lean_table4_cert.py`, which recomputes the components) |
+| `blocks_four`, `blocks_three`, `prop_B_forced` (Forced.lean) | Lemma B-blocks in the two shapes used (`|det X| = 16`, `|det X| ≥ 8`, via the Gram matrix and planar Minkowski) and Prop B-forced |
+| `c6_core`, `prop_C6` (Axis.lean) | Prop C-6. In place of the projection in Lemma C-axis, for each `q ∈ ℤ²` we choose `c = (q₀, q₁/2, u/2, w/2) ∈ Γ₆` with `cX` of norm ≤ 1 on the two axis columns (a covering lemma), so `‖(q₀, q₁/2)M‖ ≥ 1` and planar Minkowski gives `|det M| ≥ 1` |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -77,6 +81,8 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. The §5 hand exclusions (Table 4) as Lean theorems.
+1. The rest of Table 4: 6b Prop B-layers (needs the volume 20/3 of the central slice in Lean) and Prop C-7-25
+   (C-axis case as in `c6_core`, Lemma C-window as a kernel grid); 6c Prop C-30; D1/D2 (box certificates) to be
+   decided.
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).
