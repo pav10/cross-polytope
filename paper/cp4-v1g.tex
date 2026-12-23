@@ -2389,17 +2389,474 @@ The proposition uses the choice of the selected minimiser only through Propositi
 an interval that contains $[2/3, \Dstar]$.
 
 
+%% FRAGMENT G1: opening of Section 8 (\label{sec:closing}), Theorem G-closing, Table G-counts, and
+%% \subsection{Rank-one directions}\label{sec:G-rankone}. Label prefix G-.
+%% Sources: docs/RANK_ONE.md Sections 1-2 (Lemma 1, Lemma 3, Theorem 4); docs/EXACT_B1.md Section 5, 5a and
+%% "Additional forced zeros and small strata"; docs/FINAL_CELLS.md Section 1 (table); docs/REVIEW_TIER1.md items
+%% E1 and "EXACT_B1, RANK_ONE and STATUS"; docs/REVIEW_FINAL_CELLS.md Sections 2B, 4, 5.
 \section{Closing the families}\label{sec:closing}
 
-\todo{To be written. Planned content, from EXACT\_B1 \S5, RANK\_ONE, POLAR and FINAL\_CELLS.}
+In this section we will show that the kept families of Proposition \ref{prop:F-families} contain no frame of a selected minimiser, and we will deduce Theorem \ref{thm:main}. Instead of $[2/3, \Dstar]$ we will work with the slightly larger interval $[2/3, 808221/10^6]$, whose endpoints are rational. Let us check that it contains $[2/3, \Dstar]$. The number $z_0 = 523976/10^6$ satisfies $z_0^3 - 6z_0 + 3 > 0$, and the cubic $z^3 - 6z + 3$ is decreasing on $[1/2, 2/3]$ and vanishes at $\zeta$, so $z_0 < \zeta$. Since $z \mapsto (16 - 9z + 6z^2)/16$ is decreasing for $z < 3/4$, we get
+\[
+  \Dstar = \frac{16 - 9\zeta + 6\zeta^2}{16} < \frac{16 - 9z_0 + 6z_0^2}{16} = \frac{101027508527}{125000000000} < \frac{808221}{10^6}.
+\]
 
-\begin{itemize}
-  \item Proposition: no local minimum of $|\det|$ on the affine space of a kept family, in the closed cell of its representative, has determinant in the closed window $[2/3, 808221/10^6]$, except in one family (REVIEW\_TIER1 E1).
-  \item Rank-one directions: the determinant is affine along each of them, so a local minimum lies on a flat of constant determinant, and the elimination ideal of the critical equations on a transverse slice is often the unit ideal ($9\,094$ families).
-  \item Degree lowering and positive combinations of cubic certificates on the closed cell ($1\,985$ families).
-  \item The equality cell: on the last family the frame lattice is $\Z^4$ after a unimodular change of coordinates, the matrix has the form $M(z) + uU + vV$, and the determinant identity forces $u = v = 0$ and $z = \zeta$.
-  \item Proof of Theorem \ref{thm:main}.
-\end{itemize}
+Recall from Lemma \ref{lem:F-family} that a matrix $Y \in A_\sigma$ is a local minimum of $|\det|$ on $A_\sigma$ if there is $\varepsilon > 0$ such that $|\det Y'| \ge |\det Y|$ for every $Y' \in A_\sigma$ with $\|Y' - Y\| < \varepsilon$. One kept family plays a special role. We denote it by $(S_\zeta, \sigma_\zeta)$, and we will describe it explicitly in Section \ref{sec:G-equality}. It is a family of stratum $11$, its set $S_\zeta$ is the set of $\Lambda_\zeta$ in $\mathcal{K}_{11}$ from the example after Table \ref{tab:F-counts}, and among the three kept families of $S_\zeta$ it is the one of dimension $3$. The main result of this section is the following.
+
+\begin{theorem}\label{thm:G-closing}
+Let $(S, \sigma)$ be a kept family of stratum $s$, and let $p$ be the index of $\Gamma_s$.
+\begin{enumerate}
+  \item If $(S, \sigma) \ne (S_\zeta, \sigma_\zeta)$, then no matrix $Y \in \Delta_\sigma$ that is a local minimum of $|\det|$ on $A_\sigma$ and satisfies $\|vY\| > 2$ for every $v \in \mathcal{D}_S$ satisfies
+  \[
+    \frac23 \le \frac{|\det Y|}{p} \le \frac{808221}{10^6}.
+  \]
+  \item If $(S, \sigma) = (S_\zeta, \sigma_\zeta)$, then every matrix $Y \in \Delta_\sigma$ with $|\det Y|/p \le \Dstar$ satisfies $\Gamma_{11} Y = \Lambda_\zeta P$ for a signed permutation matrix $P$.
+\end{enumerate}
+\end{theorem}
+
+Part (1) is a statement about each kept family separately. It concerns all the matrices of the closed cell $\Delta_\sigma$, whether or not they are frames of a lattice, and it uses neither admissibility nor the choice of the selected minimiser. The condition on $\mathcal{D}_S$ says that no missing signed sum of two elements of $S$ becomes a minimal vector, and only $71$ families of Section \ref{sec:G-cubic} use it. The selected minimiser enters only in Section \ref{sec:G-proof}, through Proposition \ref{prop:F-families}.
+
+In Section \ref{sec:G-rankone} we will prove part (1) for $9\,094$ families, by eliminating variables from the polynomial equations that a local minimum satisfies along the matrices of rank one in the direction space of $A_\sigma$. In Section \ref{sec:G-cubic} we will prove it for the remaining $1\,985$ families other than $(S_\zeta, \sigma_\zeta)$, by certificates that hold on the whole closed cell. Section \ref{sec:G-equality} will prove part (2), and Section \ref{sec:G-proof} will deduce Theorem \ref{thm:main}. Table \ref{tab:G-counts} shows how the $9\,094 + 1\,985 + 1 = 11\,080$ kept families are distributed over the strata.
+
+\begin{table}[ht]
+\centering
+\caption{The kept families of each stratum $s$, and the numbers of them for which Theorem \ref{thm:G-closing} is proved in Sections \ref{sec:G-rankone}, \ref{sec:G-cubic} and \ref{sec:G-equality}.}\label{tab:G-counts}
+\begin{tabular}{rrrrr}
+\hline
+$s$ & kept & Section \ref{sec:G-rankone} & Section \ref{sec:G-cubic} & Section \ref{sec:G-equality} \\
+\hline
+$1$ & $87$ & $87$ & $0$ & $0$ \\
+$2$ & $6\,401$ & $5\,255$ & $1\,146$ & $0$ \\
+$3$ & $354$ & $324$ & $30$ & $0$ \\
+$4$ & $2$ & $2$ & $0$ & $0$ \\
+$5$ & $3\,603$ & $2\,925$ & $678$ & $0$ \\
+$11$ & $633$ & $501$ & $131$ & $1$ \\
+\hline
+total & $11\,080$ & $9\,094$ & $1\,985$ & $1$ \\
+\hline
+\end{tabular}
+\end{table}
+% Counts: results/exact_budget.json (per stratum: empty + clear + slice_empty + slice_clear = Section G-rankone,
+% remaining = Sections G-cubic + G-equality); docs/FINAL_CELLS.md Section 1; reconciled in REVIEW_FINAL_CELLS 2B.
+
+\subsection{Rank-one directions}\label{sec:G-rankone}
+
+In this subsection we will prove part (1) of Theorem \ref{thm:G-closing} for $9\,094$ kept families. Throughout, $(S, \sigma)$ is a family of stratum $s$, $p$ is the index of $\Gamma_s$, and
+\[
+  E = \{ H \in \R^{4 \times 4} \mid \sigma_c \cdot (cH) = 0 \text{ for every } c \in S \}
+\]
+is the direction space of $A_\sigma$, so that $A_\sigma = Y + E$ for every $Y \in A_\sigma$. We write $D\det(Z)[H]$ for the derivative of the determinant at $Z$ in the direction $H$. For row vectors $u$, $v \in \R^4$, the matrix $u^{\top} v$ has rank one if $u, v \ne 0$, and $c(u^{\top} v) = (c \cdot u) \, v$ for every $c \in \R^4$.
+
+\begin{lemma}\label{lem:G-affine}
+Let $u, v \in \R^4$. Then:
+\begin{enumerate}
+  \item $\det(Z + t u^{\top} v) = \det Z + t \, D\det(Z)[u^{\top} v]$ for every $Z \in \R^{4 \times 4}$ and every $t \in \R$.
+  \item $u^{\top} v \in E$ if and only if $(c \cdot u)(\sigma_c \cdot v) = 0$ for every $c \in S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The $i$-th row of $Z + t u^{\top} v$ is $Z_i + t u_i v$, where $Z_i$ is the $i$-th row of $Z$. We expand the determinant by multilinearity in the rows. The terms in which two or more rows are multiples of $v$ vanish, so $\det(Z + t u^{\top} v)$ is an affine function of $t$, and its slope is its derivative at $t = 0$.
+
+(2) For $c \in S$ we have $\sigma_c \cdot (c u^{\top} v) = (c \cdot u)(\sigma_c \cdot v)$.
+\end{proof}
+
+By part (2), the rank-one matrices in $E$ depend only on $S$ and $\sigma$, i.e., on the combinatorial data of the family. They exist when the elements $c \in S$ with $c \cdot u \ne 0$ have few different sign vectors $\sigma_c$, since $v$ has to be orthogonal to all of them.
+
+The next lemma says that a local minimum of $|\det|$ on $A_\sigma$ spreads along such matrices.
+
+\begin{lemma}\label{lem:G-flat}
+Let $H_1, \dots, H_r \in E$ be matrices of rank one, where $r \ge 0$, and let $Y \in A_\sigma$ be a local minimum of $|\det|$ on $A_\sigma$ with $\det Y \ne 0$. Then every matrix $Y'$ in the affine space $Y + \R H_1 + \dots + \R H_r$ satisfies
+\[
+  \det Y' = \det Y \qquad \text{and} \qquad D\det(Y')[H] = 0 \quad \text{for every } H \in E.
+\]
+\end{lemma}
+
+\begin{proof}
+We will first prove both identities for $Y'$ near $Y$, and then use that they are polynomial identities.
+
+Choose $\varepsilon > 0$ such that $|\det Z| \ge |\det Y|$ and $\det Z \ne 0$ for every matrix $Z$ in the set $N = \{ Z \in A_\sigma \mid \|Z - Y\| < \varepsilon \}$, and let $M$ be the set of $Z \in N$ with $\det Z = \det Y$. Let $Z \in M$ and $H \in E$. Then $Z + tH \in N$ for all sufficiently small $|t|$, and $|\det(Z + tH)| \ge |\det Y| = |\det Z|$ for these $t$. Since $\det Z \ne 0$, the function $t \mapsto |\det(Z + tH)|$ is differentiable at $t = 0$, and it has a local minimum there. Hence
+\[
+  D\det(Z)[H] = 0 \qquad (Z \in M, \ H \in E).
+\]
+For $H = H_i$, Lemma \ref{lem:G-affine}(1) now gives $\det(Z + tH_i) = \det Z = \det Y$ for every $t \in \R$. So $Z + tH_i \in M$ whenever $Z + tH_i \in N$.
+
+Choose $\delta > 0$ with $\delta (\|H_1\| + \dots + \|H_r\|) < \varepsilon$, and let $t_1, \dots, t_r \in \R$ satisfy $|t_i| < \delta$. The matrices $Y + t_1 H_1 + \dots + t_j H_j$ with $j = 0, \dots, r$ lie in $N$, and by induction on $j$, they lie in $M$, since $Y \in M$. So both identities hold for $Y' = Y + t_1 H_1 + \dots + t_r H_r$ whenever $|t_1|, \dots, |t_r| < \delta$. For a fixed $H$, both sides of the two identities are polynomials in $(t_1, \dots, t_r)$, so the identities hold for all $(t_1, \dots, t_r) \in \R^r$.
+\end{proof}
+
+The lemma uses neither the closed cell $\Delta_\sigma$ nor admissibility, and the matrices $Y'$ need not lie in $\Delta_\sigma$. For $r = 0$, it says that $Y$ is a critical point of the determinant on $A_\sigma$.
+
+To turn the lemma into polynomial equations, we fix a rational matrix $Y_0 \in A_\sigma$, linearly independent rational matrices $H_1, \dots, H_r \in E$ of rank one, and rational matrices $H_{r+1}, \dots, H_d$ that complete them to a basis of $E$. Here $d = \dim A_\sigma$, and we put $n = d - r$. Such matrices exist if $A_\sigma$ is not empty, which holds for the kept families, since the equations of $A_\sigma$ have rational coefficients. Every matrix of $A_\sigma$ is
+\[
+  Y(\tau, y) = Y_0 + \sum_{i=1}^r \tau_i H_i + \sum_{j=1}^n y_j H_{r+j}
+\]
+for exactly one $(\tau, y) \in \R^r \times \R^n$. We expand
+\begin{equation}\label{eq:G-expand}
+  \det Y(\tau, y) = \sum_{\alpha} \tau^\alpha f_\alpha(y), \qquad f_\alpha \in \mathbb{Q}[y_1, \dots, y_n],
+\end{equation}
+where $\alpha$ runs through the multi-indices in $\Z_{\ge 0}^r$, and we let $I \subset \mathbb{Q}[y_1, \dots, y_n]$ be the ideal generated by the polynomials
+\[
+  f_\alpha \quad (\alpha \ne 0) \qquad \text{and} \qquad \frac{\partial f_\alpha}{\partial y_j} \quad (\text{all } \alpha, \ j = 1, \dots, n).
+\]
+If $r = 0$, then $I$ is generated by the partial derivatives of $f_0 = \det Y(y)$, and its real zeros correspond to the critical points of the determinant on $A_\sigma$.
+
+\begin{lemma}\label{lem:G-ideal}
+Let $Y(\tau^*, y^*)$ be a local minimum of $|\det|$ on $A_\sigma$ whose determinant is not zero. Then every polynomial in $I$ vanishes at $y^*$, and $f_0(y^*) = \det Y(\tau^*, y^*)$. Consequently:
+\begin{enumerate}
+  \item If $1 \in I$, then no local minimum $Y$ of $|\det|$ on $A_\sigma$ satisfies $\det Y \ne 0$.
+  \item If there is a nonzero polynomial $q \in \mathbb{Q}[D]$ with $q(f_0) \in I$ that has no real root $D$ with $2/3 \le |D|/p \le 808221/10^6$, then no local minimum $Y$ of $|\det|$ on $A_\sigma$ satisfies $2/3 \le |\det Y|/p \le 808221/10^6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $Y = Y(\tau^*, y^*)$. For every $\tau \in \R^r$, the matrix $Y(\tau, y^*) = Y + \sum_i (\tau_i - \tau^*_i) H_i$ lies in $Y + \R H_1 + \dots + \R H_r$. By Lemma \ref{lem:G-flat},
+\[
+  \det Y(\tau, y^*) = \det Y \qquad \text{and} \qquad \frac{\partial}{\partial y_j} \det Y(\tau, y) \Big|_{y = y^*} = D\det\bigl(Y(\tau, y^*)\bigr)[H_{r+j}] = 0
+\]
+for all $\tau \in \R^r$ and $j = 1, \dots, n$. These are polynomial identities in $\tau$, and comparing the coefficients of $\tau^\alpha$ by \eqref{eq:G-expand}, we get $f_0(y^*) = \det Y$, $f_\alpha(y^*) = 0$ for $\alpha \ne 0$, and $\partial f_\alpha / \partial y_j (y^*) = 0$ for all $\alpha$ and $j$. So all the generators of $I$ vanish at $y^*$, and hence all its elements.
+
+Part (1) follows, since $1$ does not vanish at $y^*$. For (2), let $Y$ be a local minimum with $2/3 \le |\det Y|/p \le 808221/10^6$. Then $\det Y \ne 0$, and $q(\det Y) = q(f_0(y^*)) = 0$, so $\det Y$ is a real root of $q$ in the excluded range, a contradiction.
+\end{proof}
+
+For some families, the closed cell forces coordinates of the vectors $cY$ to vanish. We will then use the critical equations of Lemma \ref{lem:G-flat} with $r = 0$ on a smaller affine space.
+
+\begin{lemma}\label{lem:G-forced}
+Let $k \in \{2, 3\}$, let $m, c_1, \dots, c_k \in S$, and let $\varepsilon_1, \dots, \varepsilon_k \in \{\pm 1\}$ satisfy $km = \varepsilon_1 c_1 + \dots + \varepsilon_k c_k$. Let $Y \in \Delta_\sigma$. If $\sigma_{c_i, j} \ne \varepsilon_i \sigma_{m, j}$ for some $i$ and $j$, then $(c_iY)_j = 0$.
+\end{lemma}
+
+\begin{proof}
+Since $Y \in \Delta_\sigma$, every vector $cY$ with $c \in S$ has norm $2$, and $\sigma_c$ is a supporting sign vector of it. The vector $mY$ is the mean of the vectors $\varepsilon_i c_i Y$, and the proof of Lemma \ref{lem:E2-facet} uses only that these vectors have norm $2$. So $\sigma_m$ is a supporting sign vector of $\varepsilon_i c_i Y$, i.e., $\varepsilon_i \sigma_m$ is a supporting sign vector of $c_iY$. Two supporting sign vectors of a vector agree at its nonzero coordinates, which proves the claim.
+\end{proof}
+
+Let $\mathcal{Z}$ be the set of the pairs $(c, j) \in S \times \{1, \dots, 4\}$ for which Lemma \ref{lem:G-forced}, applied to some relation $km = \varepsilon_1 c_1 + \dots + \varepsilon_k c_k$ in $S$, gives $(cY)_j = 0$, and put
+\[
+  A_\sigma^{\mathcal{Z}} = \{ Y \in A_\sigma \mid (cY)_j = 0 \text{ for every } (c, j) \in \mathcal{Z} \}.
+\]
+By the lemma, $\Delta_\sigma \subset A_\sigma^{\mathcal{Z}}$. Assume that $A_\sigma^{\mathcal{Z}}$ is not empty. We fix a rational matrix $Y'_0 \in A_\sigma^{\mathcal{Z}}$, a rational basis $H'_1, \dots, H'_{n'}$ of the direction space of $A_\sigma^{\mathcal{Z}}$, and a rational basis $H_1, \dots, H_d$ of $E$. We put $Y'(y) = Y'_0 + \sum_{j=1}^{n'} y_j H'_j$, and we let $J \subset \mathbb{Q}[y_1, \dots, y_{n'}]$ be the ideal generated by the polynomials
+\[
+  g_i(y) = D\det\bigl(Y'(y)\bigr)[H_i] \qquad (i = 1, \dots, d),
+\]
+i.e., by the coefficients of $t$ in $\det(Y'(y) + tH_i)$. Note that $H_i$ runs through a basis of $E$, and not only of the direction space of $A_\sigma^{\mathcal{Z}}$.
+
+\begin{lemma}\label{lem:G-slice}
+Let $Y \in \Delta_\sigma$ be a local minimum of $|\det|$ on $A_\sigma$ with $\det Y \ne 0$. Then $Y = Y'(y^*)$ for some $y^* \in \R^{n'}$, every polynomial in $J$ vanishes at $y^*$, and $\det Y'(y^*) = \det Y$. Consequently, parts \textup{(1)} and \textup{(2)} of Lemma \textup{\ref{lem:G-ideal}} hold for the local minima $Y \in \Delta_\sigma$, with $J$ and $f_0(y) = \det Y'(y)$ in place of $I$ and $f_0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:G-forced}, $Y \in A_\sigma^{\mathcal{Z}}$, so $Y = Y'(y^*)$ for some $y^*$. By Lemma \ref{lem:G-flat} with $r = 0$, $D\det(Y)[H] = 0$ for every $H \in E$, since $Y$ is a local minimum on all of $A_\sigma$. So $g_i(y^*) = 0$ for every $i$. The rest follows as in the proof of Lemma \ref{lem:G-ideal}.
+\end{proof}
+
+Here the closed cell is used, through Lemma \ref{lem:G-forced}. We now state the finite computation.
+
+\begin{lemma}\label{lem:G-comp}
+For the kept families, a computation in exact rational arithmetic, with the choices of $Y_0$, $H_1, \dots, H_d$, $Y'_0$ and $H'_1, \dots, H'_{n'}$ described below, gives the following.
+\begin{enumerate}
+  \item For $8\,244$ kept families, $1 \in I$.
+  \item For $815$ further kept families, there is a nonzero $q \in \mathbb{Q}[D]$ with $q(f_0) \in I$ that has no real root $D$ with $2/3 \le |D|/p \le 808221/10^6$.
+  \item For $35$ further kept families, $A_\sigma^{\mathcal{Z}}$ is not empty and has dimension at most $3$, and either $1 \in J$, or there is $q$ as in \textup{(2)} with $J$ in place of $I$. The first case occurs for $2$ families, and the second for $33$.
+\end{enumerate}
+The numbers of these families in each stratum are those of Table \textup{\ref{tab:G-rankone}}. The family $(S_\zeta, \sigma_\zeta)$ is not one of them.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{The kept families of Lemma \ref{lem:G-comp} in each stratum $s$: unit ideals $1 \in I$ (part (1)), window tests (part (2)), and forced slices (part (3)).}\label{tab:G-rankone}
+\begin{tabular}{rrrrr}
+\hline
+$s$ & $1 \in I$ & window & forced slice & total \\
+\hline
+$1$ & $76$ & $9$ & $2$ & $87$ \\
+$2$ & $4\,942$ & $313$ & $0$ & $5\,255$ \\
+$3$ & $286$ & $38$ & $0$ & $324$ \\
+$4$ & $0$ & $2$ & $0$ & $2$ \\
+$5$ & $2\,523$ & $369$ & $33$ & $2\,925$ \\
+$11$ & $417$ & $84$ & $0$ & $501$ \\
+\hline
+total & $8\,244$ & $815$ & $35$ & $9\,094$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We describe what the program checks. For each kept family, it computes a rational point $Y_0 \in A_\sigma$ and a basis of $E$ by exact Gaussian elimination. It then forms candidate matrices $u^{\top} v$, where $u$ is orthogonal to three elements of $S$ and $v$ is orthogonal to three vectors of $\{\pm 1\}^4$, keeps those that lie in $E$ by Lemma \ref{lem:G-affine}(2), selects a linearly independent subfamily $H_1, \dots, H_r$ of them, and completes it by elements of the basis of $E$ to a basis $H_1, \dots, H_d$ of $E$, all by exact row reduction. Lemma \ref{lem:G-flat} holds for every choice of rank-one matrices in $E$, so it does not matter that the candidates need not span all the rank-one matrices in $E$. The program computes the polynomials $f_\alpha$ by expanding the determinant of $Y(\tau, y)$ along its first two rows over $\mathbb{Q}$.
+
+The program leaves a family for later if $n > 4$, or if $r = 0$ and $n > 3$. Otherwise it computes a basis of $I$ by Buchberger's algorithm over $\mathbb{Q}$, in the graded reverse lexicographic order, and it decides (1) if $1$ is in this basis. If not, it reduces $f_0$ and its powers $f_0^j$ for $j \le 12$ modulo the basis, and it searches for a linear dependence among the remainders. A dependence gives a nonzero $q \in \mathbb{Q}[D]$ with $q(f_0) \in I$. The program counts the real roots of $q$ in the closed intervals $[2p/3, 808221p/10^6]$ and $[-808221p/10^6, -2p/3]$ exactly, and it decides (2) if there are none. These verdicts use only that the elements of the computed basis lie in $I$, which holds since Buchberger's algorithm produces them from the generators by S-polynomials and reductions. They need neither that the basis is a Gröbner basis nor that the search finds every relation. The $147$ families of (2) for which the program finds no rank-one matrix in $E$ have $r = 0$, and for them the test eliminates the critical points of the determinant on $A_\sigma$. The program stops a family after $0.3$ seconds of computing time, and families that are stopped or left for later are not counted in (1) and (2).
+
+For each set $S$, the program lists the relations $km = \varepsilon_1 c_1 + \dots + \varepsilon_k c_k$ of Lemma \ref{lem:G-forced} with $k \in \{2, 3\}$ and $\varepsilon_i c_i \ne m$. For each kept family of $S$ that it has not decided in (1) or (2), it computes the set $\mathcal{Z}$ from these relations, and if $\mathcal{Z}$ is not empty, it computes $Y'_0$ and $H'_1, \dots, H'_{n'}$ by exact elimination. If $A_\sigma^{\mathcal{Z}}$ is not empty and $n' \le 3$, it applies the same two tests to $J$ and $f_0 = \det Y'(y)$, with a limit of $2$ seconds. The two families with $1 \in J$ are the two kept families of the set number $169$ of stratum $1$, and the $33$ families of the second kind belong to the sets number $367$ and $392$ of stratum $5$, in the numbering of the stored representatives of Proposition \ref{prop:E1-sets}.
+
+Finally, the three kept families of $S_\zeta$ have dimensions $2$, $2$ and $3$, and for none of them does the program find a rank-one matrix in $E$. The two families of dimension $2$ are decided in (2). For $(S_\zeta, \sigma_\zeta)$, the polynomial $q$ that the program finds has a root $D$ with $|D|/p = \Dstar$, so the family is not decided.
+\end{proof}
+% Computation: src/cp4/fast_flat.py (basis: affine space and rank-one candidates, u = normals of triples of rows of
+% S, v = normals of triples of (1, +-1, +-1, +-1); determinant: Laplace along rows 1-2; classify: sympy groebner
+% over QQ, grevlex; outside: normal forms of f_0^j, j <= 12, exact Sturm counts by Poly.count_roots on closed
+% intervals, both signs; forced_slice and mean_indices, relations from cp4.contact_reduction.forced_faces).
+% Drivers: scripts/fast_flat.py (0.3 CPU-s per family; skip if k > 4 or r = 0 and k > 3) -> results/fast_flat.jsonl;
+% scripts/exact_budget.py (forced slices, 2 CPU-s) -> results/exact_budget.json. Units: the program writes
+% Y = X/(2p) = (x + H)/t with integer equations (pc) Y sigma_c^T = 1, so det Lambda = |det X|/p = 16 p^3 |f|/t^4
+% with f = det(x + H); the window test is |f| (2p)^4/(p t^4) in [2/3, 808221/10^6].
+% Counts (results/fast_flat.jsonl, results/exact_budget.json, results/audit_fast_flat.jsonl, all agree):
+% empty 8 244 (r >= 1 in all of them), clear 815 (668 with r >= 1, 147 with r = 0), slice_empty 2 (stratum 1,
+% set 169, families 0, 1), slice_clear 33 (stratum 5: set 367, 32 families; set 392, family 0).
+% Set 200 of stratum 11: results [[2,0,clear],[2,0,clear],[3,0,open]].
+% Gates: verify/verify_fast_flat.py (window constants and both signs; FAST FLAT PASS, < 1 s);
+% verify/verify_small_b1.py (strata 1 and 4 end to end from the exact cover: 76 empty, 9 clear, 2 slice-empty;
+% 2 clear; SMALL B1 PASS, 14 s on 23 Dec 2026).
+
+The last statement of Lemma \ref{lem:G-comp} is a control. Since $\Lambda_\zeta$ is a local minimum of the determinant by Theorem \ref{thm:local}, the proof of Proposition \ref{prop:F-families}, applied to $\Lambda_\zeta$ in place of a selected minimiser, shows that the closed cell of one of the kept families of $S_\zeta$ contains a frame $X$ of a lattice $\Lambda_\zeta Q$, with a signed permutation matrix $Q$, such that $X$ is a local minimum of $|\det|$ on the affine space of the family and $|\det X|/p = \Dstar$. So no correct test can decide all three families of $S_\zeta$, and the program leaves exactly one of them open, with the expected root. For the two families of dimension $2$, the real roots $D$ of $q$ nearest to the window have $|D|/p = 207/256 = 0.80859\ldots$ and $|D|/p = 0.80848\ldots$, respectively. Both lie just above $808221/10^6$, so the test needs an upper bound this close to $\Dstar$.
+
+The verdicts of Lemma \ref{lem:G-comp} are exact computations, but unlike those of Sections \ref{sec:F-cover} and \ref{sec:F-filter}, they come without stored certificates. A certificate for $1 \in I$ would consist of polynomials $h_g$ with $\sum_g h_g g = 1$, where $g$ runs through the generators of $I$, and a certificate for $q(f_0) \in I$ would be such a representation of $q(f_0)$. Both could be checked by expanding products of polynomials. \todo{Decide whether to produce and store such cofactor certificates. The program does not do it at present.}
+
+We have checked all $9\,094$ verdicts with a second program, written independently. It takes from the first program only the rank-one matrices $H_1, \dots, H_r$, and it checks exactly that they have rank one, lie in $E$ and are linearly independent. It computes the affine spaces and their bases by its own exact elimination, expands the determinant by the Leibniz formula, and computes the ideals and the polynomials $q$, as generators of the elimination ideals, with the program msolve \todo{cite msolve (Berthomieu--Eder--Safey El Din, ISSAC 2021); check the reference and the version 0.6.5.}, which uses multi-modular methods. Its root counts are exact. It agrees with the first program on all $9\,094$ families. Since msolve gives no certificates, this is an independent check of the computation and not a second proof.
+% Second implementation: verify/audit_fast_flat.py (EXACT_B1 Section 5a; Fraction elimination with c Y sigma = 1,
+% Leibniz determinant, msolve 0.6.5): FAST FLAT AUDIT PASS 9094 (flat 8 244 empty, 815 clear; slices 2 empty,
+% 33 clear), 249 s wall on 4 cores; rows results/audit_fast_flat.jsonl (all agree = true), log
+% results/replay_check/audit_fast_flat.log. Gate verify/verify_audit_fast_flat.py (G9): all of stratum 1, the first
+% 40 families of strata 2, 3, 5, 11, set 200 (two clears; zeta's polynomial vanishes at the covolume D*, checked
+% modulo z^3 - 6z + 3); FAST FLAT AUDIT GATE PASS, 11 s on 23 Dec 2026.
+
+\begin{proposition}\label{prop:G-rankone}
+Let $(S, \sigma)$ be one of the $9\,094$ kept families of Lemma \textup{\ref{lem:G-comp}}. Then no matrix $Y \in \Delta_\sigma$ that is a local minimum of $|\det|$ on $A_\sigma$ satisfies $2/3 \le |\det Y|/p \le 808221/10^6$. For the $9\,059$ families of parts \textup{(1)} and \textup{(2)} of Lemma \textup{\ref{lem:G-comp}}, this holds even for every local minimum $Y \in A_\sigma$ of $|\det|$ on $A_\sigma$.
+\end{proposition}
+
+\begin{proof}
+A matrix $Y$ with $|\det Y|/p \ge 2/3$ satisfies $\det Y \ne 0$. For the families of parts (1) and (2) of Lemma \ref{lem:G-comp}, the claim follows from Lemma \ref{lem:G-ideal}, and for those of part (3), from Lemma \ref{lem:G-slice}.
+\end{proof}
+
+By Proposition \ref{prop:G-rankone}, part (1) of Theorem \ref{thm:G-closing} holds for the families counted in the column of Section \ref{sec:G-rankone} of Table \ref{tab:G-counts}.
+
+%% FRAGMENT G2: \subsection{Cubic certificates}, \subsection{The equality cell}, \subsection{Proof of Theorem main}.
+%% Label prefix G (lem:G-cubic-..., lem:G-eq-..., prop:G-cubic). Sources: docs/POLAR.md Sections 1-6,
+%% docs/FINAL_CELLS.md Sections 1-2, docs/REVIEW_TIER1.md (E1, reviewer 4), docs/REVIEW_FINAL_CELLS.md.
+%% Code: verify/verify_polar.py, verify/verify_final_cells.py, verify/audit_polar.py, src/cp4/polar.py.
+
+\subsection{Cubic certificates}\label{sec:G-cubic}
+
+Let $\mathcal{C}$ be the set of the kept families that are not closed in Section \ref{sec:G-rankone} and differ from $(S_\zeta, \sigma_\zeta)$. It consists of $1\,146$, $30$, $678$ and $131$ families of the strata $2$, $3$, $5$ and $11$, i.e., of $1\,985$ families. In this subsection we will exclude them by inequalities of degree three that hold at a local minimum. We will write them in convex coordinates on the closed cell, so that a single test of the signs of finitely many coefficients covers the whole cell, its boundary included.
+
+Throughout, $(S, \sigma)$ is a kept family of a stratum $s$ of index $p$, and $f(Y) = \det Y$. We write $L_\sigma$ for the linear space of the matrices $H$ with $\sigma_c \cdot (cH) = 0$ for every $c \in S$, so that $A_\sigma = Y + L_\sigma$ for every $Y \in A_\sigma$. Since $e_1, \dots, e_4 \in S$, the rows of every matrix in $\Delta_\sigma$ have norm $2$, and so the closed cell $\Delta_\sigma$ is a polytope, i.e., the convex hull of its finitely many vertices \todo{cite, e.g., Ziegler, Lectures on Polytopes, Theorem 1.1; check}. For matrices $W$ and $H$, we write $Df(W)[H]$ and $D^2 f(W)[H, H]$ for the first and the second derivative of $t \mapsto f(W + tH)$ at $t = 0$, as in Section \ref{sec:zeta}. They are homogeneous polynomials of degree three and two in the entries of $W$.
+
+\begin{lemma}\label{lem:G-cubic-local}
+Let $Y \in A_\sigma$ be a local minimum of $|\det|$ on $A_\sigma$ with $\det Y \ne 0$, and let $\eta \in \{\pm 1\}$ be the sign of $\det Y$. Then
+\[
+  Df(Y)[H] = 0, \qquad \eta \, D^2 f(Y)[H, H] \ge 0 \qquad \text{and} \qquad \eta \, Df(Y)[V] = 4 |\det Y|
+\]
+for all $H \in L_\sigma$ and $V \in A_\sigma$.
+\end{lemma}
+
+\begin{proof}
+Near $Y$, the function $|\det|$ equals $\eta f$. So for every $H \in L_\sigma$, the polynomial $t \mapsto \eta f(Y + tH)$ has a local minimum at $t = 0$, which gives the first two claims. Since $f$ is homogeneous of degree $4$, we have $Df(Y)[Y] = 4 f(Y)$, and since $V - Y \in L_\sigma$, we get $\eta \, Df(Y)[V] = \eta \, Df(Y)[Y] = 4 |\det Y|$.
+\end{proof}
+
+By the last claim, at a local minimum the window condition $2/3 \le |\det Y|/p \le 808221/10^6$ becomes a condition on the cubic expression $\eta \, Df(Y)[V]$ for a fixed $V \in A_\sigma$, in place of the quartic $|\det Y|$. We will combine it with the first two claims in convex coordinates.
+
+Let $\mathcal{P} \subset A_\sigma$ be the convex hull of a list of matrices $V_1, \dots, V_n$, written as $V_i = X_i / h_i$ with $h_i > 0$. For $b \in \R^n$ we put
+\[
+  W(b) = \sum_{i=1}^n b_i X_i \qquad \text{and} \qquad m(b) = \sum_{i=1}^n b_i h_i.
+\]
+For $\eta \in \{\pm 1\}$, $H \in L_\sigma$ and $a \in \R^n$, we define the homogeneous cubic polynomials
+\begin{gather*}
+  \delta(b) = \eta \, Df(W(b))[X_1], \qquad \mu(b) = 4p \, h_1 \, m(b)^3, \qquad \varphi_H(b) = Df(W(b))[H], \\
+  \kappa_H(b) = -\eta \, m(b) \, D^2 f(W(b))[H, H] \qquad \text{and} \qquad \theta_a(b) = -m(b) \Bigl( \sum_{i=1}^n a_i h_i b_i \Bigr)^2
+\end{gather*}
+in $b_1, \dots, b_n$. An \emph{$\eta$-certificate} for the list $V_1, \dots, V_n$ consists of finitely many matrices $H_j, H'_j \in L_\sigma$, vectors $a_j \in \R^n$, real numbers $\alpha_j$ and nonnegative numbers $\beta_1$, $\beta_2$, $\gamma_j$, $\varepsilon_j$ such that every coefficient of the cubic polynomial
+\begin{equation}\label{eq:G-cubic-F}
+  F = \sum_j \alpha_j \varphi_{H_j} + \beta_1 \bigl( 10^6 \delta - 808221 \mu \bigr) + \beta_2 (2\mu - 3\delta) + \sum_j \gamma_j \kappa_{H'_j} + \sum_j \varepsilon_j \theta_{a_j}
+\end{equation}
+is positive. The polynomials $\theta_a$ are nonpositive for all $b$ with $m(b) \ge 0$, and so they carry no information on $Y$. They are useful since their mixed coefficients can be negative.
+
+\begin{lemma}\label{lem:G-cubic-cert}
+Let $\mathcal{P} \subset A_\sigma$ be the convex hull of $V_1, \dots, V_n$, let $\eta \in \{\pm 1\}$, and assume that the list $V_1, \dots, V_n$ has an $\eta$-certificate. Then no $Y \in \mathcal{P}$ that is a local minimum of $|\det|$ on $A_\sigma$ with $\eta \det Y > 0$ satisfies
+\[
+  \frac23 \le \frac{|\det Y|}{p} \le \frac{808221}{10^6}.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume that $Y$ is such a matrix, and write $Y = \sum_i \lambda_i V_i$ with $\lambda_i \ge 0$ and $\sum_i \lambda_i = 1$. Put $b_i = \lambda_i / h_i$. Then $b \ne 0$, $b_i \ge 0$ for every $i$, $W(b) = Y$ and $m(b) = 1$. Since $Y$ and $V_1$ lie in $A_\sigma$, Lemma \ref{lem:G-cubic-local} gives
+\[
+  \varphi_H(b) = 0, \qquad \kappa_H(b) \le 0, \qquad \delta(b) = \eta \, h_1 \, Df(Y)[V_1] = 4 h_1 |\det Y| \qquad \text{and} \qquad \mu(b) = 4p \, h_1
+\]
+for every $H \in L_\sigma$, and $\theta_a(b) \le 0$ for every $a$. The window condition gives
+\begin{gather*}
+  10^6 \delta(b) - 808221 \mu(b) = 4h_1 \bigl( 10^6 |\det Y| - 808221 p \bigr) \le 0, \\
+  2\mu(b) - 3\delta(b) = 4h_1 \bigl( 2p - 3|\det Y| \bigr) \le 0.
+\end{gather*}
+Hence $F(b) \le 0$. On the other hand, $F(b)$ is a combination of the monomials $b_i b_j b_k$ with positive coefficients. All these monomials are nonnegative, and $b_i^3 > 0$ for an index $i$ with $b_i > 0$. So $F(b) > 0$, a contradiction.
+\end{proof}
+
+The lemma uses the second-order condition of Lemma \ref{lem:G-cubic-local}, so it excludes only local minima, and not all critical points of $\det$ on $A_\sigma$. This is all that Theorem \ref{thm:G-closing} needs. When the whole cell has no certificate, we will cover it by smaller polytopes, in two ways.
+
+\begin{lemma}\label{lem:G-cubic-split}
+Let $\mathcal{P} \subset A_\sigma$ be the convex hull of $V_1, \dots, V_n$.
+\begin{enumerate}
+  \item Let $i \ne j$, and let $\mathcal{P}_i$ and $\mathcal{P}_j$ be the convex hulls of the lists obtained from $V_1, \dots, V_n$ by replacing $V_i$, respectively $V_j$, by $(V_i + V_j)/2$. Then $\mathcal{P} = \mathcal{P}_i \cup \mathcal{P}_j$.
+  \item Let $v \in \mathcal{D}_S$, and let $Y \in \Delta_\sigma$ satisfy $\|vY\| > 2$. Then there is $\tau \in \{\pm 1\}^4$ such that $\tau \cdot (vV) > 2$ for some vertex $V$ of $\Delta_\sigma$ and such that $Y$ lies in the polytope $\{ Y' \in \Delta_\sigma \mid \tau \cdot (vY') \ge 2 \}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The midpoint $(V_i + V_j)/2$ lies in $\mathcal{P}$, so $\mathcal{P}_i, \mathcal{P}_j \subset \mathcal{P}$. Conversely, let $Y = \sum_k \lambda_k V_k$ be a convex combination. If $\lambda_i \le \lambda_j$, then
+\[
+  \lambda_i V_i + \lambda_j V_j = 2\lambda_i \, \frac{V_i + V_j}{2} + (\lambda_j - \lambda_i) V_j,
+\]
+and so $Y \in \mathcal{P}_i$. If $\lambda_i > \lambda_j$, then $Y \in \mathcal{P}_j$ in the same way.
+
+(2) Let $\tau$ be a supporting sign vector of $vY$, so that $\tau \cdot (vY) = \|vY\| > 2$. The function $Y' \mapsto \tau \cdot (vY')$ is affine. If it were at most $2$ at every vertex of $\Delta_\sigma$, it would be at most $2$ on $\Delta_\sigma$, which is the convex hull of its vertices.
+\end{proof}
+
+Recall from Section \ref{sec:F-cover} that $\mathcal{D}_S$ is the set of the vectors $c + \varepsilon c'$ with $c \ne c'$ in $S$ and $\varepsilon \in \{\pm 1\}$ that lie neither in $S \cup -S$ nor in $\{0\}$. We can now state the finite claim.
+
+\begin{lemma}\label{lem:G-cubic-comp}
+Let $(S, \sigma) \in \mathcal{C}$. Then $\Delta_\sigma$ is not empty, and its vertices $V_1, \dots, V_n$ are rational matrices, listed by the computation described in the proof. For each $\eta \in \{\pm 1\}$, one of the following holds.
+\begin{enumerate}
+  \item[(i)] The list $V_1, \dots, V_n$ has an $\eta$-certificate.
+  \item[(ii)] There are $i \ne j$ such that both lists of Lemma \textup{\ref{lem:G-cubic-split}(1)} have $\eta$-certificates.
+  \item[(iii)] There is $v \in \mathcal{D}_S$ such that for every $\tau \in \{\pm 1\}^4$ with $\tau \cdot (vV_k) > 2$ for some $k$, the list of the vertices of the polytope $\{ Y \in \Delta_\sigma \mid \tau \cdot (vY) \ge 2 \}$ has an $\eta$-certificate.
+\end{enumerate}
+Case \textup{(i)} holds for both signs in $1\,908$ families. In each of the remaining $77$ families, \textup{(i)} holds for one sign, and for the other sign \textup{(ii)} holds in $6$ families and \textup{(iii)} in $71$ families.
+\end{lemma}
+
+\begin{proof}
+This is a finite computation in exact rational arithmetic, and we now describe what the program checks. It solves the equations of $A_\sigma$, which have integer coefficients after multiplication by $p$, and it computes a particular solution and a basis $L_1, \dots, L_d$ of $L_\sigma$. In the coordinates $(a, u) \in \R^{1 + d}$ of the matrices $a X_0 + \sum_k u_k L_k$, where $X_0 \in A_\sigma$ is the particular solution, the inequalities $\sigma_{c,j} (cY)_j \ge 0$ that define $\Delta_\sigma$ become homogeneous and cut out a polyhedral cone $K$. The program computes the extreme rays of $K$ by the double description method \todo{cite Motzkin--Raiffa--Thompson--Thrall, The double description method (1953), and Fukuda--Prodon (1996); check}. Starting from an invertible set of rows, which shows that $K$ contains no line, it intersects with the remaining halfspaces one at a time. It checks that every extreme ray has $a > 0$. Then $K$ is generated by these rays, $\Delta_\sigma$ is bounded and not empty, and its vertices are the points $X_0 + \sum_k (u_k / a) L_k$ of the rays.
+
+For a certificate, the program writes $V_i = X_i / h_i$ with integer matrices $X_i$ and positive integers $h_i$, and it reads the matrices $H_j, H'_j$ as integer combinations of $L_1, \dots, L_d$. All weights are integers, and the program checks the signs of $\beta_1$, $\beta_2$, $\gamma_j$ and $\varepsilon_j$. It computes the coefficients of the polynomial \eqref{eq:G-cubic-F} in integer arithmetic, through the polarisation of the determinant into mixed cofactors, and it checks that all of them are positive. Both signs $\eta$ are required. In case (ii), it forms the two lists from the indices $i$ and $j$. In case (iii), it checks that $v$ is a sum $c + \varepsilon c'$ as above, determines the vectors $\tau$ with $\tau \cdot (vV_k) > 2$ for some $k$, computes the vertices of each polytope $\{ Y \in \Delta_\sigma \mid \tau \cdot (vY) \ge 2 \}$ by the same method, and checks the certificates on them for the sign that (i) does not cover. The tangent space is the same $L_\sigma$ in all cases.
+
+The proof uses only these checks. The weights and the matrices $H'_j$ and vectors $a_j$ were proposed by linear programs and eigenvectors in floating-point arithmetic, and the vectors $v$ by a numerical approximation of a critical point. None of this enters the checks. We have checked the computation by a second program, written independently of the first. It verifies that the proposed vertices satisfy the equations of $A_\sigma$, that $L_1, \dots, L_d$ is a basis of $L_\sigma$, recomputes the extreme rays of $K$ with its own test for adjacent rays, which is based on the rank of the common tight inequalities, and compares the two sets of vertices. It computes the coefficients of $F$ from third differences instead of cofactors. For $i \le j \le k$, the number
+\[
+  F(e_i + e_j + e_k) - F(e_i + e_j) - F(e_i + e_k) - F(e_j + e_k) + F(e_i) + F(e_j) + F(e_k)
+\]
+is the coefficient of $b_i b_j b_k$ in $F$ times the product of the factorials of the multiplicities of $i$, $j$, $k$, and the program evaluates $F$ at these vectors from determinants alone. Both programs accept all $1\,985$ families.
+\end{proof}
+% Computation: verify/verify_polar.py (stratum 2, sets 0, 1, 21: 767 families, results/polar_2.jsonl; with --extended
+% the other 379 families of stratum 2 and the 678 of stratum 5, results/polar_2_5.jsonl) and
+% verify/verify_final_cells.py (strata 3 and 11: 161 families, results/polar_3_11.jsonl); the family list is
+% results/exact_budget.json ('remaining'). Library src/cp4/polar.py: cell() (double description, rays()), forms()
+% (mixed cofactors), verify(). Records per family: one certificate per sign (-1, +1); a split stores i, j and two
+% certificates; a missing pair stores v (numerators pv) and one certificate per needed tau for the uncovered sign.
+% Units: the programs use Y/(2p) and numerators pc, so the equations read (pc)(Y/(2p)) sigma^T = 1, and the window
+% columns are 10^6 eta D - 808221 Q and 2Q - 3 eta D with D = 6 * 16 p^3 Df(W)[X_1] and Q = 24 h_1 m^3. These are
+% positive multiples (6/p) of the polynomials of (G-cubic-F) in paper units, since det Lambda = 16 p^3 |det(Y/(2p))|.
+% The tangent part is 6 Df(W)[L_k], the curvature cut 6 m D^2 f, the square cut 3 m (sum a_i h_i b_i)^2; the gate
+% controls() checks all three against exact quartic finite differences and the factor 16 p^3 for p = 2, 3, 4.
+% Counts (23 Dec 2026): stratum 2: 1 081 direct, 4 split, 61 pair; stratum 3: 25 direct, 2 split, 3 pair;
+% stratum 5: 672 direct, 6 pair; stratum 11: 130 direct, 1 pair. Cuts used: 382 curvature, 353 square.
+% Runs: verify_polar.py 7 s (POLAR PASS), --extended 14 s, --full 32 s, --extended --full 127 s (these also replay
+% the earlier exclusions of Section G-rankone on the same sets); verify_final_cells.py 9 s, --full 15 s (FINAL CELLS PASS).
+% Second check: verify/audit_polar.py (POLAR Section 6), all 1 985 families and the equality polytope, POLAR AUDIT PASS,
+% 39 s on 23 Dec 2026. The referee of REVIEW_FINAL_CELLS compared the vertex sets with cdd and rebuilt five
+% certificates independently.
+
+\begin{proposition}\label{prop:G-cubic}
+Let $(S, \sigma) \in \mathcal{C}$, and let $Y \in \Delta_\sigma$ be a local minimum of $|\det|$ on $A_\sigma$ such that $\|vY\| > 2$ for every $v \in \mathcal{D}_S$. Then
+\[
+  \frac{|\det Y|}{p} < \frac23 \qquad \text{or} \qquad \frac{|\det Y|}{p} > \frac{808221}{10^6}.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume that $2/3 \le |\det Y|/p \le 808221/10^6$. Then $\det Y \ne 0$, and we let $\eta$ be its sign. In case (i) of Lemma \ref{lem:G-cubic-comp} for $\eta$, Lemma \ref{lem:G-cubic-cert} with $\mathcal{P} = \Delta_\sigma$ gives a contradiction. In case (ii), $Y$ lies in one of the two polytopes of Lemma \ref{lem:G-cubic-split}(1), both are contained in $A_\sigma$, and Lemma \ref{lem:G-cubic-cert} applies to the one that contains $Y$. In case (iii), Lemma \ref{lem:G-cubic-split}(2) shows that $Y$ lies in one of the polytopes $\{ Y' \in \Delta_\sigma \mid \tau \cdot (vY') \ge 2 \}$ of Lemma \ref{lem:G-cubic-comp}(iii), and Lemma \ref{lem:G-cubic-cert} applies to it.
+\end{proof}
+
+Only the $71$ families of case (iii) use the hypothesis on $\mathcal{D}_S$. For example, the only such family of stratum $11$ belongs to the set $S_\zeta \setminus \{c_0\}$ with $c_0 = (2, 3, -1, -1)/4 \in S_\zeta$, and its vector $v$ is $-c_0$. For this family, the hypothesis says that $c_0 Y$ is not a minimal vector of $\Gamma_{11} Y$.
+% The stratum-11 pair family is set 201, kept index 3 (results/polar_3_11.jsonl); S_201 = S_200 minus (2,3,-1,-1)/4,
+% and v = (-2,-3,1,1)/4 (numerators (-2,-3,1,1)), a sum c + c' of two elements of +-S_201 (REVIEW_FINAL_CELLS 2A).
+
+\begin{proof}[Proof of Theorem $\ref{thm:G-closing}$\textup{(1)}]
+The $11\,080$ kept families consist of the $9\,094$ families closed in Section \ref{sec:G-rankone}, the $1\,985$ families of $\mathcal{C}$ and the family $(S_\zeta, \sigma_\zeta)$. For the families of $\mathcal{C}$, the statement is Proposition \ref{prop:G-cubic}.
+\end{proof}
+
+\subsection{The equality cell}\label{sec:G-equality}
+
+In this subsection we will define the family $(S_\zeta, \sigma_\zeta)$ and prove Theorem \ref{thm:G-closing}(2). We will transport its affine space to the coordinates of Section \ref{sec:zeta}, where the identity \eqref{eq:detidentity} describes the determinant.
+
+Recall from Section \ref{sec:frames} that the maximal frames of $\Lambda_\zeta$ consist, up to order and signs, of the minimal vectors $qB(\zeta)$ with $q = 1211$, $1001$, $0011$ and $1010$, and that they lie in stratum $11$. Let
+\[
+  R = \begin{pmatrix} -1 & -2 & -1 & -1 \\ 1 & 0 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 1 & 0 \end{pmatrix}
+\]
+be the matrix with these rows, the first with the sign $-1$, and let $P_\zeta$ be the signed permutation matrix with $(x_1, x_2, x_3, x_4) P_\zeta = (x_4, -x_3, x_1, -x_2)$.
+
+\begin{lemma}\label{lem:G-eq-lattice}
+We have $\Gamma_{11} R = \Z^4$.
+\end{lemma}
+
+\begin{proof}
+By Table \ref{tab:strata}, $\Gamma_{11} = \Z^4 + \Z (2, 1, 1, 1)/4$. Since $R$ is an integer matrix and $(2, 1, 1, 1) R = (0, -4, 0, 0)$, we have $\Gamma_{11} R \subset \Z^4$. Both lattices have determinant $1$, since $\det \Gamma_{11} = 1/4$ and $|\det R| = 4$, and so they are equal.
+\end{proof}
+
+Let $S_\zeta$ be the set of the vectors $c \in \R^4$ whose first nonzero coordinate is positive and which satisfy $cR = \varepsilon q$ for some $\varepsilon \in \{\pm 1\}$ and some $q$ in Table \ref{tab:contacts}. For such $c$ we put $\sigma_{\zeta,c} = \varepsilon \, \sigma_q P_\zeta$, with $\sigma_q$ from Table \ref{tab:contacts}. By Lemma \ref{lem:G-eq-lattice}, $S_\zeta \subset \Gamma_{11}$, and $S_\zeta$ has $15$ elements, one for each row of the table. It contains $e_1, \dots, e_4$, since these vectors satisfy $e_i R = \pm q$ for the four vectors $q$ above.
+
+The pair $(S_\zeta, \sigma_\zeta)$ is the family of $\Lambda_\zeta$. Indeed, the rows of the matrix $Y_\zeta = R B(\zeta) P_\zeta$ are the minimal vectors $\pm qB(\zeta) P_\zeta$ of $\Lambda_\zeta P_\zeta$ above. So $Y_\zeta$ is a frame of $\Lambda_\zeta P_\zeta$ of index $|\det R| = 4$, which is maximal since $\Lambda_\zeta$ has index $4$, and its frame lattice is $\Lambda_\zeta P_\zeta Y_\zeta^{-1} = \Z^4 R^{-1} = \Gamma_{11}$. For $c \in \Gamma_{11}$, the vector $cY_\zeta = (cR) B(\zeta) P_\zeta$ is a minimal vector if and only if $cR = \pm q$ for some $q$ in the table, by Proposition \ref{prop:contacts}. So the set of $Y_\zeta$ in the sense of Section \ref{sec:E1-sets} is $S_\zeta$, and $\sigma_{\zeta,c}$ is the unique supporting sign vector of $cY_\zeta$, since $P_\zeta$ maps the supporting sign vector $\sigma_q$ of $qB(\zeta)$ to that of $qB(\zeta) P_\zeta$, and a change of sign of a vector changes the sign of its supporting sign vectors. In particular, $Y_\zeta \in \Delta_{\sigma_\zeta}$. A comparison with the lists of Sections \ref{sec:reductions} and \ref{sec:families} shows that $S_\zeta$ is the set of $\Lambda_\zeta$ in $\mathcal{K}_{11}$ of Lemma \ref{lem:E2-replay}, and that $\sigma_\zeta \in \mathcal{F}_{S_\zeta}$. Of the three kept families of $S_\zeta$, it is the one with $\dim A_\sigma = 3$.
+% Computation: S_zeta is set 200 of results/stageA_11.json and sigma_zeta is its kept mask number 2 (zero-based) in
+% results/exact_b1.jsonl, in the frame-first order of src/cp4/faces._frame_order; the identification, element by
+% element (c R = eps q and sigma_c = eps sigma_q P_zeta for all 15 elements), was checked with sympy on 23 Dec 2026.
+% verify/verify_final_cells.py treats the record (11, 200, 2) as the equality cell (EQUALITY).
+
+\begin{lemma}\label{lem:G-eq-coordinates}
+For a matrix $Y \in \R^{4 \times 4}$, put $N = 4 R^{-1} Y P_\zeta^{-1}$. Then:
+\begin{enumerate}
+  \item $\Gamma_{11} Y = \Z^4 (N/4) P_\zeta$ and $|\det Y|/4 = |\det N|/256$,
+  \item $Y \in A_{\sigma_\zeta}$ if and only if $N = M(z) + uU + vV$ for some $z, u, v \in \R$, and
+  \item if $Y \in \Delta_{\sigma_\zeta}$ and $N = M(z) + uU + vV$, then $|u| \le 2 - 3z$ and $|v| \le 4z - 2$, and so $1/2 \le z \le 2/3$.
+\end{enumerate}
+\end{lemma}
+
+Here $M(z)$, $U$ and $V$ are the matrices of Section \ref{sec:zeta}.
+
+\begin{proof}
+(1) We have $R^{-1} Y = (N/4) P_\zeta$ and $\Gamma_{11} = \Z^4 R^{-1}$ by Lemma \ref{lem:G-eq-lattice}, which gives the first claim. Since $|\det R| = 4$ and $|\det P_\zeta| = 1$, we get $|\det N| = 4^4 |\det Y| / 4 = 64 |\det Y|$.
+
+(2) Let $c \in S_\zeta$ with $cR = \varepsilon q$. Then
+\[
+  cY = (cR)(R^{-1} Y) = \varepsilon \, \frac{qN}{4} \, P_\zeta \qquad \text{and} \qquad \sigma_{\zeta,c} = \varepsilon \, \sigma_q P_\zeta.
+\]
+For $x, y \in \R^4$, the numbers $(xP_\zeta)_k (yP_\zeta)_k$ are the numbers $x_j y_j$ in some order. Hence $\sigma_{\zeta,c} \cdot (cY) = \sigma_q \cdot (qN)/4$, and the numbers $\sigma_{\zeta,c,k} (cY)_k$ are the numbers $\sigma_{q,j} (qN)_j / 4$ in some order. As $c$ runs through $S_\zeta$, the vector $q$ runs through Table \ref{tab:contacts}. So $Y \in A_{\sigma_\zeta}$ if and only if $\sigma_q \cdot (qN) = 8$ for every $q$ in the table, and $Y \in \Delta_{\sigma_\zeta}$ if and only if moreover $\sigma_{q,j} (qN)_j \ge 0$ for all $q$ and $j$.
+
+By the proof of Proposition \ref{prop:contacts}, $\sigma_q \cdot (qM(\zeta)) = 8$ for every $q$ in the table. So $Y \in A_{\sigma_\zeta}$ if and only if $N - M(\zeta)$ lies in the common kernel of the functionals $H \mapsto \sigma_q \cdot (qH)$. By Section \ref{sec:zeta}, this kernel is spanned by $M_1$, $U$ and $V$, where $M(z) = M_0 + zM_1$. Since $M(\zeta) + aM_1 = M(\zeta + a)$, this proves (2).
+
+(3) For $N = M(z) + uU + vV$, the second coordinates of $qN$ for $q = 0111$ and $q = 1110$ are $2 - 3z + u$ and $2 - 3z - u$, and the first coordinates of $qN$ for $q = 0011$ and $q = 1010$ are $2 - 4z - v$ and $2 - 4z + v$. By Table \ref{tab:contacts}, the corresponding signs $\sigma_{q,j}$ are $1$, $1$, $-1$ and $-1$. So the inequalities $\sigma_{q,j} (qN)_j \ge 0$ of (2) give
+\[
+  2 - 3z \pm u \ge 0 \qquad \text{and} \qquad 4z - 2 \pm v \ge 0. \qedhere
+\]
+\end{proof}
+
+The remaining $56$ inequalities $\sigma_{q,j} (qN)_j \ge 0$ hold at the four points $(z, u, v) = (1/2, \pm 1/2, 0)$ and $(2/3, 0, \pm 2/3)$, so the cell $\Delta_{\sigma_\zeta}$ corresponds exactly to the simplex with these vertices. It contains the point $(\zeta, 0, 0)$, which corresponds to $Y_\zeta$. We will not use this.
+% Computation: verify/verify_final_cells.py, equality() (gate; also in --full): the cell computed from the record
+% (11, 200, 2) has 4 vertices and a 3-dimensional tangent space, each vertex maps to M(z) + uU + vV with
+% z = -N_31/2, u = -2 - z - N_13, v = N_14 + 2 and 1/2 <= z <= 2/3, the residues of Gamma_11 times R lie in 4Z^4,
+% |det R| = 4, and the identity (detidentity) holds as a polynomial identity. The program works with Y/8 = Y/(2p),
+% so it forms N = 32 R^{-1} (Y/8) P^T. verify/audit_polar.py recomputes the vertices of the cell. An independent
+% sympy computation (brute-force vertex enumeration, the affine identity on all of A_sigma, and the 60 inequalities in
+% (z, u, v)) gave the same simplex on 23 Dec 2026.
+
+\begin{proof}[Proof of Theorem $\ref{thm:G-closing}$\textup{(2)}]
+Let $Y \in \Delta_{\sigma_\zeta}$, and let $N$ be as in Lemma \ref{lem:G-eq-coordinates}. By its parts (2) and (3), $N = M(z) + uU + vV$ with $1/2 \le z \le 2/3$. Since $(z - 1)^2 \ge 0$ and $z \le 2/3$, we have
+\[
+  16(z^2 - 2z + 2) \ge 16, \qquad 8(z^2 - 2z + 4) \ge 24 \qquad \text{and} \qquad 16 z^2 |uv| \le 8z^2 (u^2 + v^2) \le \frac{32}{9} (u^2 + v^2).
+\]
+By \eqref{eq:detidentity} and Theorem \ref{thm:family}, we get
+\[
+  -\det N \ge 256 \, d(z) + \Bigl( 16 - \frac{32}{9} \Bigr) u^2 + \Bigl( 24 - \frac{32}{9} \Bigr) v^2 \ge 256 \, \Dstar > 0.
+\]
+Now assume that $|\det Y|/4 \le \Dstar$. Then $|\det N| \le 256 \Dstar$ by Lemma \ref{lem:G-eq-coordinates}(1), so equality holds throughout. Hence $u = v = 0$ and $d(z) = \Dstar$, i.e., $z = \zeta$ by Theorem \ref{thm:family}. So $N = M(\zeta) = 4B(\zeta)$, and Lemma \ref{lem:G-eq-coordinates}(1) gives $\Gamma_{11} Y = \Z^4 B(\zeta) P_\zeta = \Lambda_\zeta P_\zeta$.
+\end{proof}
+
+The proof also shows that $|\det Y|/4 \ge \Dstar$ for every $Y \in \Delta_{\sigma_\zeta}$, with equality only for $Y = Y_\zeta$.
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{sec:G-proof}
+
+We can now prove the main theorem.
+
+\begin{proof}[Proof of Theorem $\ref{thm:main}$]
+By Theorem \ref{thm:family}, $\Lambda_\zeta$ is admissible and $\det \Lambda_\zeta = \Dstar$. For every signed permutation matrix $P$, the lattice $\Lambda_\zeta P$ is admissible as well, since $P$ preserves the norm, and $\det \Lambda_\zeta P = \Dstar$. So $\Dpack \le \Dstar$, and by the beginning of Section \ref{sec:exclusions} it suffices to show that the set $\mathcal{M}$ is empty.
+
+Assume that $\mathcal{M}$ is not empty, and let $\Lambda$ be a selected minimiser, with smallest stratum $s$ and index $p$. By Proposition \ref{prop:F-families}, there is a signed permutation matrix $Q$ such that $\Lambda Q$ has a maximal frame $X'$ with frame lattice $\Gamma_s$ and set $S \in \mathcal{K}_s$, and there is $\sigma \in \mathcal{F}_S$ such that $X' \in \Delta_\sigma$, $X'$ is a local minimum of $|\det|$ on $A_\sigma$, and $2/3 \le |\det X'|/p \le \Dstar$.
+
+Since $\Dstar < 808221/10^6$, as we saw at the beginning of this section, $|\det X'|/p$ lies in the window of Theorem \ref{thm:G-closing}.
+
+The minimal vectors of $\Lambda Q = \Gamma_s X'$ are the vectors $\pm cX'$ with $c \in S$. Every $v \in \mathcal{D}_S$ is a nonzero element of $\Gamma_s$ with $v \notin S \cup -S$, so $vX'$ is a nonzero vector of $\Lambda Q$ but not a minimal vector, and $\|vX'\| > 2$. By Theorem \ref{thm:G-closing}(1), $(S, \sigma) = (S_\zeta, \sigma_\zeta)$, and in particular $s = 11$. Theorem \ref{thm:G-closing}(2) then gives a signed permutation matrix $P$ with $\Lambda Q = \Gamma_{11} X' = \Lambda_\zeta P$. So $\Lambda = \Lambda_\zeta P Q^{-1}$, and $PQ^{-1}$ is a signed permutation matrix. This contradicts $\Lambda \in \mathcal{M}$.
+
+Hence $\mathcal{M}$ is empty. If $\Dpack < \Dstar$, then $\mathcal{M}$ would contain every minimiser, so $\Dpack = \Dstar$. Then every admissible lattice of determinant $\Dstar$ is a minimiser, and since it does not lie in $\mathcal{M}$, it has the form $\Lambda_\zeta P$ for a signed permutation matrix $P$, as we wanted to show.
+\end{proof}
 
 
 \appendix
