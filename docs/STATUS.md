@@ -2,7 +2,8 @@
 
 Date: 14 October 2026.  Tags: **[P]** proved (proof here or in `THEORY.md`, section given);
 **[P+C]** proved with an exact finite computation (script named, reproducible);
-**[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open.
+**[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open;
+**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`).
 
 Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not tagged [P]/[P+C]/[Cite] in a proof.
 
@@ -34,6 +35,12 @@ the per-index counts of data/strata.json.
 **[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
+
+**Lean milestone 1, 23 December 2026 [Lean]** (docs/LEAN.md, `lean/`, gate `verify/verify_lean.py`: LEAN PASS).
+Lean proves `theorem_Z_of_steps : Steps → TheoremZ`, a sorry-free reduction of Theorem Z to four named steps:
+§3 admissibility of Λ_ζ, Mahler, §2 spanning of minimal vectors, and §§4–8 (no selected minimiser).
+Proved in Lean: Minkowski `det Λ ≥ 2/3`, `det B(ζ) = −D*`, `D* < D⁺ < 81/100`, Lemma frame (1)–(4) incl. `p ≤ 24`,
+`2N < 49⁴`, Lemma B-facet, Lemma E1-parity. Standard axioms only.
 
 **Paper v1m simplifications, 23 December 2026 [P+C]** (paper/cp4-v1m.tex).
 - **Contact reduction without two_pairs, squares and norm** (`cp4.contact_reduction.PAPER_SKIP`, which also turns off

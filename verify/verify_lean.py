@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Gate for the Lean formalisation (docs/LEAN.md).
+
+1. The sources under lean/CrossPolytope contain no `sorry`, `admit`, `axiom` declaration or `native_decide`.
+2. `lake build` succeeds.
+3. `#print axioms` of the main theorems lists only Lean's standard axioms
+   (propext, Classical.choice, Quot.sound).
+
+Prints `LEAN PASS` on success. Not part of run_all.py: it needs the Lean toolchain and Mathlib (docs/LEAN.md).
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lean')
+LAKE = os.environ.get('LAKE', os.path.expanduser('~/.elan/bin/lake'))
+STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
+THEOREMS = [
+    'CrossPolytope.theorem_Z_of_steps',
+    'CrossPolytope.Dpack_bounds',
+    'CrossPolytope.two_thirds_le_det',
+    'CrossPolytope.det_Bζ',
+    'CrossPolytope.Dstar_lt_Dplus',
+    'CrossPolytope.frame_one_le',
+    'CrossPolytope.frame_minVec',
+    'CrossPolytope.index_le_24',
+    'CrossPolytope.maxFrame_coord',
+    'CrossPolytope.maxFrame_det_le',
+    'CrossPolytope.ncard_minVecs_le',
+    'CrossPolytope.facet',
+    'CrossPolytope.parity',
+]
+FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
+
+
+def strip_comments(src):
+    src = re.sub(r'/-.*?-/', '', src, flags=re.S)
+    return re.sub(r'--[^\n]*', '', src)
+
+
+def main():
+    srcdir = os.path.join(ROOT, 'CrossPolytope')
+    for name in sorted(os.listdir(srcdir)):
+        if name.endswith('.lean'):
+            with open(os.path.join(srcdir, name), encoding='utf-8') as f:
+                m = FORBIDDEN.search(strip_comments(f.read()))
+            if m:
+                sys.exit(f'LEAN FAIL: {name} contains {m.group(0).strip()!r}')
+    r = subprocess.run([LAKE, 'build'], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit('LEAN FAIL: lake build\n' + r.stdout[-3000:] + r.stderr[-3000:])
+    if 'sorry' in r.stdout + r.stderr:
+        sys.exit('LEAN FAIL: build output mentions sorry')
+    with tempfile.NamedTemporaryFile('w', suffix='.lean', dir=ROOT, delete=False) as f:
+        f.write('import CrossPolytope\n' + ''.join(f'#print axioms {t}\n' for t in THEOREMS))
+        tmp = f.name
+    try:
+        r = subprocess.run([LAKE, 'env', 'lean', tmp], cwd=ROOT, capture_output=True, text=True)
+    finally:
+        os.unlink(tmp)
+    out = r.stdout + r.stderr
+    if r.returncode != 0:
+        sys.exit('LEAN FAIL: #print axioms\n' + out[-3000:])
+    blocks = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out)
+    seen = {b[0] for b in blocks}
+    missing = [t for t in THEOREMS if t not in seen]
+    if missing:
+        sys.exit(f'LEAN FAIL: no axiom report for {missing}\n{out[-3000:]}')
+    for name, axs in blocks:
+        extra = {a.strip() for a in axs.replace('\n', ' ').split(',') if a.strip()} - STANDARD
+        if extra:
+            sys.exit(f'LEAN FAIL: {name} uses {sorted(extra)}')
+    print(f'LEAN PASS {len(THEOREMS)} theorems, standard axioms only')
+
+
+if __name__ == '__main__':
+    main()

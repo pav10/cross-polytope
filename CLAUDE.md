@@ -60,6 +60,7 @@ scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact check
 scripts/stratum8_bb/  Theorem 8 certificate checkers: run_cert.sh (~10 min; the gate verify_stratum8.py is the third)
 scripts/mas/          prototypes of the 18 Dec tracks (strategy_review/: the whole-strategy review, stratum 8 in frontA/verA/verB): rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
                       heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
+lean/                 Lean 4 + Mathlib formalisation (docs/LEAN.md): Steps -> TheoremZ, hand lemmas
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
@@ -73,6 +74,7 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
 ## Commands
 ```
 python3 verify/run_all.py              # all cheap gates, ~2 min; must print ALL PASS
+python3 verify/verify_lean.py          # Lean: lake build + no sorry/axiom + #print axioms (LEAN PASS; docs/LEAN.md)
 OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --timeout 7200   # certified B1 cover, ~1.5 h on 4 cores
                                        # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
 OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --paper-skip --new-only --jobs 4 --out results/exact_b1_v1m.jsonl

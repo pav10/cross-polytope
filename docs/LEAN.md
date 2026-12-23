@@ -1,0 +1,68 @@
+# LEAN.md — the Lean formalisation of Theorem Z
+
+Status: milestone 1 (23 Dec 2026). Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+
+## Trust model: hypotheses first
+Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
+of the structure `CrossPolytope.Steps` (`lean/CrossPolytope/Chain.lean`). It is a `Prop` with the paper reference
+and tag in its docstring, never an `axiom` and never a `sorry`. The theorem
+
+```lean
+theorem theorem_Z_of_steps (H : Steps) : TheoremZ
+```
+
+is proved with Lean's three standard axioms only. Fields are removed one at a time as their proofs are formalised.
+The large computations will eventually be checked by Lean programs (via `native_decide`, which adds the compiler
+to the trusted base; a later decision).
+
+## The statement (`lean/CrossPolytope/Statement.lean`; check it against paper Theorem 1.1)
+* `l1 x = ∑ |xᵢ|`; `lat B = ℤ⁴ B` (rows); `Admissible B :⇔ det B ≠ 0 ∧ ∀ q ∈ ℤ⁴ ∖ 0, ‖qB‖ ≥ 2`;
+  `Dpack = sInf {|det B| | B admissible}` (Basic.lean).
+* `ζ` = the unique root of `z³ − 6z + 3` in `(1/2, 2/3)`, `Dstar = (16 − 9ζ + 6ζ²)/16`, `Bz z` = paper (1.2)
+  (Zeta.lean). `IsSignedPerm P :⇔ P = (s_i δ_{σ(i) j})` with `s ∈ {±1}⁴`.
+* `TheoremZ`:
+  1. `∃ B, Admissible B ∧ |det B| = Dpack` (the minimum exists);
+  2. `Dpack = Dstar`;
+  3. `∀ P signed permutation, Admissible (Bz ζ * P) ∧ |det (Bz ζ * P)| = Dstar`;
+  4. `∀ B, Admissible B → |det B| = Dstar → ∃ P signed permutation, lat B = lat (Bz ζ * P)`.
+
+## Steps still assumed (fields of `Steps`)
+| field | paper | tag |
+|---|---|---|
+| `zeta_admissible : Admissible (Bz ζ)` | §3 (Lemma descent, the 1156 pairs of T) | [P+C] |
+| `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
+| `minimiser_frame` : a minimiser has a frame | §2, Prop perfection (minimal vectors of a local min span) | [P] |
+| `no_selected : ∀ B, ¬ Selected B` | §§4–8: Thm exclusions, Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
+
+`InM B` (the set 𝓜 of §5) and `Selected B` (N maximal in 𝓜) are defined in Chain.lean. `no_selected` will be
+split into its sections as their data (strata, sets 𝓚_s, families) are brought into Lean.
+
+## Proved in Lean [Lean]
+| Lean theorem | paper |
+|---|---|
+| `theorem_Z_of_steps` | the glue: §5 selection (N bounded on 𝓜, a selected minimiser exists), §8 conclusion |
+| `two_thirds_le_det`, `Dpack_bounds` | §2 Minkowski bound `det Λ ≥ 2/3`; `2/3 ≤ D_pack ≤ D* < 81/100` |
+| `det_Bζ`, `abs_det_Bζ` | §1: `det B(ζ) = −D*` (det B(z) = z⁴/16 − 3z²/4 + 3z/4 − 1, reduced by the cubic) |
+| `ζ_bounds`, `Dstar_lt_Dplus` | `523976·10⁻⁶ < ζ < 131/250`; eq:Dplus `D* < D⁺ < 81/100` |
+| `frame_one_le`, `frame_minVec` | Lemma frame (1) |
+| `index_le_24` | Lemma frame (2), `p ≤ 24` |
+| `maxFrame_coord`, `maxFrame_det_le` | Lemma frame (3), (4) |
+| `minVecs_finite`, `exists_maxFrame`, `ncard_minVecs_le` | §5: finitely many minimal vectors, maximal frames exist, `2N < 49⁴` |
+| `abs_det_eq_of_lat_eq`, `IsSignedPerm.admissible` | bases of one lattice; signed permutations preserve admissibility and det |
+| `facet` | Lemma B-facet (§5.3) |
+| `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
+
+## Build
+```
+cd lean && lake exe cache get && lake build     # fresh checkout: downloads Mathlib's cache (~5 GB)
+python3 verify/verify_lean.py                   # LEAN PASS: build, no sorry/axiom/native_decide, #print axioms
+```
+In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathlib checkout in the scratchpad, so
+`lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
+
+## Next milestones
+1. §3: `zeta_admissible` (Lemma descent; the 1156 inequalities by `norm_num`/`decide` on ℚ(ζ)).
+2. §2: `minimiser_frame` (perfection).
+3. The 39 strata (Theorem strata) by a decidable enumeration; §5 hand exclusions.
+4. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
+5. Mahler's selection theorem (or keep it as [Cite]).

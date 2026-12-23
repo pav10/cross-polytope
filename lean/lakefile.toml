@@ -1,0 +1,15 @@
+name = "CrossPolytope"
+version = "0.1.0"
+defaultTargets = ["CrossPolytope"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0388df2cc3f6166b1b91d4bbbeb6c975f608e860"
+
+[[lean_lib]]
+name = "CrossPolytope"
