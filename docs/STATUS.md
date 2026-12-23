@@ -160,6 +160,14 @@ RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniquenes
 This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
 At that stage 29 of 39 were excluded. PAIR_BOUNDS above subsequently removed 9 and 10.
 
+**Shorter proof of the stratum-0 exclusion, 23 December 2026 [P]** (paper v1k §5.1, Prop A-eleven and Thm
+indexone). An N-maximal minimiser has N ≥ 11: if N = 10, two of the ten supporting sign vectors agree up to sign
+(only eight pairs ±σ exist), and the rank-one matrix K = σᵀ(x − y) lies in E with det(I + tK) = 1. The shear
+lemma (Lemma E2-shear) then gives a minimiser with at most 9 pairs, against perfection. An index-one lattice has
+N ≤ 10 (Lemma A-config, Heller's bound). So the cut-metric argument, the Z count of the selection, Lemmas
+A-face/A-strict/A-cuts/A-rankone and Remark A-sharp leave the paper; the selection is "N maximal". The old proof
+and its gates (`verify_stratum0.py`, `verify_index_one.py`) stay valid; the paper no longer needs them.
+
 **Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
 scripts in `scripts/mas/strategy_review/`).
 * **Stratum 8 excluded [P+C]** (recorded 19 Dec 2026: `docs/STRATUM8.md`, gate G9 `verify/verify_stratum8.py`,

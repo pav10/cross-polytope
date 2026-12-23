@@ -29,7 +29,7 @@ computation alone.
 | 6h | Strata 9, 10 (D > 81/100) | PAIR_BOUNDS §§1–2 (+ §3) | [P+C] | C++ + Rust, identical node counts |
 | 6i | Stratum 14 (D > 81/100) | STRATUM14_SIGNS §§1–3, §5 (+ §6) | [P+C] | C++ + Rust, identical node counts |
 | 6j | Stratum 17 (D > 9/10) | COMMON_FACET §§4, 7–8 | [P+C] | C++ + Rust; `--unlabelled` avoids the §7 proposition |
-| 6k | Stratum 0 (index one): no extremal minimiser | STRATUM0 §§1–4 (Thm 0), §6 (Thm 0′) | [P] / [P+C] | G9 `verify_stratum0.py`, `verify_index_one.py` |
+| 6k | Stratum 0 (index one): no extremal minimiser | paper v1k §5.1 (Prop A-eleven: N ≥ 11 by the shear lemma; Lemma A-config: N ≤ 10); earlier proof STRATUM0 §§1–4 | [P] / [P+C] | G9 `verify_index_one_config.py` (old proof: `verify_stratum0.py`, `verify_index_one.py`) |
 | 7 | First available frame stratum (canonical assignment); frame swaps | FRAME_SWAP §1 | [P] | `verify_frame_swap.py` |
 | 8 | Contact sets of the six open strata (1, 2, 3, 4, 5, 11) | EXACT_B1 §1 (exact Stage A; THEORY 6.1 tests) | [P+C] | C++ + Python, equal sets |
 | 9 | Contact reductions 26,605 → 291 | CONTACT_REDUCTION §§1–3, 5–9; PAIR_BOUNDS §4 | [P] / [P+C] | witnesses checked by `verify_contact_reduction.py` |
