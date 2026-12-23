@@ -173,12 +173,20 @@ def main():
     ap.add_argument('--only', type=int)
     ap.add_argument('--timeout', type=int, default=1800)
     ap.add_argument('--out', type=Path)
+    ap.add_argument('--archive', type=Path, default=ROOT / 'results/exact_b1.jsonl',
+                    help='archive to compare with; its (sid, index) pairs are the sets audited')
+    ap.add_argument('--paper-skip', action='store_true', help='read the sets of the paper reduction (PAPER_SKIP)')
     args = ap.parse_args()
     archive = {}
-    for line in (ROOT / 'results/exact_b1.jsonl').read_text().splitlines():
+    for line in args.archive.read_text().splitlines():
         r = json.loads(line)
         archive[r['sid'], r['index']] = r
-    tasks = [(sid, k, S) for sid, k, S in inputs(args.sid or OPEN) if args.only is None or k == args.only]
+    from cp4.contact_reduction import PAPER_SKIP
+    sets = inputs(args.sid or OPEN, PAPER_SKIP) if args.paper_skip else inputs(args.sid or OPEN)
+    tasks = [(sid, k, S) for sid, k, S in sets
+             if (args.only is None or k == args.only) and (sid, k) in archive]
+    if args.only is None and not args.sid and {(sid, k) for sid, k, _ in tasks} != set(archive):
+        sys.exit('B1 FILTER AUDIT FAILED: the archive does not match the reduced sets')
     with tempfile.TemporaryDirectory() as d:
         binary = Path(d) / 'exact_b1'
         build(binary)

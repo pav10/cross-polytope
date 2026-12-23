@@ -76,11 +76,13 @@ def square_obstruction(S, pair, p):
     return None
 
 
-def obstruction(S, pairs, p, *, global_search=False):
-    """Local obstructions and optional global selection at D < 81/100."""
-    if any(len(b) > 2 for b in pairs):
+def obstruction(S, pairs, p, *, global_search=False, skip=frozenset()):
+    """Local obstructions and optional global selection at D < 81/100.
+
+    skip: reasons not to use (PAPER_SKIP: the reductions the paper v1m no longer proves)."""
+    if any(len(b) > 2 for b in pairs) and 'triple' not in skip:
         return dict(reason='triple')
-    if len(pairs) > 1:
+    if len(pairs) > 1 and 'two_pairs' not in skip:
         return dict(reason='two_pairs')
     blocks = []
     for block, witness in forced_faces(S):
@@ -93,9 +95,9 @@ def obstruction(S, pairs, p, *, global_search=False):
     proof = rank_witness(blocks, len(S)-9)
     if proof is not None:
         return dict(reason='rank', witnesses=proof)
-    if pairs and p >= 5:
+    if pairs and p >= 5 and 'high_index' not in skip:
         return dict(reason='high_index', pair=tuple(pairs[0]))
-    if pairs and p == 4:
+    if pairs and p == 4 and 'pair_frame' not in skip:
         # PAIR_BOUNDS: every extension of the repeated pair has index 0 or 2.
         a, b = pairs[0]
         rows = np.array(S, dtype=np.int64)
@@ -105,7 +107,7 @@ def obstruction(S, pairs, p, *, global_search=False):
         if len(extensions):
             i, j = extensions[0]
             return dict(reason='pair_frame', basis=(a, b, S[i], S[j]))
-    if pairs:
+    if pairs and 'squares' not in skip:
         square = square_obstruction(S, pairs[0], p)
         if square:
             return square
@@ -214,7 +216,12 @@ def norm_certificate(S, candidates):
                 right=[(x, w) for x, w in zip(others, right) if w])
 
 
-def reduce_sets(st, sets, *, global_search=False):
+# Paper v1m: R1 (two pairs, triple), R4 (squares) and R8 (norm) are not used; pair_frame and high_index are
+# not in the paper. With this skip set the reduction uses only R2, R3, R5, R6, R7, R9.
+PAPER_SKIP = frozenset({'triple', 'two_pairs', 'high_index', 'pair_frame', 'squares', 'norm'})
+
+
+def reduce_sets(st, sets, *, global_search=False, skip=frozenset()):
     """Reduce complete sets, preserving original IDs and integer witnesses.
 
     Only use global_search for joint coverage across strata (§§7–8).
@@ -244,7 +251,7 @@ def reduce_sets(st, sets, *, global_search=False):
     for k, S in enumerate(sets):
         if k in removed:
             continue
-        proof = obstruction(S, parity_pairs(S, classes), p, global_search=global_search)
+        proof = obstruction(S, parity_pairs(S, classes), p, global_search=global_search, skip=skip)
         if proof:
             removed[k] = proof
             continue
@@ -270,7 +277,7 @@ def reduce_sets(st, sets, *, global_search=False):
                     break
     # Test one representative per group. A frame copy may now point to
     # a representative with its own independently checked norm certificate.
-    if p <= 4:
+    if p <= 4 and 'norm' not in skip:
         for k in kept:
             proof = norm_certificate(sets[k], classes)
             if proof:

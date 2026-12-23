@@ -75,6 +75,10 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
 python3 verify/run_all.py              # all cheap gates, ~2 min; must print ALL PASS
 OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --timeout 7200   # certified B1 cover, ~1.5 h on 4 cores
                                        # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
+OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --paper-skip --new-only --jobs 4 --out results/exact_b1_v1m.jsonl
+                                       # paper v1m: the 209 sets added by dropping two_pairs/squares/norm (~3 min); then
+                                       # --trace-check --archive results/exact_b1_v1m.jsonl (~12 min), audit_b1_filter.py
+                                       # --paper-skip --archive results/exact_b1_v1m.jsonl, verify/verify_polar_v1m.py (9 families)
 OPENBLAS_NUM_THREADS=1 python3 verify/audit_b1_filter.py --jobs 4   # independent check of the §4 filter (orbits,
                                        # eutaxy certificates, rank), ~25 min; EXACT_B1 §4a; gate verify_audit_b1_filter.py
 python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of strata 9, 10, 14, 17 (identical node

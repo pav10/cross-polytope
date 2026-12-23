@@ -155,7 +155,8 @@ def g9():
         assert tag in out, (script, out[-400:])
     assert 'POLAR PASS' in run(['verify/verify_polar.py', '--extended'])
     assert 'POLAR RANKONE PASS' in run(['verify/verify_polar_rankone.py', '--quick'])  # 364 of the 9 094, ~5 s
-    assert 'STRATUM17 PASS' in run(['verify/verify_stratum17.py', '--strong'])  # 9/10 bound of the paper, ~30 s
+    assert 'POLAR V1M PASS 9' in run(['verify/verify_polar_v1m.py'])  # the 9 families of the 209 v1m sets
+    assert 'STRATUM17 PASS' in run(['verify/verify_stratum17.py', '--unlabelled'])  # the paper's 81/100 search, ~30 s
     from cp4.strata import EXCLUDED, EXCLUDED_REALIZATIONS, OPEN_STRATA, EXCLUDED_EXTREMAL
     assert 'STRATUM14 SIGNS PASS' in run(['verify/verify_stratum14_signs.py', '--quick'])
     assert 'PAIR CONTROLS PASS' in run(['verify/verify_pair_bounds.py', '--quick'])

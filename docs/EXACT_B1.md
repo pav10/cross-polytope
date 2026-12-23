@@ -192,6 +192,12 @@ The gate `verify/verify_b1_trace.py` (G9, about 1.5 min) runs the check on 14 se
 So the B1 cover is checked independently of the C++ dual simplex, its overflow guards and its audit invariant.
 The proof still relies on the specification of §2, which is [P], and on the theorems it cites.
 
+**Supplement for paper v1m (23 Dec 2026).** The 209 sets that the reduction without two_pairs, squares and norm
+adds (`--paper-skip --new-only`, archive `results/exact_b1_v1m.jsonl`) pass the same trace check: 104,573,705
+certificates, 34 masks, 9 families (`results/b1_trace_check_v1m.jsonl`). Sets may now have up to 20 contacts. Row ids:
+bounds 0-16, facets 17 + 16 i + mask, extra rows from 1000 (before: 300, which overlapped the facets of the 18th
+contact; caught by the checker on set 11/2, whose masks did not change).
+
 ## 4. Symmetry and integer optimality check [P]
 
 After the search, act on the masks by signed row permutations preserving

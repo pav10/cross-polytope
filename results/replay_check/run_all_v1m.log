@@ -1,0 +1,20 @@
+[PASS] G0 audit checker (4s) three PASS lines (HNFs/test sets/counterexample+KKT)
+[PASS] G1 strata (12s) 39 strata / 1040; clean 6 / 54; file reproduced byte-for-byte
+[PASS] G2 zeta located (0s) zeta: stratum 11, p=4, 15 contacts
+[PASS] G3 Stage A p=1 (4s) p=1: 3 sets of size 10, 54726 nodes
+[PASS] G4 Stage A stratum 11 contains zeta (0s) zeta's S found among 1469 sets (complete run: True)
+[PASS] G5 Stage B2 zeta eliminant (3s) eliminant contains the zeta cubic; root 4*D* recovered
+[PASS] G6a Stage B1 zeta witness path (0s) zeta datum survives all prunes
+[PASS] G6f Stage B1 facet-only pass contains zeta (0s) 6 leaves, complete=True, zeta hit [2]
+[PASS] G6 Stage B1 zeta face datum (0s) 46 leaves, complete=None, zeta hit [20]
+[PASS] G6s supporting-facet B1 witness paths (zeta, D4 with zeros) (25s) zeta and D4 (28 zero coordinates) survive all prunes, with/without ball rows and pre-filter
+[PASS] G6S Stage B1 supporting-facet run on zeta S (0s) 15 leaves, complete=True, zeta hit [4, 6]
+[PASS] G5S Stage B2 on the G6S leaves (window clear except zeta) (0s) B2 on the complete G6S leaves of zeta's S: {'clear': 8, 'zeta': 2, 'eutaxy2': 5} - no critical value in [8/3, 4D*) except zeta's; one critical point over 4D* in each zeta leaf
+[PASS] G6Z stratum-wide B1 driver on zeta set (static order + eutaxy) (0s) stratum-wide driver: zeta's set 200 complete, zeta datum at leaves [4, 6]; 1 of 1469 sets complete
+[PASS] G8 covector pre-filter certified, zeta passes (5s) exact covector certificate; zeta datum passes the column filter
+[PASS] G9 structural stratum exclusions (421s) 33 structural exclusions, joint search inputs [1, 2, 3, 4, 5, 11]. Fast checks for 9, 10, 14, 15. Full replays use verify/verify_pair_bounds.py, verify/verify_stratum14_signs.py and scripts/stratum15_bb/run_cert.sh.
+[PASS] G10 Stage C known answers (zeta set 200) (10s) Stage C on zeta's set 200: leaves 4, 6 -> zeta (one admissible point at +-4D*, contacts S); perturbed frames rejected
+[PASS] G11 msolve B2 backend = sympy (zeta set 200) (22s) zeta's set 200: msolve eliminants = sympy's on 9 leaves; B2 verdicts {'clear': 7, 'zeta': 2} both ways (Arb root isolation)
+[PASS] G12 rank-one reduced B2 known answers (13s) reduced B2 (RANK_ONE Thm 4): zeta's set 200 has r = 0 (leaves 4, 6 keep 'zeta'); fixture of set 832: 4 flat-empty (exact [1]), (D-6)(27D-98), no window root
+[PASS] G7a merged-search zeta witness path (2s) zeta labels survive all merged-search prunes
+ALL PASS

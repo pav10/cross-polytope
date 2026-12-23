@@ -22,8 +22,11 @@ struct Row {
     return v;
   }
 };
-int n, p, C[16][4], sig[16];
-Row facet[16][16];
+int n, p, C[20][4], sig[20];
+// Row ids: bounds 0-16, facets 17 + 16 i + mask (i < n <= 20), extra rows from EXTRA on.
+const int EXTRA = 1000;
+static_assert(17 + 16 * 20 <= EXTRA, "row ids of facets and extra rows overlap");
+Row facet[20][16];
 I nodes, leaves, pivs, calls;
 // Optional trace (env B1_TRACE=path): one line per LP call and per pair-sum
 // test, in search order, with a Farkas certificate for every infeasible LP.
@@ -72,10 +75,10 @@ struct LP {
       if (id < 17) {
         b.a[id] = 1;
         b.b = 1;
-      } else if (id < 300)
+      } else if (id < EXTRA)
         b = facet[(id - 17) / 16][(id - 17) % 16];
       else
-        b = extra.at(id - 300);
+        b = extra.at(id - EXTRA);
       if (b.slack(a[17], d) || a[16][i] < 0)
         throw runtime_error("invalid basic solution or dual");
       for (int j = 0; j < 17; ++j) {
@@ -135,7 +138,7 @@ struct LP {
           test(facet[i][mask], 17 + 16 * i + mask);
       }
       for (int i = 0; i < int(extra.size()); i++)
-        test(extra[i], 300 + i);
+        test(extra[i], EXTRA + i);
       if (ind < 0) {
         if (tracef)
           fputs("F\n", tracef);
@@ -333,7 +336,7 @@ void rec(int depth, LP const &lp, int tie) {
 }
 int main() {
   ios::sync_with_stdio(false);
-  if (!(cin >> n >> p) || n < 4 || n > 16 || p < 1 || p > 4)
+  if (!(cin >> n >> p) || n < 4 || n > 20 || p < 1 || p > 4)
     return 2;
   for (int i = 0; i < n; i++) {
     for (int j = 0; j < 4; j++) {

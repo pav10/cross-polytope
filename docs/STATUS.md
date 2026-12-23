@@ -35,6 +35,30 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Paper v1m simplifications, 23 December 2026 [P+C]** (paper/cp4-v1m.tex).
+- **Contact reduction without two_pairs, squares and norm** (`cp4.contact_reduction.PAPER_SKIP`, which also turns off
+  triple, high_index and pair_frame): the six open strata keep 16/10/2/15/180/277 = **500 sets** (a superset of the
+  old 291; 209 new: stratum 1: 12, 4: 6, 5: 64, 11: 127). Gate: `verify_contact_reduction.py` (paper mode; local
+  counts 28/23/4/61/264/533 = 913 without shear/mean_shear). This deletes Lemmas E2-midpoint, E2-classes,
+  E2-squares and E2-norm from the paper.
+- **Exact B1 on the 209 new sets** (`scripts/exact_b1.py --paper-skip --new-only`, `results/exact_b1_v1m.jsonl`):
+  6 963 647 nodes, 111 548 738 LP calls, 34 masks, 686 CPU-s. Trace check (`--trace-check --archive
+  results/exact_b1_v1m.jsonl`): **B1 TRACE CHECK PASS 209 sets, 104 573 705 certificates**, 1 958 CPU-s. Filter audit
+  (`verify/audit_b1_filter.py --paper-skip --archive results/exact_b1_v1m.jsonl`): PASS 209 (15 classes, 6 eutaxy,
+  9 kept). The 9 new families (stratum 1 set 1; stratum 5 set 39, 8 families; dims 3-6) all have whole-cell cubic
+  certificates for both signs (`verify/verify_polar_v1m.py`, `results/polar_v1m.jsonl.gz`, both checkers; gate G9).
+  Totals for the paper: 500 sets, 353 602 masks, 11 089 kept families, 11 088 closed by cubic certificates.
+- **Bug fixed in `verify/exact_b1.cpp` / `verify/check_b1_trace.py`:** extra rows had ids from 300, which overlapped
+  the facet ids 17 + 16 i + mask once a set has 18 contacts (the size bound was also raised from 16 to 20). The trace
+  checker caught it on set 11/2 (I2 identity failed); extra rows now start at 1000. The old 291 sets have at most 16
+  contacts and are unaffected (same pivots: extra ids still sort after facets); the rerun of set 11/2 changed only
+  its pivot count.
+- **Stratum 17 at 81/100 only:** `verify/verify_stratum17.py --unlabelled` (46 567 839 nodes, 3 masks) is now the
+  gate; Lemma D2-17main (COMMON_FACET §7) and the 9/10 bound leave the paper. The Rust audit covers this mode.
+- Strata 28 and 31 now go through the facet-layer bound 5/6 (their generators have positive coordinates with sum
+  1); the coupled-residues subsection (BLOCK_COUPLING) leaves the paper. Corollary count (Miller's kissing number)
+  and Lemma E1-prim are dropped: N is bounded by Lemma frame(2),(3).
+
 **The 9 094 rank-one families also close by cubic certificates, 23 December 2026 [P+C]** (paper v1l §8;
 `verify/verify_polar_rankone.py`, data `results/polar_rankone.jsonl.gz`, 0.7 MB). Every one of them has a
 whole-cell η-certificate of POLAR for both signs (no split, no missing pair): `verify_polar.check` accepts all
