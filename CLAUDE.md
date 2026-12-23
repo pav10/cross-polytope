@@ -83,6 +83,8 @@ python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of s
 python3 scripts/flat_certificates.py --jobs 4 && python3 verify/check_flat_certificates.py --jobs 4
                                        # cofactor certificates of the 9,094 fast_flat exclusions (Singular producer,
                                        # ~4 min; exact checker ~7 min; EXACT_B1 §5b, [P+C]; gate verify_flat_certificates.py)
+python3 verify/verify_polar_rankone.py --audit --jobs 4   # cubic certificates of the 9 094 rank-one families (paper v1l
+                                       # §8; checker + audit_polar; gate: --quick)
 python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
                                        # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json

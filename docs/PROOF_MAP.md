@@ -36,7 +36,7 @@ computation alone.
 | 10 | Supporting-facet families; half-open cells; ball rows | STATUS Thm B.1, B.1′, Lemmas B.4–B.5; EXACT_B1 §2 | [P] | — |
 | 11 | B1 cover by an integer dual simplex | EXACT_B1 §§2–3 | [P+C] | 4.5·10⁸ Farkas certificates, independent replay |
 | 12 | Symmetry classes, eutaxy filter, dim ≤ 6 (353,568 → 11,080) | EXACT_B1 §4; STATUS Lemma B.6 | [P+C] | independent audit, integer certificates |
-| 13 | 9,094 families cleared by rank-one flats / window | EXACT_B1 §5; RANK_ONE Thm 4 | [P+C] | cofactor certificates, `check_flat_certificates.py` (EXACT_B1 §5b); msolve [Num] second check |
+| 13 | 9,094 families cleared by whole-cell cubic certificates (paper v1l §8); earlier proof: rank-one flats / window | POLAR; EXACT_B1 §5; RANK_ONE Thm 4 | [P+C] | `verify_polar_rankone.py` (+ `--audit`: audit_polar); earlier: cofactor certificates, `check_flat_certificates.py`, msolve [Num] |
 | 14 | 1,985 families cleared by cubic positivity | POLAR §§1–3, §5 | [P+C] | two checkers |
 | 15 | Equality cell (stratum 11, set 200): determinant identity | FINAL_CELLS §2; THEORY §3 (Thm 3.1, identity) | [P+C] | `verify_final_cells.py`, `audit_polar.py` |
 

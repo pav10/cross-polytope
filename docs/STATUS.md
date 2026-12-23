@@ -34,6 +34,15 @@ the per-index counts of data/strata.json.
 **[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
+
+**The 9 094 rank-one families also close by cubic certificates, 23 December 2026 [P+C]** (paper v1l §8;
+`verify/verify_polar_rankone.py`, data `results/polar_rankone.jsonl.gz`, 0.7 MB). Every one of them has a
+whole-cell η-certificate of POLAR for both signs (no split, no missing pair): `verify_polar.check` accepts all
+9 094 (kind `direct`), and the independent `audit_polar.audit` accepts all 9 094. Cuts: none 8 282, curvature
+only 743, square only 43, both 26. Cells have 1–40 vertices (median 8). Generation + check ≈ 280 CPU s. So the
+paper closes all 11 079 non-equality kept families by one method (11 002 direct for both signs, 6 split, 71
+pair) and no longer needs the rank-one/Gröbner route, Singular or msolve; those results stay valid as a second
+proof. Gate G9: `verify_polar_rankone.py --quick` (every 25th family + negative controls).
 **[Num]** They also have a second implementation (EXACT_B1 §5a). It uses an independent
 construction and msolve in place of sympy, and all 9,094 agree. The §4 filter (symmetry classes, eutaxy, rank: 353,568 masks → 11,080 families) is checked
 independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer eutaxy certificates, all 291 sets match.
