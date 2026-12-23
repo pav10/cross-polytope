@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 6b, 23 December 2026 [Lean]**: Proposition C-7-25 in Lean (lean/CrossPolytope/Window.lean,
+WindowGrid.lean, C725.lean); the field `prop_C7_25` leaves `Steps`. Lemma C-window's grid is checked by
+`decide +kernel` (about 3 min; the bound 5903/1600 is attained at (D, θ, δ) = (33, 31, 13)/40, so it is sharp on the
+grid). Lemma C-axis is now one lemma for strata 6, 7 and 25 (`axis_core`). Table 4 in Lean: 25 of the 33 strata.
+
 **Lean milestone 6b part 1, 23 December 2026 [Lean]**: Proposition B-layers (7 strata) in Lean
 (lean/CrossPolytope/Slice.lean, BLayers.lean); the field `prop_B_layers` leaves `Steps`. Lemma B-section is proved
 as the lower bound vol ≥ 20/3 by 20 kernel-checked unimodular simplices (`scripts/lean_layers_cert.py`, which also

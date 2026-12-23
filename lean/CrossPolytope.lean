@@ -23,4 +23,7 @@ import CrossPolytope.Axis
 import CrossPolytope.LayersData
 import CrossPolytope.Slice
 import CrossPolytope.BLayers
+import CrossPolytope.WindowGrid
+import CrossPolytope.Window
+import CrossPolytope.C725
 import CrossPolytope.Chain

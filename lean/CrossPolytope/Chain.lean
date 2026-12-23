@@ -5,6 +5,7 @@ import CrossPolytope.Local
 import CrossPolytope.StrataProof
 import CrossPolytope.Axis
 import CrossPolytope.BLayers
+import CrossPolytope.C725
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -41,8 +42,6 @@ structure Steps : Prop where
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition C-7-25 (§5.4) [P+C]. -/
-  prop_C7_25 : ∀ s ∈ ({7, 25} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D1-box (§5.5) [P+C]. -/
   prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D2-masses (§5.6) [P+C]. -/
@@ -79,7 +78,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
   · subst h
     obtain ⟨hB', X, hX, hs⟩ := hB
     linarith [prop_C6 hB' hX hs]
-  · exact H.prop_C7_25 s h B hB
+  · exact prop_C7_25 (by simpa using h) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
   · exact H.prop_D1_box s h B hB
   · exact H.prop_D2_masses s h B hB
   · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]

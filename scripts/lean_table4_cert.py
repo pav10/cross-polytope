@@ -66,13 +66,14 @@ def main():
             c = next(w for w in n1 if w[i] * w[j] > 0)
             d = next(w for w in n1 if w[i] * w[j] < 0)
             rows.append((s, i, j, c, d))
-    # stratum 6 (Proposition C-6): rows 2, 3, 4 (0-based 1, 2, 3) have pairwise disjoint supports
-    st = data[6]
-    n1 = norm_one(st["p"], [tuple(r) for r in st["residues"]])
-    for i, j in [(1, 2), (1, 3), (2, 3)]:
-        c = next(w for w in n1 if w[i] * w[j] > 0)
-        d = next(w for w in n1 if w[i] * w[j] < 0)
-        rows.append((6, i, j, c, d))
+    # strata 6, 7, 25 (Propositions C-6, C-7-25): rows 2, 3, 4 (0-based 1, 2, 3) have pairwise disjoint supports
+    for s in (6, 7, 25):
+        st = data[s]
+        n1 = norm_one(st["p"], [tuple(r) for r in st["residues"]])
+        for i, j in [(1, 2), (1, 3), (2, 3)]:
+            c = next(w for w in n1 if w[i] * w[j] > 0)
+            d = next(w for w in n1 if w[i] * w[j] < 0)
+            rows.append((s, i, j, c, d))
     rows.sort()
     vec = lambda w: "![" + ", ".join(map(str, w)) + "]"
     body = "\n".join(f"  | {s}, {i}, {j} => ({vec(c)}, {vec(d)})" for s, i, j, c, d in rows)
