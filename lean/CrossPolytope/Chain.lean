@@ -4,6 +4,7 @@ import CrossPolytope.ZetaAdm
 import CrossPolytope.Local
 import CrossPolytope.StrataProof
 import CrossPolytope.Axis
+import CrossPolytope.BLayers
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -46,9 +47,6 @@ structure Steps : Prop where
   prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D2-masses (§5.6) [P+C]. -/
   prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition B-layers (§5.3) [P]. -/
-  prop_B_layers : ∀ s ∈ ({12, 13, 16, 18, 19, 28, 31} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s →
-    5 / 6 ≤ |B.det|
   /-- Proposition C-30 (§5.4) [P+C]. -/
   prop_C30 : ∀ B : Mat, FrameIn B 30 → 37 / 45 ≤ |B.det|
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
@@ -84,7 +82,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
   · exact H.prop_C7_25 s h B hB
   · exact H.prop_D1_box s h B hB
   · exact H.prop_D2_masses s h B hB
-  · linarith [H.prop_B_layers s h B hB]
+  · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
   · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
     have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h
     push_cast at h2

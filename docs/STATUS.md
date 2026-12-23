@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 6b part 1, 23 December 2026 [Lean]**: Proposition B-layers (7 strata) in Lean
+(lean/CrossPolytope/Slice.lean, BLayers.lean); the field `prop_B_layers` leaves `Steps`. Lemma B-section is proved
+as the lower bound vol ≥ 20/3 by 20 kernel-checked unimodular simplices (`scripts/lean_layers_cert.py`, which also
+checks that their volumes add up to exactly 20/3), and Minkowski is applied in ℝ⁴ to a cylinder over the slice.
+
 **Lean milestone 6a, 23 December 2026 [Lean]**: Propositions B-forced (15 strata) and C-6 in Lean
 (lean/CrossPolytope/Exclusions.lean, Forced.lean, Axis.lean); the fields `prop_B_forced` and `prop_C6` leave
 `Steps`. Lemma B-graph by kernel-checked witnesses (generator `scripts/lean_table4_cert.py` recomputes the sign-graph

@@ -1,7 +1,7 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 6a (23 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced and
-C-6 of Table 4 (16 of the 33 excluded strata need no assumption); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 6b, part 1 (23 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions
+B-forced, C-6 and B-layers of Table 4 (23 of the 33 excluded strata need no assumption); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -32,7 +32,7 @@ to the trusted base; a later decision).
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
 | `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
-| `prop_C7_25`, `prop_D1_box`, `prop_D2_masses`, `prop_B_layers`, `prop_C30` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
+| `prop_C7_25`, `prop_D1_box`, `prop_D2_masses`, `prop_C30` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
 | `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
 
 `InM B` (the set 𝓜 of §5), `Selected B` (N maximal in 𝓜) and `FrameIn B s` are defined in Chain.lean;
@@ -68,6 +68,8 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `witOK_all` (Forced.lean, data Table4Data.lean) | Lemma B-graph: kernel-checked witnesses `c, d ∈ Γ_s` of norm 1 with `cᵢcⱼ > 0 > dᵢdⱼ` for every pair in different components (15 strata, 87 pairs; generator `scripts/lean_table4_cert.py`, which recomputes the components) |
 | `blocks_four`, `blocks_three`, `prop_B_forced` (Forced.lean) | Lemma B-blocks in the two shapes used (`|det X| = 16`, `|det X| ≥ 8`, via the Gram matrix and planar Minkowski) and Prop B-forced |
 | `c6_core`, `prop_C6` (Axis.lean) | Prop C-6. In place of the projection in Lemma C-axis, for each `q ∈ ℤ²` we choose `c = (q₀, q₁/2, u/2, w/2) ∈ Γ₆` with `cX` of norm ≤ 1 on the two axis columns (a covering lemma), so `‖(q₀, q₁/2)M‖ ≥ 1` and planar Minkowski gives `|det M| ≥ 1` |
+| `slice_cert`, `volume_slice` (Slice.lean, data LayersData.lean) | Lemma B-section as a lower bound: the slice `{y ∈ ℝ³ : ‖φ(y)‖ < 2}` contains 20 disjoint open unimodular simplices (kernel-checked: inverses, vertex norms 2, a separating form for each of the 190 pairs; generator `scripts/lean_layers_cert.py`, total exactly 10/3), and the open standard simplex has volume ≥ 1/6 (eight reflections cover the ℓ¹ ball of volume 4/3) |
+| `exists_lat_mem`, `B_layer`, `prop_B_layers` (BLayers.lean) | Minkowski for a general convex symmetric body; Prop B-layer by Minkowski on the cylinder `{|σ·x| < 2, ‖x − (σ·x/4)σ‖ < 2}` of volume ≥ 4 · 10/3 (in place of the paper's 3-dimensional Minkowski in `H`, same bound 5/6); Prop B-layers with kernel-checked `r/p ∈ Γ_s` and `H_s w = 𝟙` |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -81,8 +83,7 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. The rest of Table 4: 6b Prop B-layers (needs the volume 20/3 of the central slice in Lean) and Prop C-7-25
-   (C-axis case as in `c6_core`, Lemma C-window as a kernel grid); 6c Prop C-30; D1/D2 (box certificates) to be
-   decided.
+1. The rest of Table 4: 6b part 2, Prop C-7-25 (C-axis case as in `c6_core`, Lemma C-window as a kernel grid);
+   6c Prop C-30; D1/D2 (box certificates) to be decided.
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).

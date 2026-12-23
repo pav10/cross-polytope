@@ -57,6 +57,12 @@ THEOREMS = [
     'CrossPolytope.prop_B_forced',
     'CrossPolytope.c6_core',
     'CrossPolytope.prop_C6',
+    'CrossPolytope.slice_cert',
+    'CrossPolytope.volume_slice',
+    'CrossPolytope.exists_lat_mem',
+    'CrossPolytope.B_layer',
+    'CrossPolytope.layerOK_all',
+    'CrossPolytope.prop_B_layers',
     'CrossPolytope.parity',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)

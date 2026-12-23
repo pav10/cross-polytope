@@ -20,4 +20,7 @@ import CrossPolytope.Exclusions
 import CrossPolytope.Table4Data
 import CrossPolytope.Forced
 import CrossPolytope.Axis
+import CrossPolytope.LayersData
+import CrossPolytope.Slice
+import CrossPolytope.BLayers
 import CrossPolytope.Chain
