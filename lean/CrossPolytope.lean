@@ -11,4 +11,9 @@ import CrossPolytope.Local
 import CrossPolytope.Eutaxy
 import CrossPolytope.StrataData
 import CrossPolytope.Strata
+import CrossPolytope.HNF
+import CrossPolytope.StrataTable
+import CrossPolytope.StrataCert
+import CrossPolytope.StrataAll
+import CrossPolytope.StrataProof
 import CrossPolytope.Chain

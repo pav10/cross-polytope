@@ -36,6 +36,13 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 5b, 23 December 2026 [Lean]**: Theorem strata (§4) in Lean (lean/CrossPolytope/HNF.lean,
+StrataCert.lean, StrataCheck0–3.lean, StrataProof.lean), so the field `strata` leaves `Steps`. Column HNF existence;
+a kernel-checked certificate (`decide +kernel`, no `native_decide`) over all 201 677 HNFs of index ≤ 24: each is
+rejected by an explicit short point or matched to one of 1 040 table entries (stratum, signed permutation). Kernel
+time ≈ 530 s; negative control: an HNF with its table entry dropped is refuted by the kernel. Generator:
+`scripts/lean_strata_cert.py --cert` (replays every check in Python; counts per p as in the paper).
+
 **Lean milestone 5a, 23 December 2026 [Lean]**: the 39 strata of Table 3 in Lean (lean/CrossPolytope/Strata.lean; data
 from `scripts/lean_strata_cert.py`, transcription checked against data/strata.json). The step "no selected
 minimiser" is split into Theorem strata, Theorem indexone, the seven propositions of Table 4 and §§6–8
