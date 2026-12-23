@@ -2,7 +2,8 @@
 
 Date: 14 October 2026.  Tags: **[P]** proved (proof here or in `THEORY.md`, section given);
 **[P+C]** proved with an exact finite computation (script named, reproducible);
-**[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open.
+**[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open;
+**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`).
 
 Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not tagged [P]/[P+C]/[Cite] in a proof.
 
@@ -25,7 +26,76 @@ the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 (REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
 **[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
 independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
-**[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
+**[P+C]** Second checks of paper §§3–4 (23 Dec 2026, gate G9). `verify/verify_zeta_section.py` (6 s) re-checks the
+Λ_ζ computations of THEORY §2–3 in the paper's notation: its own enumeration of the Wolff set T (1,156 pairs, equal to
+the audit checker's list), the 2·1,156 inequalities, the contacts, KKT modulo the cubic, rank 13, the kernel and the
+determinant identity, with exact sign tests at ζ by Sturm counts on (5239/10000, 131/250]. `verify/verify_strata_generators.py`
+(83 s) classifies the strata by adding generators, independently of the HNF enumeration: 39 classes, 1,040 lattices,
+the per-index counts of data/strata.json.
+**[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
+q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
+(`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
+
+**Lean milestone 5a, 23 December 2026 [Lean]**: the 39 strata of Table 3 in Lean (lean/CrossPolytope/Strata.lean; data
+from `scripts/lean_strata_cert.py`, transcription checked against data/strata.json). The step "no selected
+minimiser" is split into Theorem strata, Theorem indexone, the seven propositions of Table 4 and §§6–8
+(`remaining`); Theorem exclusions is proved in Lean from them.
+
+**Lean milestone 4, 23 December 2026 [Lean]**: Theorem eutaxy in Lean (lean/CrossPolytope/Eutaxy.lean), so paper §2 is
+formalised in full. Includes a finite Farkas lemma (Carathéodory for cones, closed simplicial cones, Hahn–Banach),
+since Mathlib lacks closedness of finitely generated cones. The proof uses `tr(B⁻¹H)` in place of
+`det B·tr(B⁻¹H)`, which removes the paper's assumption `det B_* > 0`.
+
+**Lean milestone 3, 23 December 2026 [Lean]**: paper §2 in Lean (lean/CrossPolytope/Local.lean): local minima for the
+ℓ¹ operator norm, Lemma gap, Proposition perfection (E ∩ B·Sym₄ = {0}; proof by the spectral theorem and
+`1 + x < eˣ` instead of the second-order expansion), rank ≥ 10 and |S| ≥ 10, spanning, and frames of minimisers.
+`minimiser_frame` is removed from `Steps`; two steps remain: Mahler and §§4–8 (no selected minimiser).
+
+**Lean milestone 2, 23 December 2026 [Lean]**: `zeta_admissible : Admissible (Bz ζ)` is proved in Lean
+(lean/CrossPolytope/ZetaAdm.lean) and removed from `Steps`. Argument: if `‖qM(ζ)‖ < 8`, then
+`q·det M = (qM)·adj M` and bounds on `adj M(ζ)` give `|q₁|,|q₃|,|q₄| ≤ 1, |q₂| ≤ 2`; the 134 nonzero q of this box
+pass the sign certificate of Theorem family, checked by the kernel (`decide +kernel`; negative control with
+threshold 17 fails). Three steps remain: Mahler, §2 frames of a minimiser, §§4–8.
+
+**Lean milestone 1, 23 December 2026 [Lean]** (docs/LEAN.md, `lean/`, gate `verify/verify_lean.py`: LEAN PASS).
+Lean proves `theorem_Z_of_steps : Steps → TheoremZ`, a sorry-free reduction of Theorem Z to four named steps:
+§3 admissibility of Λ_ζ, Mahler, §2 spanning of minimal vectors, and §§4–8 (no selected minimiser).
+Proved in Lean: Minkowski `det Λ ≥ 2/3`, `det B(ζ) = −D*`, `D* < D⁺ < 81/100`, Lemma frame (1)–(4) incl. `p ≤ 24`,
+`2N < 49⁴`, Lemma B-facet, Lemma E1-parity. Standard axioms only.
+
+**Paper v1m simplifications, 23 December 2026 [P+C]** (paper/cp4-v1m.tex).
+- **Contact reduction without two_pairs, squares and norm** (`cp4.contact_reduction.PAPER_SKIP`, which also turns off
+  triple, high_index and pair_frame): the six open strata keep 16/10/2/15/180/277 = **500 sets** (a superset of the
+  old 291; 209 new: stratum 1: 12, 4: 6, 5: 64, 11: 127). Gate: `verify_contact_reduction.py` (paper mode; local
+  counts 28/23/4/61/264/533 = 913 without shear/mean_shear). This deletes Lemmas E2-midpoint, E2-classes,
+  E2-squares and E2-norm from the paper.
+- **Exact B1 on the 209 new sets** (`scripts/exact_b1.py --paper-skip --new-only`, `results/exact_b1_v1m.jsonl`):
+  6 963 647 nodes, 111 548 738 LP calls, 34 masks, 686 CPU-s. Trace check (`--trace-check --archive
+  results/exact_b1_v1m.jsonl`): **B1 TRACE CHECK PASS 209 sets, 104 573 705 certificates**, 1 958 CPU-s. Filter audit
+  (`verify/audit_b1_filter.py --paper-skip --archive results/exact_b1_v1m.jsonl`): PASS 209 (15 classes, 6 eutaxy,
+  9 kept). The 9 new families (stratum 1 set 1; stratum 5 set 39, 8 families; dims 3-6) all have whole-cell cubic
+  certificates for both signs (`verify/verify_polar_v1m.py`, `results/polar_v1m.jsonl.gz`, both checkers; gate G9).
+  Totals for the paper: 500 sets, 353 602 masks, 11 089 kept families, 11 088 closed by cubic certificates.
+- **Bug fixed in `verify/exact_b1.cpp` / `verify/check_b1_trace.py`:** extra rows had ids from 300, which overlapped
+  the facet ids 17 + 16 i + mask once a set has 18 contacts (the size bound was also raised from 16 to 20). The trace
+  checker caught it on set 11/2 (I2 identity failed); extra rows now start at 1000. The old 291 sets have at most 16
+  contacts and are unaffected (same pivots: extra ids still sort after facets); the rerun of set 11/2 changed only
+  its pivot count.
+- **Stratum 17 at 81/100 only:** `verify/verify_stratum17.py --unlabelled` (46 567 839 nodes, 3 masks) is now the
+  gate; Lemma D2-17main (COMMON_FACET §7) and the 9/10 bound leave the paper. The Rust audit covers this mode.
+- Strata 28 and 31 now go through the facet-layer bound 5/6 (their generators have positive coordinates with sum
+  1); the coupled-residues subsection (BLOCK_COUPLING) leaves the paper. Corollary count (Miller's kissing number)
+  and Lemma E1-prim are dropped: N is bounded by Lemma frame(2),(3).
+
+**The 9 094 rank-one families also close by cubic certificates, 23 December 2026 [P+C]** (paper v1l §8;
+`verify/verify_polar_rankone.py`, data `results/polar_rankone.jsonl.gz`, 0.7 MB). Every one of them has a
+whole-cell η-certificate of POLAR for both signs (no split, no missing pair): `verify_polar.check` accepts all
+9 094 (kind `direct`), and the independent `audit_polar.audit` accepts all 9 094. Cuts: none 8 282, curvature
+only 743, square only 43, both 26. Cells have 1–40 vertices (median 8). Generation + check ≈ 280 CPU s. So the
+paper closes all 11 079 non-equality kept families by one method (11 002 direct for both signs, 6 split, 71
+pair) and no longer needs the rank-one/Gröbner route, Singular or msolve; those results stay valid as a second
+proof. Gate G9: `verify_polar_rankone.py --quick` (every 25th family + negative controls).
+**[Num]** They also have a second implementation (EXACT_B1 §5a). It uses an independent
 construction and msolve in place of sympy, and all 9,094 agree. The §4 filter (symmetry classes, eutaxy, rank: 353,568 masks → 11,080 families) is checked
 independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer eutaxy certificates, all 291 sets match.
 **[P+C] Second implementations of the remaining exact searches (22 Dec 2026).**
@@ -150,6 +220,14 @@ rank-one direction in V_exact. This contradicts
 RANK_ONE Prop 7, so no (N, Z)-maximal minimiser lies in stratum 0; the uniqueness version holds as well.
 This is not a determinant bound, so 0 is kept out of `EXCLUDED` (the frame-swap rule reads that as det ≥ 81/100).
 At that stage 29 of 39 were excluded. PAIR_BOUNDS above subsequently removed 9 and 10.
+
+**Shorter proof of the stratum-0 exclusion, 23 December 2026 [P]** (paper v1k §5.1, Prop A-eleven and Thm
+indexone). An N-maximal minimiser has N ≥ 11: if N = 10, two of the ten supporting sign vectors agree up to sign
+(only eight pairs ±σ exist), and the rank-one matrix K = σᵀ(x − y) lies in E with det(I + tK) = 1. The shear
+lemma (Lemma E2-shear) then gives a minimiser with at most 9 pairs, against perfection. An index-one lattice has
+N ≤ 10 (Lemma A-config, Heller's bound). So the cut-metric argument, the Z count of the selection, Lemmas
+A-face/A-strict/A-cuts/A-rankone and Remark A-sharp leave the paper; the selection is "N maximal". The old proof
+and its gates (`verify_stratum0.py`, `verify_index_one.py`) stay valid; the paper no longer needs them.
 
 **Whole-strategy review, 18 December 2026** (`docs/STRATEGY_REVIEW.md`; four fronts, each adversarially verified;
 scripts in `scripts/mas/strategy_review/`).

@@ -24,6 +24,7 @@ using only integer arithmetic. The returned masks must equal the C++ output.
 import sys
 
 T = 16  # index of the margin variable
+EXTRA = 1000  # first row id of the extra rows; facets use 17 + 16 i + mask with i < n <= 20
 
 
 class TraceError(ValueError):
@@ -57,7 +58,7 @@ def pair_sums(C):
 class Checker:
     def __init__(self, C, p, lines):
         n = len(C)
-        if not 4 <= n <= 16 or not 1 <= p <= 4:
+        if not 4 <= n <= 20 or not 1 <= p <= 4:
             raise TraceError('bad input size')
         for i in range(4):
             if list(C[i]) != [p if j == i else 0 for j in range(4)]:
@@ -84,8 +85,8 @@ class Checker:
             return self.bound[i]
         if 17 <= i < 17 + 16 * self.n:
             return self.fac[i - 17]
-        if 300 <= i < 300 + len(self.extra):
-            return self.extra[i - 300]
+        if EXTRA <= i < EXTRA + len(self.extra):
+            return self.extra[i - EXTRA]
         raise TraceError(f'row id {i} not valid at this node')
 
     # -- one LP call ------------------------------------------------------

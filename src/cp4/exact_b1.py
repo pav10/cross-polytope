@@ -100,7 +100,7 @@ def filter_masks(S, st, masks):
     """Input S in original order, masks in frame-first order."""
     p = st['p']
     C = np.array([S[i] for i in _frame_order(S, p)], dtype=np.int64)
-    if C.shape[0] > 16 or abs(C).max() > 4 or p < 1 or p > 4:
+    if C.shape[0] > 20 or abs(C).max() > 4 or p < 1 or p > 4:
         raise ValueError('input outside exact B1 bounds')
     counts = dict(orbits=0, eutaxy=0, rank=0)
     kept = []

@@ -1,0 +1,145 @@
+import CrossPolytope.Statement
+import CrossPolytope.Frames
+import CrossPolytope.ZetaAdm
+import CrossPolytope.Local
+import CrossPolytope.Strata
+
+/-!
+# The reduction of Theorem Z to named steps
+
+Trust model ("hypotheses first", docs/LEAN.md): every step of the paper that is not yet proved in Lean is a field
+of the structure `Steps`, with the paper reference and its tag in the docstring. The theorem
+`theorem_Z_of_steps : Steps → TheoremZ` is proved in Lean, with no `sorry` and no axiom beyond Lean's three
+standard ones. The fields are removed one by one as their proofs are formalised.
+
+The glue follows the paper's §5 introduction (selection) and §8 (the final contradiction):
+`𝓜` is the set of admissible lattices `Λ` with `det Λ = D_pack` that are not of the form `Λ_ζ P`.
+If Theorem Z fails, `𝓜` is not empty. The number `N` of pairs of minimal vectors is bounded on `𝓜` by
+Lemma frame, so `𝓜` has an element with `N` maximal, a *selected minimiser*. Sections 5–8 show that no
+selected minimiser exists.
+-/
+
+open Matrix
+
+namespace CrossPolytope
+
+/-- `Λ = ℤ⁴ B ∈ 𝓜`: admissible, `det Λ = D_pack`, and not of the form `Λ_ζ P`. -/
+def InM (B : Mat) : Prop :=
+  Admissible B ∧ |B.det| = Dpack ∧ ∀ P : Mat, IsSignedPerm P → lat B ≠ lat (Bz ζ * P)
+
+/-- A *selected minimiser*: an element of `𝓜` with `N` maximal (paper §5). -/
+def Selected (B : Mat) : Prop := InM B ∧ ∀ B' : Mat, InM B' → N B' ≤ N B
+
+/-- An admissible lattice with a frame in stratum `s`. -/
+def FrameIn (B : Mat) (s : Fin 39) : Prop := Admissible B ∧ ∃ X, IsFrame B X ∧ InStratum B X s
+
+/-- The steps of the proof of Theorem Z that are not yet formalised. -/
+structure Steps : Prop where
+  /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
+  mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
+  /-- Theorem strata (§4) [P+C]: the frame lattice of every frame lies in one of the 39 strata of Table 3. -/
+  strata : ∀ B X : Mat, Admissible B → IsFrame B X → ∃ s, InStratum B X s
+  /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
+  index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
+  /-- Proposition C-6 (§5.4) [P]. -/
+  prop_C6 : ∀ B : Mat, FrameIn B 6 → 1 ≤ |B.det|
+  /-- Proposition C-7-25 (§5.4) [P+C]. -/
+  prop_C7_25 : ∀ s ∈ ({7, 25} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Proposition D1-box (§5.5) [P+C]. -/
+  prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Proposition D2-masses (§5.6) [P+C]. -/
+  prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Proposition B-layers (§5.3) [P]. -/
+  prop_B_layers : ∀ s ∈ ({12, 13, 16, 18, 19, 28, 31} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s →
+    5 / 6 ≤ |B.det|
+  /-- Proposition B-forced (§5.2) [P], with the bounds `forcedBound s` of Table 4. -/
+  prop_B_forced : ∀ s ∈ forcedStrata, ∀ B : Mat, FrameIn B s → (forcedBound s : ℝ) ≤ |B.det|
+  /-- Proposition C-30 (§5.4) [P+C]. -/
+  prop_C30 : ∀ B : Mat, FrameIn B 30 → 37 / 45 ≤ |B.det|
+  /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
+  `1, 2, 3, 4, 5, 11`. This is Proposition E2-kept (§6), Proposition F-families (§7) and Theorem G-closing
+  (§8); it will be split into these as their data are formalised. -/
+  remaining : ∀ B : Mat, Selected B →
+    (∀ X, IsMaxFrame B X → ∃ s ∈ remainingStrata, InStratum B X s) → False
+
+/-- `N(Λ) ≤ 49⁴` for every lattice of `𝓜` (paper §5 introduction, by Lemma frame). -/
+theorem N_le_of_InM {B : Mat} (hB : InM B) : N B ≤ 49 ^ 4 := by
+  obtain ⟨X, hX⟩ := exists_maxFrame hB.1.1 (minimiser_frame hB.1 hB.2.1)
+  have := ncard_minVecs_le hB.1 hX
+  unfold N
+  exact (Nat.div_le_self _ _).trans this
+
+/-- If `𝓜` is not empty, then a selected minimiser exists. -/
+theorem exists_selected {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
+  set S : Set ℕ := N '' {B | InM B}
+  have hne : S.Nonempty := ⟨_, B, hB, rfl⟩
+  have hbdd : BddAbove S := ⟨49 ^ 4, by rintro _ ⟨B', hB', rfl⟩; exact N_le_of_InM hB'⟩
+  obtain ⟨B₀, hB₀, hN⟩ := Nat.sSup_mem hne hbdd
+  refine ⟨B₀, hB₀, fun B' hB' => ?_⟩
+  rw [hN]
+  exact le_csSup hbdd ⟨B', hB', rfl⟩
+
+/-- Every stratum outside `0` and `1, 2, 3, 4, 5, 11` forces `|det| > 81/100` (Table 4). -/
+theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 : s ≠ 0) {B : Mat}
+    (hB : FrameIn B s) : 81 / 100 < |B.det| := by
+  rcases table4_cover s hs h0 with h | h | h | h | h | h | h
+  · subst h; linarith [H.prop_C6 B hB]
+  · exact H.prop_C7_25 s h B hB
+  · exact H.prop_D1_box s h B hB
+  · exact H.prop_D2_masses s h B hB
+  · linarith [H.prop_B_layers s h B hB]
+  · have h1 := H.prop_B_forced s h B hB
+    have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h
+    push_cast at h2
+    linarith
+  · subst h; linarith [H.prop_C30 B hB]
+
+/-- **Theorem exclusions** (§5): every maximal frame of a selected minimiser lies in one of the strata
+`1, 2, 3, 4, 5, 11`. -/
+theorem exclusions (H : Steps) {B X : Mat} (hB : Selected B) (hX : IsMaxFrame B X) :
+    ∃ s ∈ remainingStrata, InStratum B X s := by
+  obtain ⟨s, hs⟩ := H.strata B X hB.1.1 hX.1
+  refine ⟨s, ?_, hs⟩
+  by_contra hrem
+  have h0 : s ≠ 0 := by rintro rfl; exact H.index_one B X hB hX hs
+  have hlt := excluded_det H hrem h0 ⟨hB.1.1, X, hX.1, hs⟩
+  have hle : |B.det| ≤ Dstar := hB.1.2.1 ▸ abs_det_Bζ ▸ Dpack_le zeta_admissible
+  have := Dstar_lt_Dplus
+  unfold Dplus at this
+  linarith [this.2]
+
+/-- `𝓜` is empty. -/
+theorem M_empty (H : Steps) {B : Mat} (hB : InM B) : False := by
+  obtain ⟨B', hB'⟩ := exists_selected hB
+  exact H.remaining B' hB' fun X hX => exclusions H hB' hX
+
+/-- **Theorem Z**, from the named steps. -/
+theorem theorem_Z_of_steps (H : Steps) : TheoremZ := by
+  have hζ : Admissible (Bz ζ) := zeta_admissible
+  have hle : Dpack ≤ Dstar := abs_det_Bζ ▸ Dpack_le hζ
+  -- every signed permutation image of `Λ_ζ` is admissible, of determinant `D*`
+  have hP : ∀ P : Mat, IsSignedPerm P → Admissible (Bz ζ * P) ∧ |(Bz ζ * P).det| = Dstar :=
+    fun P hP => ⟨hP.admissible hζ, by rw [hP.abs_det_mul, abs_det_Bζ]⟩
+  -- `D_pack = D*`
+  have heq : Dpack = Dstar := by
+    by_contra hne
+    have hlt : Dpack < Dstar := lt_of_le_of_ne hle hne
+    obtain ⟨B, hB, hdet⟩ := H.mahler
+    refine M_empty H ⟨hB, hdet, fun P hPs hlat => ?_⟩
+    have := abs_det_eq_of_lat_eq hB.1 hlat
+    rw [hdet, (hP P hPs).2] at this
+    exact hne this
+  refine ⟨H.mahler, heq, hP, fun B hB hdet => ?_⟩
+  by_contra hnot
+  push Not at hnot
+  exact M_empty H ⟨hB, hdet.trans heq.symm, fun P hPs => hnot P hPs⟩
+
+/-- The bounds `2/3 ≤ D_pack ≤ D* < 81/100` of paper §5 (Minkowski, §3 and eq:Dplus). -/
+theorem Dpack_bounds (H : Steps) : 2 / 3 ≤ Dpack ∧ Dpack ≤ Dstar ∧ Dstar < 81 / 100 := by
+  refine ⟨?_, abs_det_Bζ ▸ Dpack_le zeta_admissible, ?_⟩
+  · obtain ⟨B, hB, hdet⟩ := H.mahler
+    rw [← hdet]; exact two_thirds_le_det hB
+  · obtain ⟨h1, h2⟩ := Dstar_lt_Dplus
+    linarith
+
+end CrossPolytope

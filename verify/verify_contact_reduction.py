@@ -8,12 +8,16 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from cp4.contact_reduction import parity_classes, reduce_sets
+from cp4.contact_reduction import PAPER_SKIP, parity_classes, reduce_sets
 from cp4.contacts import enumerate_contact_sets
 from cp4.exact import det, rank
 
 STRATA = json.loads((ROOT / 'data/strata.json').read_text())
 EXPECTED = {1: 4, 2: 10, 3: 2, 4: 9, 5: 116, 9: 0, 10: 0, 11: 150, 14: 0}
+# Paper v1m: the reduction without two_pairs, triple, squares, norm, high_index and pair_frame (Lemma E2-replay).
+PAPER = {1: 16, 2: 10, 3: 2, 4: 15, 5: 180, 11: 277}
+PAPER_LOCAL = {1: 28, 2: 23, 3: 4, 4: 61, 5: 264, 11: 533}
+PAPER_REASONS = {'layer', 'rank', 'mean_layer', 'shear', 'mean_shear', 'frame'}
 
 
 def check_geometry():
@@ -143,16 +147,23 @@ def check_norm(S, entry, st):
         assert sum(w*volume(t) for t, w in left) >= sum(w*volume(t) for t, w in right)
 
 
-def check_sets(sid):
+def check_sets(sid, paper=False):
     st = STRATA[sid]
     p = st['p']
     data = json.loads((ROOT / f'results/stageA_{sid}.json').read_text())
     sets = [list(map(tuple, S)) for S in data['contact_sets']]
-    kept, removed = reduce_sets(st, sets, global_search=True)
-    assert len(kept) == EXPECTED[sid] and len(kept) + len(removed) == len(sets)
+    skip = PAPER_SKIP if paper else frozenset()
+    kept, removed = reduce_sets(st, sets, global_search=True, skip=skip)
+    assert len(kept) == (PAPER if paper else EXPECTED)[sid] and len(kept) + len(removed) == len(sets)
     if sid == 11:
         assert 200 in kept
-    if sid == 5:
+    if paper:
+        assert {e['reason'] for e in removed.values()} <= PAPER_REASONS
+        assert set(reduce_sets(st, sets, global_search=True)[0]) <= set(kept)
+        local, rejected = reduce_sets(st, sets, skip=skip)
+        assert set(kept) <= set(local) and len(local) == PAPER_LOCAL[sid]
+        assert {e['reason'] for e in rejected.values()} <= PAPER_REASONS - {'shear', 'mean_shear'}
+    if sid == 5 and not paper:
         # §9 gives a common hand certificate for these four lists.
         V = [(-1,-1,-1,-1), (1,-2,1,1), (1,1,-2,1), (1,1,1,-2), (-2,1,1,1)]
         assert tuple(map(sum, zip(*V))) == (0, 0, 0, 0)
@@ -162,7 +173,7 @@ def check_sets(sid):
             assert all(tuple(map(sum, zip(a, b))) in signed for a, b in combinations(V, 2))
             assert sum(v in signed for v in V) == count
             assert removed[i]['reason'] == 'norm'
-    if sid in (5, 11):
+    if sid in (5, 11) and not paper:
         local, rejected = reduce_sets(st, sets)
         assert set(kept) <= set(local)
         assert len(local) == {5: 199, 11: 286}[sid]
@@ -188,7 +199,7 @@ def check_sets(sid):
             check_norm(S, entry, st)
             continue
         if reason == 'frame':
-            assert entry['source'] in kept or removed[entry['source']]['reason'] == 'norm'
+            assert entry['source'] in kept or (not paper and removed[entry['source']]['reason'] == 'norm')
             check_map(st, sets[entry['source']], S, entry['matrix'])
             continue
         pairs = equal.intersection(combinations(sorted(S), 2))
@@ -247,7 +258,7 @@ def check_sets(sid):
             assert set(entry['basis']) <= used and abs(det(entry['basis'])) == p**3
         else:
             assert reason == 'rank' and len(S) - loss < 10
-    print(sid, len(sets), len(kept), Counter(e['reason'] for e in removed.values()), flush=True)
+    print('paper' if paper else 'full', sid, len(sets), len(kept), Counter(e['reason'] for e in removed.values()), flush=True)
 
 
 if __name__ == '__main__':
@@ -261,4 +272,6 @@ if __name__ == '__main__':
 
     for sid in EXPECTED:
         check_sets(sid)
+    for sid in PAPER:
+        check_sets(sid, paper=True)
     print('CONTACT REDUCTION PASS')

@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from cp4.contact_reduction import reduce_sets
+from cp4.contact_reduction import PAPER_SKIP, reduce_sets
 from cp4.exact_b1 import filter_masks, leaf
 from cp4.faces import _frame_order
 
@@ -20,12 +20,14 @@ STRATA = json.loads((ROOT / 'data/strata.json').read_text())
 OPEN = (1, 2, 3, 4, 5, 11)
 
 
-def inputs(ids):
+def inputs(ids, skip=frozenset(), exclude=()):
     for sid in ids:
         st = STRATA[sid]
         sets = json.loads((ROOT / f'results/stageA_{sid}.json').read_text())['contact_sets']
-        kept, _ = reduce_sets(st, sets, global_search=True)
+        kept, _ = reduce_sets(st, sets, global_search=True, skip=skip)
         for k in kept:
+            if (sid, k) in exclude:
+                continue
             yield sid, k, list(map(tuple, sets[k]))
 
 
@@ -152,18 +154,39 @@ def main():
     parser.add_argument('--trace-check', action='store_true',
                         help='check every pruned cell by its Farkas certificate '
                              '(verify/check_b1_trace.py) and compare with results/exact_b1.jsonl')
+    parser.add_argument('--paper-skip', action='store_true',
+                        help='reduce without R1, R4, R8 (cp4.contact_reduction.PAPER_SKIP, paper v1m)')
+    parser.add_argument('--new-only', action='store_true',
+                        help='with --paper-skip: only the sets not in results/exact_b1.jsonl')
+    parser.add_argument('--resume', action='store_true', help='skip the sets already in --out and append to it')
+    parser.add_argument('--archive', type=Path, default=ROOT / 'results/exact_b1.jsonl',
+                        help='records that --trace-check compares with')
     args = parser.parse_args()
+    if args.new_only and not args.paper_skip:
+        parser.error('--new-only needs --paper-skip')
+    old = set()
+    if args.new_only:
+        for line in (ROOT / 'results/exact_b1.jsonl').read_text().splitlines():
+            r = json.loads(line)
+            old.add((r['sid'], r['index']))
+    if args.resume:
+        if not args.out or not args.out.exists():
+            parser.error('--resume needs an existing --out file')
+        for line in args.out.read_text().splitlines():
+            r = json.loads(line)
+            old.add((r['sid'], r['index']))
     if args.only is not None and not args.sid:
         parser.error('--only needs --sid')
     if args.export:
         args.export.mkdir(parents=True, exist_ok=False)
-    tasks = [(sid, k, S) for sid, k, S in inputs([args.sid] if args.sid else OPEN)
+    tasks = [(sid, k, S) for sid, k, S in inputs([args.sid] if args.sid else OPEN,
+                                                 PAPER_SKIP if args.paper_skip else frozenset(), old)
              if args.only is None or k == args.only]
     if not tasks:
         parser.error('no retained sets requested')
     if args.trace_check:
         archive = {}
-        for line in (ROOT / 'results/exact_b1.jsonl').read_text().splitlines():
+        for line in args.archive.read_text().splitlines():
             r = json.loads(line)
             archive[r['sid'], r['index']] = r
         with tempfile.TemporaryDirectory() as d:
@@ -171,7 +194,8 @@ def main():
             build(binary)
             jobs = [(binary, args.timeout, *task, archive) for task in tasks]
             total, bad = {}, 0
-            with (args.out or Path(os.devnull)).open('w') as f, ProcessPoolExecutor(args.jobs) as pool:
+            with (args.out or Path(os.devnull)).open('a' if args.resume else 'w') as f, \
+                    ProcessPoolExecutor(args.jobs) as pool:
                 for i, row in enumerate(pool.map(run_trace, jobs), 1):
                     print(json.dumps(row, separators=(',', ':')), file=f, flush=True)
                     bad += not row['archive_match']
@@ -191,7 +215,7 @@ def main():
         build(binary)
         jobs = [(binary, args.timeout, *task) for task in tasks]
         count = 0
-        with (args.out or Path(os.devnull)).open('w') as f, ProcessPoolExecutor(args.jobs) as pool:
+        with (args.out or Path(os.devnull)).open('a' if args.resume else 'w') as f, ProcessPoolExecutor(args.jobs) as pool:
             for i, row in enumerate(pool.map(run_one, jobs), 1):
                 if args.export:
                     export(row, args.export)

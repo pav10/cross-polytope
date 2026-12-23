@@ -144,14 +144,19 @@ def g9():
                         ('verify/verify_audit_independent.py', 'MASS BOUNDS AND STAGE A AUDIT GATE PASS'),
                         ('verify/verify_fast_flat.py', 'FAST FLAT PASS'),
                         ('verify/verify_audit_fast_flat.py', 'FAST FLAT AUDIT GATE PASS'),
+                        ('verify/verify_flat_certificates.py', 'FLAT CERTIFICATES GATE PASS'),
                         ('verify/verify_polar.py', 'POLAR PASS'),
                         ('verify/verify_final_cells.py', 'FINAL CELLS PASS'),
                         ('verify/verify_small_b1.py', 'SMALL B1 PASS'),
-                        ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
+                        ('verify/verify_common_descent.py', 'COMMON DESCENT PASS'),
+                        ('verify/verify_zeta_section.py', 'ZETA SECTION PASS'),
+                        ('verify/verify_strata_generators.py', 'STRATA GENERATORS PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
     assert 'POLAR PASS' in run(['verify/verify_polar.py', '--extended'])
-    assert 'STRATUM17 PASS' in run(['verify/verify_stratum17.py', '--strong'])  # 9/10 bound of the paper, ~30 s
+    assert 'POLAR RANKONE PASS' in run(['verify/verify_polar_rankone.py', '--quick'])  # 364 of the 9 094, ~5 s
+    assert 'POLAR V1M PASS 9' in run(['verify/verify_polar_v1m.py'])  # the 9 families of the 209 v1m sets
+    assert 'STRATUM17 PASS' in run(['verify/verify_stratum17.py', '--unlabelled'])  # the paper's 81/100 search, ~30 s
     from cp4.strata import EXCLUDED, EXCLUDED_REALIZATIONS, OPEN_STRATA, EXCLUDED_EXTREMAL
     assert 'STRATUM14 SIGNS PASS' in run(['verify/verify_stratum14_signs.py', '--quick'])
     assert 'PAIR CONTROLS PASS' in run(['verify/verify_pair_bounds.py', '--quick'])

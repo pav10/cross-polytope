@@ -60,25 +60,37 @@ scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact check
 scripts/stratum8_bb/  Theorem 8 certificate checkers: run_cert.sh (~10 min; the gate verify_stratum8.py is the third)
 scripts/mas/          prototypes of the 18 Dec tracks (strategy_review/: the whole-strategy review, stratum 8 in frontA/verA/verB): rankone/ (reduced B2), axis_fiber/, core15_17/ (bb17.py),
                       heavy_strata/ (interval_adm.py exact family admissibility), higher_dim/ (strata_n.py)
+lean/                 Lean 4 + Mathlib formalisation (docs/LEAN.md): Steps -> TheoremZ, hand lemmas
 verify/               verify_audit.py (external), run_all.py (regression gates), verify_support_reduction /
                       verify_structural_exclusions / verify_coordinate_sections (exact stratum exclusions, gate G9),
                       verify_frame_swap (FRAME_SWAP counts), verify_stratum11 (11.A counterexample),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
                       of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s), verify_stratum0 (Theorem 0's
-                      finite facts + the cut construction on an explicit A4 lattice, < 1 s) - all in G9
+                      finite facts + the cut construction on an explicit A4 lattice, < 1 s), verify_zeta_section (paper §3,
+                      6 s), verify_strata_generators (39 strata by generators, 83 s) - all in G9
 ```
 
 ## Commands
 ```
 python3 verify/run_all.py              # all cheap gates, ~2 min; must print ALL PASS
+python3 verify/verify_lean.py          # Lean: lake build + no sorry/axiom + #print axioms (LEAN PASS; docs/LEAN.md)
 OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --trace-check --jobs 4 --timeout 7200   # certified B1 cover, ~1.5 h on 4 cores
                                        # (EXACT_B1 §3a; 4.5e8 Farkas certificates; gate verify_b1_trace.py)
+OPENBLAS_NUM_THREADS=1 python3 scripts/exact_b1.py --paper-skip --new-only --jobs 4 --out results/exact_b1_v1m.jsonl
+                                       # paper v1m: the 209 sets added by dropping two_pairs/squares/norm (~3 min); then
+                                       # --trace-check --archive results/exact_b1_v1m.jsonl (~12 min), audit_b1_filter.py
+                                       # --paper-skip --archive results/exact_b1_v1m.jsonl, verify/verify_polar_v1m.py (9 families)
 OPENBLAS_NUM_THREADS=1 python3 verify/audit_b1_filter.py --jobs 4   # independent check of the §4 filter (orbits,
                                        # eutaxy certificates, rank), ~25 min; EXACT_B1 §4a; gate verify_audit_b1_filter.py
 python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of strata 9, 10, 14, 17 (identical node
                                        # counts, ~19 min); audit_stage_a.py: second exact Stage A (~1 min); gate
                                        # verify_audit_independent.py
+python3 scripts/flat_certificates.py --jobs 4 && python3 verify/check_flat_certificates.py --jobs 4
+                                       # cofactor certificates of the 9,094 fast_flat exclusions (Singular producer,
+                                       # ~4 min; exact checker ~7 min; EXACT_B1 §5b, [P+C]; gate verify_flat_certificates.py)
+python3 verify/verify_polar_rankone.py --audit --jobs 4   # cubic certificates of the 9 094 rank-one families (paper v1l
+                                       # §8; checker + audit_polar; gate: --quick)
 python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
                                        # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json
@@ -104,7 +116,8 @@ python3 scripts/stageB2_stratum.py 11 --rankone --merge # -> results/stageB2r_11
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
-`apt-get install msolve`) and `python-flint` (certified root isolation in B2).
+`apt-get install msolve`) and `python-flint` (certified root isolation in B2). `singular` (`apt-get install
+singular`) only to regenerate the cofactor certificates.
 
 ## Environment
 * Pavlo's cluster: SLURM, partition `ffa`, 5–10 GB RAM, 12 h wall time. Pavlo runs cluster jobs; Claude writes

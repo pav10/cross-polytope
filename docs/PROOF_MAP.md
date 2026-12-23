@@ -14,11 +14,11 @@ computation alone.
 | Step | Statement used | Where | Tag | Computation and its checks |
 |---|---|---|---|---|
 | 0 | Normalisation: packing ⟺ admissibility; D_pack = inf det; det ≥ 2/3 | THEORY §§0–1 (Lemma 1.1, Cor 1.4) | [P] | — |
-| 1 | Upper bound: B(z) is admissible, det minimal at ζ, so D_pack ≤ D* | THEORY §2 (Thm 2.1) | [P+C] | `verify/verify_audit.py` (external audit) |
+| 1 | Upper bound: B(z) is admissible, det minimal at ζ, so D_pack ≤ D* | THEORY §2 (Thm 2.1) | [P+C] | `verify/verify_audit.py` (external audit); `verify/verify_zeta_section.py` (second check, own enumeration of T) |
 | 2 | Existence of a critical lattice; its minimal vectors span | THEORY §4 (Thm 4.1/4.2) | [Cite] Mahler + [P] | — |
 | 3 | Selection: a minimiser inequivalent to Λ_ζ with the most contact pairs. Any uniform bound on the number of minimal vectors suffices: Minkowski's 3⁴−1 for a convex body, or Miller's 20 pairs | FINAL_CELLS §1; THEORY 5.3 | [P] (+ [Cite]) | — |
 | 4 | Necessary conditions at a local minimum: rank ≥ 10, ℓ¹-eutaxy for every facet choice | THEORY §5 (Thm 5.1, 5.2; Lemma 5.0) | [P] | used by B1 (dim ≤ 6) and the §4 filter |
-| 5 | Maximal-determinant frame; 39 strata | THEORY §6 (Thm 6.1, 6.2) | [P] / [P+C] | `scripts/make_strata.py`, gate G1 |
+| 5 | Maximal-determinant frame; 39 strata | THEORY §6 (Thm 6.1, 6.2) | [P] / [P+C] | `scripts/make_strata.py` (HNFs), gate G1; `verify/verify_strata_generators.py` (by generators, G9) |
 | 6a | Exclusion of 15 strata with p ≥ 8 by forced contacts | THEORY_REVIEW §§2–3 | [P+C] | G9 `verify_structural_exclusions.py` |
 | 6b | Strata 28, 31 | BLOCK_COUPLING §§1–3 | [P] | G9 |
 | 6c | Strata 12, 13, 16, 18, 19 | FACET_LAYERS §§1–3 | [P] | G9 |
@@ -28,15 +28,15 @@ computation alone.
 | 6g | Stratum 15 | STRATUM15 §§1–2, §6 | [P+C] | two exact checkers + gate |
 | 6h | Strata 9, 10 (D > 81/100) | PAIR_BOUNDS §§1–2 (+ §3) | [P+C] | C++ + Rust, identical node counts |
 | 6i | Stratum 14 (D > 81/100) | STRATUM14_SIGNS §§1–3, §5 (+ §6) | [P+C] | C++ + Rust, identical node counts |
-| 6j | Stratum 17 (D > 9/10) | COMMON_FACET §§4, 7–8 | [P+C] | C++ + Rust; `--unlabelled` avoids the §7 proposition |
-| 6k | Stratum 0 (index one): no extremal minimiser | STRATUM0 §§1–4 (Thm 0), §6 (Thm 0′) | [P] / [P+C] | G9 `verify_stratum0.py`, `verify_index_one.py` |
+| 6j | Stratum 17 (D > 81/100; paper v1m) | COMMON_FACET §8 (unlabelled search) | [P+C] | C++ + Rust, `--unlabelled`; the 9/10 bound needs §7 |
+| 6k | Stratum 0 (index one): no extremal minimiser | paper v1k §5.1 (Prop A-eleven: N ≥ 11 by the shear lemma; Lemma A-config: N ≤ 10); earlier proof STRATUM0 §§1–4 | [P] / [P+C] | G9 `verify_index_one_config.py` (old proof: `verify_stratum0.py`, `verify_index_one.py`) |
 | 7 | First available frame stratum (canonical assignment); frame swaps | FRAME_SWAP §1 | [P] | `verify_frame_swap.py` |
 | 8 | Contact sets of the six open strata (1, 2, 3, 4, 5, 11) | EXACT_B1 §1 (exact Stage A; THEORY 6.1 tests) | [P+C] | C++ + Python, equal sets |
-| 9 | Contact reductions 26,605 → 291 | CONTACT_REDUCTION §§1–3, 5–9; PAIR_BOUNDS §4 | [P] / [P+C] | witnesses checked by `verify_contact_reduction.py` |
+| 9 | Contact reductions 26,605 → 291 (paper v1m: → 500 without two_pairs, squares, norm; STATUS) | CONTACT_REDUCTION §§1–3, 5–9; PAIR_BOUNDS §4 | [P] / [P+C] | witnesses checked by `verify_contact_reduction.py` |
 | 10 | Supporting-facet families; half-open cells; ball rows | STATUS Thm B.1, B.1′, Lemmas B.4–B.5; EXACT_B1 §2 | [P] | — |
 | 11 | B1 cover by an integer dual simplex | EXACT_B1 §§2–3 | [P+C] | 4.5·10⁸ Farkas certificates, independent replay |
-| 12 | Symmetry classes, eutaxy filter, dim ≤ 6 (353,568 → 11,080) | EXACT_B1 §4; STATUS Lemma B.6 | [P+C] | independent audit, integer certificates |
-| 13 | 9,094 families cleared by rank-one flats / window | EXACT_B1 §5; RANK_ONE Thm 4 | [P+C] | sympy + msolve ([Num] second check) |
+| 12 | Symmetry classes, eutaxy filter, dim ≤ 6 (353,568 → 11,080; v1m: 353,602 → 11,089 on 500 sets) | EXACT_B1 §4; STATUS Lemma B.6 | [P+C] | independent audit, integer certificates |
+| 13 | 9,094 families cleared by whole-cell cubic certificates (paper v1l §8); earlier proof: rank-one flats / window | POLAR; EXACT_B1 §5; RANK_ONE Thm 4 | [P+C] | `verify_polar_rankone.py` (+ `--audit`: audit_polar), `verify_polar_v1m.py` (9 v1m families); earlier: cofactor certificates, `check_flat_certificates.py`, msolve [Num] |
 | 14 | 1,985 families cleared by cubic positivity | POLAR §§1–3, §5 | [P+C] | two checkers |
 | 15 | Equality cell (stratum 11, set 200): determinant identity | FINAL_CELLS §2; THEORY §3 (Thm 3.1, identity) | [P+C] | `verify_final_cells.py`, `audit_polar.py` |
 

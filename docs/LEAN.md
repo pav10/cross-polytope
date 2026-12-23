@@ -1,0 +1,81 @@
+# LEAN.md — the Lean formalisation of Theorem Z
+
+Status: milestone 5a (23 Dec 2026): Λ_ζ admissible; §2 in full; the strata defined and Theorem exclusions proved
+from Table 4. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+
+## Trust model: hypotheses first
+Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
+of the structure `CrossPolytope.Steps` (`lean/CrossPolytope/Chain.lean`). It is a `Prop` with the paper reference
+and tag in its docstring, never an `axiom` and never a `sorry`. The theorem
+
+```lean
+theorem theorem_Z_of_steps (H : Steps) : TheoremZ
+```
+
+is proved with Lean's three standard axioms only. Fields are removed one at a time as their proofs are formalised.
+The large computations will eventually be checked by Lean programs (via `native_decide`, which adds the compiler
+to the trusted base; a later decision).
+
+## The statement (`lean/CrossPolytope/Statement.lean`; check it against paper Theorem 1.1)
+* `l1 x = ∑ |xᵢ|`; `lat B = ℤ⁴ B` (rows); `Admissible B :⇔ det B ≠ 0 ∧ ∀ q ∈ ℤ⁴ ∖ 0, ‖qB‖ ≥ 2`;
+  `Dpack = sInf {|det B| | B admissible}` (Basic.lean).
+* `ζ` = the unique root of `z³ − 6z + 3` in `(1/2, 2/3)`, `Dstar = (16 − 9ζ + 6ζ²)/16`, `Bz z` = paper (1.2)
+  (Zeta.lean). `IsSignedPerm P :⇔ P = (s_i δ_{σ(i) j})` with `s ∈ {±1}⁴`.
+* `TheoremZ`:
+  1. `∃ B, Admissible B ∧ |det B| = Dpack` (the minimum exists);
+  2. `Dpack = Dstar`;
+  3. `∀ P signed permutation, Admissible (Bz ζ * P) ∧ |det (Bz ζ * P)| = Dstar`;
+  4. `∀ B, Admissible B → |det B| = Dstar → ∃ P signed permutation, lat B = lat (Bz ζ * P)`.
+
+## Steps still assumed (fields of `Steps`)
+| field | paper | tag |
+|---|---|---|
+| `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
+| `strata` : every frame lies in a stratum of Table 3 | §4, Thm strata | [P+C] |
+| `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
+| `prop_C6`, `prop_C7_25`, `prop_D1_box`, `prop_D2_masses`, `prop_B_layers`, `prop_B_forced`, `prop_C30` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
+| `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
+
+`InM B` (the set 𝓜 of §5), `Selected B` (N maximal in 𝓜) and `FrameIn B s` are defined in Chain.lean;
+`stratumLat s` (Γ_s of Table 3) and `InStratum B X s` in Strata.lean. `remaining` will be split into its sections
+as their data (sets 𝓚_s, families) are brought into Lean.
+
+## Proved in Lean [Lean]
+| Lean theorem | paper |
+|---|---|
+| `theorem_Z_of_steps` | the glue: §5 selection (N bounded on 𝓜, a selected minimiser exists), §8 conclusion |
+| `two_thirds_le_det`, `Dpack_bounds` | §2 Minkowski bound `det Λ ≥ 2/3`; `2/3 ≤ D_pack ≤ D* < 81/100` |
+| `zeta_admissible` (ZetaAdm.lean) | §3: `Λ_ζ` admissible. If `‖qM(ζ)‖ < 8`, the adjugate of `M(ζ)` gives `|q₁|,|q₃|,|q₄| ≤ 1`, `|q₂| ≤ 2` (as in Prop contacts); the 134 nonzero `q` of this box pass the sign certificate of Theorem family (`cert_zbox`, `decide +kernel`, ~20 s). Replaces Lemma descent and the 1156 pairs of T for the single lattice Λ_ζ |
+| `det_Bζ`, `abs_det_Bζ` | §1: `det B(ζ) = −D*` (det B(z) = z⁴/16 − 3z²/4 + 3z/4 − 1, reduced by the cubic) |
+| `ζ_bounds`, `Dstar_lt_Dplus` | `523976·10⁻⁶ < ζ < 131/250`; eq:Dplus `D* < D⁺ < 81/100` |
+| `frame_one_le`, `frame_minVec` | Lemma frame (1) |
+| `index_le_24` | Lemma frame (2), `p ≤ 24` |
+| `maxFrame_coord`, `maxFrame_det_le` | Lemma frame (3), (4) |
+| `minVecs_finite`, `exists_maxFrame`, `ncard_minVecs_le` | §5: finitely many minimal vectors, maximal frames exist, `2N < 49⁴` |
+| `abs_det_eq_of_lat_eq`, `IsSignedPerm.admissible` | bases of one lattice; signed permutations preserve admissibility and det |
+| `IsLocalMin`, `opNorm` (Local.lean) | §2 definitions: local minimum w.r.t. the ℓ¹ operator norm (= largest ℓ¹ norm of a row; `opNorm_isLeast`) |
+| `gap` | Lemma gap |
+| `perfection` | Prop perfection: at a local minimum, `B·T ∈ E` with `T` symmetric forces `T = 0`. Proof via the spectral theorem: `det(I+tT) = ∏(1+tλᵢ) < exp(t tr T) ≤ 1` for small `t` with `t tr T ≤ 0` (replaces the paper's second-order expansion) |
+| `perfection_rank` | Prop perfection, consequences: the functionals `ℓ_q` (q ∈ S) have rank ≥ 10 and `|S| ≥ 10` |
+| `minVecs_span`, `exists_frame_of_span`, `minimiser_frame` | Prop perfection, spanning; a minimiser has a frame |
+| `caratheodory`, `farkas` (Eutaxy.lean) | Farkas' lemma for finitely many vectors (Carathéodory for cones, closedness of simplicial cones, Hahn–Banach); Mathlib has separation but not closedness of finitely generated cones |
+| `trace_nonneg` | the derivative step of Thm eutaxy: `tr(B⁻¹H) ≥ 0` when `ℓ_q(H) ≥ 0` for all q (via `det(I+tA) = 1 + t tr A + O(t²)`) |
+| `eutaxy`, `eutaxy_sum` | Thm eutaxy: `λ_q ≥ 0` with `∑ λ_q σ_qᵀ v_q = I₄`, and `∑ λ_q = 2` for every such family. We use `tr(B⁻¹H)` instead of `det B·tr(B⁻¹H)`, so the sign of `det B` plays no role |
+| `stratumLat`, `strata_cert`, `stratumLat_eq` (Strata.lean, data StrataData.lean) | Table 3: Γ_s = {c : pc ∈ pℤ⁴ + Σℤr}; = {c : cH_s ∈ ℤ⁴} for an integer lower-triangular H_s with diagonal product p (kernel-checked certificates). Data generated by `scripts/lean_strata_cert.py`, which checks the transcription against `data/strata.json` |
+| `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
+| `facet` | Lemma B-facet (§5.3) |
+| `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
+
+## Build
+```
+cd lean && lake exe cache get && lake build     # fresh checkout: downloads Mathlib's cache (~5 GB)
+python3 verify/verify_lean.py                   # LEAN PASS: build, no sorry/axiom/native_decide, #print axioms
+```
+In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathlib checkout in the scratchpad, so
+`lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
+
+## Next milestones
+1. Theorem strata (milestone 5b): column HNF existence and a kernel-checked certificate over the 201 677 HNFs of
+   index ≤ 24; then the §5 hand exclusions.
+2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
+4. Mahler's selection theorem (or keep it as [Cite]).
