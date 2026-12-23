@@ -1,0 +1,49 @@
+0 done, 9094 to certify
+200/9094 25s {'unit': 85, 'constant': 39, 'relation': 73, 'value': 3}
+400/9094 27s {'unit': 258, 'constant': 44, 'relation': 94, 'value': 4}
+600/9094 30s {'unit': 429, 'constant': 55, 'relation': 112, 'value': 4}
+800/9094 34s {'unit': 583, 'constant': 82, 'relation': 130, 'value': 5}
+1000/9094 39s {'unit': 741, 'constant': 120, 'relation': 134, 'value': 5}
+1200/9094 44s {'unit': 896, 'constant': 159, 'relation': 140, 'value': 5}
+1400/9094 50s {'unit': 1064, 'constant': 184, 'relation': 147, 'value': 5}
+1600/9094 55s {'unit': 1214, 'constant': 230, 'relation': 151, 'value': 5}
+1800/9094 59s {'unit': 1367, 'constant': 262, 'relation': 166, 'value': 5}
+2000/9094 65s {'unit': 1546, 'constant': 278, 'relation': 171, 'value': 5}
+2200/9094 68s {'unit': 1674, 'constant': 338, 'relation': 179, 'value': 9}
+2400/9094 72s {'unit': 1818, 'constant': 385, 'relation': 188, 'value': 9}
+2600/9094 76s {'unit': 1967, 'constant': 432, 'relation': 192, 'value': 9}
+2800/9094 80s {'unit': 2118, 'constant': 479, 'relation': 194, 'value': 9}
+3000/9094 84s {'unit': 2272, 'constant': 520, 'relation': 198, 'value': 10}
+3200/9094 89s {'unit': 2436, 'constant': 548, 'relation': 206, 'value': 10}
+3400/9094 93s {'unit': 2590, 'constant': 589, 'relation': 211, 'value': 10}
+3600/9094 98s {'unit': 2755, 'constant': 616, 'relation': 219, 'value': 10}
+3800/9094 102s {'unit': 2900, 'constant': 659, 'relation': 230, 'value': 11}
+4000/9094 106s {'unit': 3046, 'constant': 703, 'relation': 240, 'value': 11}
+4200/9094 111s {'unit': 3201, 'constant': 732, 'relation': 256, 'value': 11}
+4400/9094 117s {'unit': 3366, 'constant': 754, 'relation': 269, 'value': 11}
+4600/9094 122s {'unit': 3528, 'constant': 784, 'relation': 277, 'value': 11}
+4800/9094 125s {'unit': 3619, 'constant': 883, 'relation': 281, 'value': 17}
+5000/9094 128s {'unit': 3714, 'constant': 974, 'relation': 291, 'value': 21}
+5200/9094 130s {'unit': 3807, 'constant': 1071, 'relation': 295, 'value': 27}
+5400/9094 132s {'unit': 3846, 'constant': 1218, 'relation': 307, 'value': 29}
+5600/9094 136s {'unit': 3983, 'constant': 1265, 'relation': 321, 'value': 31}
+MISSING {'sid': 5, 'index': 21, 'family': 2, 'kind': 'flat', 'claim': 'clear', 'digest': '4e21ed643b5ddec65a6d464ca55ccc4a8a06ccd2a0ff86e523ffa78a3a8884f0', 'kind_cert': 'missing', 'error': "RuntimeError: Singular:    ? error occurred in or before STDIN line 2: `ideal I=,432*D-1;`\n   ? expected ideal-expression. type 'help ideal;'\n   ? last reserved name was `ideal`\n   skipping text from `432`\n   ? `I` is not defined\n   ? error occurred in or before STDIN line 3: `ideal J=eliminate(I,y0", 'cpu': 0.008}
+5800/9094 142s {'unit': 4038, 'constant': 1312, 'relation': 413, 'value': 36, 'missing': 1}
+6000/9094 145s {'unit': 4152, 'constant': 1383, 'relation': 424, 'value': 40, 'missing': 1}
+6200/9094 148s {'unit': 4228, 'constant': 1488, 'relation': 433, 'value': 50, 'missing': 1}
+6400/9094 150s {'unit': 4290, 'constant': 1595, 'relation': 447, 'value': 67, 'missing': 1}
+6600/9094 154s {'unit': 4450, 'constant': 1610, 'relation': 462, 'value': 77, 'missing': 1}
+6800/9094 158s {'unit': 4578, 'constant': 1660, 'relation': 482, 'value': 79, 'missing': 1}
+7000/9094 164s {'unit': 4663, 'constant': 1727, 'relation': 523, 'value': 86, 'missing': 1}
+7200/9094 178s {'unit': 4794, 'constant': 1743, 'relation': 574, 'value': 88, 'missing': 1}
+7400/9094 178s {'unit': 4923, 'constant': 1785, 'relation': 600, 'value': 91, 'missing': 1}
+7600/9094 181s {'unit': 5082, 'constant': 1810, 'relation': 613, 'value': 94, 'missing': 1}
+7800/9094 185s {'unit': 5205, 'constant': 1870, 'relation': 628, 'value': 96, 'missing': 1}
+8000/9094 191s {'unit': 5348, 'constant': 1907, 'relation': 645, 'value': 99, 'missing': 1}
+8200/9094 197s {'unit': 5514, 'constant': 1932, 'relation': 654, 'value': 99, 'missing': 1}
+8400/9094 202s {'unit': 5669, 'constant': 1972, 'relation': 659, 'value': 99, 'missing': 1}
+8600/9094 209s {'unit': 5836, 'constant': 1993, 'relation': 671, 'value': 99, 'missing': 1}
+8800/9094 213s {'unit': 5940, 'constant': 2061, 'relation': 696, 'value': 102, 'missing': 1}
+9000/9094 218s {'unit': 6066, 'constant': 2089, 'relation': 742, 'value': 102, 'missing': 1}
+9094/9094 220s {'unit': 6115, 'constant': 2131, 'relation': 744, 'value': 103, 'missing': 1}
+done {'unit': 6115, 'constant': 2131, 'relation': 744, 'value': 103, 'missing': 1}

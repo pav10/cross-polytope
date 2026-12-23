@@ -144,6 +144,7 @@ def g9():
                         ('verify/verify_audit_independent.py', 'MASS BOUNDS AND STAGE A AUDIT GATE PASS'),
                         ('verify/verify_fast_flat.py', 'FAST FLAT PASS'),
                         ('verify/verify_audit_fast_flat.py', 'FAST FLAT AUDIT GATE PASS'),
+                        ('verify/verify_flat_certificates.py', 'FLAT CERTIFICATES GATE PASS'),
                         ('verify/verify_polar.py', 'POLAR PASS'),
                         ('verify/verify_final_cells.py', 'FINAL CELLS PASS'),
                         ('verify/verify_small_b1.py', 'SMALL B1 PASS'),

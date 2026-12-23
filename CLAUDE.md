@@ -79,6 +79,9 @@ OPENBLAS_NUM_THREADS=1 python3 verify/audit_b1_filter.py --jobs 4   # independen
 python3 verify/audit_mass_bounds.py --jobs 4   # Rust second implementation of strata 9, 10, 14, 17 (identical node
                                        # counts, ~19 min); audit_stage_a.py: second exact Stage A (~1 min); gate
                                        # verify_audit_independent.py
+python3 scripts/flat_certificates.py --jobs 4 && python3 verify/check_flat_certificates.py --jobs 4
+                                       # cofactor certificates of the 9,094 fast_flat exclusions (Singular producer,
+                                       # ~4 min; exact checker ~7 min; EXACT_B1 §5b, [P+C]; gate verify_flat_certificates.py)
 python3 verify/audit_fast_flat.py --jobs 4   # msolve re-derivation of the 9,094 fast_flat exclusions, ~4 min
                                        # (EXACT_B1 §5a, [Num]; gate verify_audit_fast_flat.py)
 python3 scripts/stageA_run.py <sid>    # Stage A for one stratum (frame-swap rule on) -> results/stageA_<sid>.json
@@ -104,7 +107,8 @@ python3 scripts/stageB2_stratum.py 11 --rankone --merge # -> results/stageB2r_11
 ```
 Dependencies: python3, numpy, scipy (HiGHS via linprog), sympy ≥ 1.12, and `highspy` (used by `cp4.lp` when
 installed: ~3× faster LPs, same verdicts — `scripts/check_lp_backend.py`). `msolve` (B2 for dim 4-6:
-`apt-get install msolve`) and `python-flint` (certified root isolation in B2).
+`apt-get install msolve`) and `python-flint` (certified root isolation in B2). `singular` (`apt-get install
+singular`) only to regenerate the cofactor certificates.
 
 ## Environment
 * Pavlo's cluster: SLURM, partition `ffa`, 5–10 GB RAM, 12 h wall time. Pavlo runs cluster jobs; Claude writes

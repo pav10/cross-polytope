@@ -25,7 +25,10 @@ the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 (REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
 **[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
 independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
-**[Num]** The 9,094 `fast_flat` exclusions have a second implementation (EXACT_B1 §5a). It uses an independent
+**[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
+q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
+(`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
+**[Num]** They also have a second implementation (EXACT_B1 §5a). It uses an independent
 construction and msolve in place of sympy, and all 9,094 agree. The §4 filter (symmetry classes, eutaxy, rank: 353,568 masks → 11,080 families) is checked
 independently too (EXACT_B1 §4a, [P+C]): verified symmetries, 114,845 integer eutaxy certificates, all 291 sets match.
 **[P+C] Second implementations of the remaining exact searches (22 Dec 2026).**

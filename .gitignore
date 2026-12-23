@@ -8,3 +8,5 @@ scripts/mas/**/*.log
 results/stratum17_bb/*.live
 verify/mass_bounds_rs/target/
 verify/mass_bounds_rs/target-fault/
+results/flat_certificates.jsonl
+results/flat_certificates.jsonl.gz

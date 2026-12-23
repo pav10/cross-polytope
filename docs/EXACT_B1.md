@@ -329,6 +329,41 @@ The gate `verify/verify_audit_fast_flat.py` (G9, about 20 s) covers:
 
 msolve gives no certificate, so this is a [Num] cross-check of the [P+C] sympy verdicts, not a replacement.
 
+### 5b. Cofactor certificates [P+C]
+
+The 9,094 exclusions of §5 now come with stored certificates. They are checked by exact polynomial expansion,
+without Gröbner bases (23 Dec 2026). For each family, the critical equations g₁, …, g_m are built by the
+independent construction of `verify/audit_fast_flat.py`: Fraction elimination, the proposed shears checked to be
+tangent, of rank one and independent, and the Leibniz determinant. Their digest is stored. The certificate is one
+of the following:
+
+| kind | claim | what is checked | families |
+|---|---|---|---:|
+| `constant` | unit ideal | some g_i is a nonzero constant | 2,131 |
+| `unit` | unit ideal | Σ h_i g_i = 1 | 6,115 |
+| `relation` | window clear | Σ h_i g_i = q(f₀), q ≠ 0, no real root with 16p³\|D\| ∈ [2/3, 808221/10⁶], both signs (Sturm) | 744 |
+| `value` | window clear | f₀ is a constant outside the window (q = D − f₀) | 104 |
+
+The 35 forced slices are 2 `unit` and 33 `relation`.
+
+- **Production.** `scripts/flat_certificates.py` produces the certificates with Singular 4.3.2 (`lift`, and
+  `eliminate` for q). This is an untrusted producer: about 4 min on 4 cores, 804 CPU-s [Num]. It writes
+  `results/flat_certificates.jsonl.gz` (36 MB, sha256 b3747f12…; regenerated on demand, not committed).
+- **Checker.** `verify/check_flat_certificates.py` rebuilds the equations and compares digests. It expands the
+  identities over ℚ with python-flint and counts the roots of q exactly. It also checks that the certified families
+  are exactly the 9,094 exclusions, with the per-stratum counts of the paper.
+- **Result.** `FLAT CERTIFICATES PASS 9094` (392 s wall on 4 cores [Num]; log
+  `results/replay_check/check_flat_certificates.log`).
+- **Gate.** `verify/verify_flat_certificates.py` (G9, about 20 s) checks 225 stored certificates
+  (`results/flat_certificates_gate.jsonl.gz`), plus four negative controls, each of which is rejected:
+  - a changed cofactor;
+  - a dropped generator;
+  - ζ's own family (11, 200, 2), whose honest relation has the root D* in the window;
+  - a q given a root in the window.
+
+So the §5 exclusions no longer depend on sympy's Buchberger or on msolve. msolve (§5a) remains an extra [Num]
+cross-check.
+
 ### Additional forced zeros and small strata
 
 If m is the mean of signed contacts then its chosen sign also supports
