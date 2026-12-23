@@ -2,7 +2,7 @@ import CrossPolytope.Statement
 import CrossPolytope.Frames
 import CrossPolytope.ZetaAdm
 import CrossPolytope.Local
-import CrossPolytope.Strata
+import CrossPolytope.StrataProof
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -37,8 +37,6 @@ def FrameIn (B : Mat) (s : Fin 39) : Prop := Admissible B ∧ ∃ X, IsFrame B X
 structure Steps : Prop where
   /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
-  /-- Theorem strata (§4) [P+C]: the frame lattice of every frame lies in one of the 39 strata of Table 3. -/
-  strata : ∀ B X : Mat, Admissible B → IsFrame B X → ∃ s, InStratum B X s
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
   /-- Proposition C-6 (§5.4) [P]. -/
@@ -98,7 +96,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
 `1, 2, 3, 4, 5, 11`. -/
 theorem exclusions (H : Steps) {B X : Mat} (hB : Selected B) (hX : IsMaxFrame B X) :
     ∃ s ∈ remainingStrata, InStratum B X s := by
-  obtain ⟨s, hs⟩ := H.strata B X hB.1.1 hX.1
+  obtain ⟨s, hs⟩ := strata hB.1.1 hX.1
   refine ⟨s, ?_, hs⟩
   by_contra hrem
   have h0 : s ≠ 0 := by rintro rfl; exact H.index_one B X hB hX hs
