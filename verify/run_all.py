@@ -148,7 +148,9 @@ def g9():
                         ('verify/verify_polar.py', 'POLAR PASS'),
                         ('verify/verify_final_cells.py', 'FINAL CELLS PASS'),
                         ('verify/verify_small_b1.py', 'SMALL B1 PASS'),
-                        ('verify/verify_common_descent.py', 'COMMON DESCENT PASS')):
+                        ('verify/verify_common_descent.py', 'COMMON DESCENT PASS'),
+                        ('verify/verify_zeta_section.py', 'ZETA SECTION PASS'),
+                        ('verify/verify_strata_generators.py', 'STRATA GENERATORS PASS')):
         out = run([script])
         assert tag in out, (script, out[-400:])
     assert 'POLAR PASS' in run(['verify/verify_polar.py', '--extended'])

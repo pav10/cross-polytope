@@ -66,7 +66,8 @@ verify/               verify_audit.py (external), run_all.py (regression gates),
                       verify_stratum15 (axis case 8/9, candidate 544/625),
                       verify_common_descent (index one: 35 admissibility tests), verify_stratum15_bb (fast part
                       of Theorem 15), verify_stratum8 (Theorem 8 in full, LP-free, ~35 s), verify_stratum0 (Theorem 0's
-                      finite facts + the cut construction on an explicit A4 lattice, < 1 s) - all in G9
+                      finite facts + the cut construction on an explicit A4 lattice, < 1 s), verify_zeta_section (paper §3,
+                      6 s), verify_strata_generators (39 strata by generators, 83 s) - all in G9
 ```
 
 ## Commands

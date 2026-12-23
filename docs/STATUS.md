@@ -25,6 +25,12 @@ the same cover digest f6b833e2… and POLAR AUDIT PASS. The independent review
 (REVIEW_FINAL_CELLS) found no error; its open items are listed there in §3.
 **[P+C]** The B1 cover is certified (EXACT_B1 §3a): 454,804,637 Farkas certificates on all 291 sets were checked by an
 independent replay of the §2 branching, `verify/check_b1_trace.py`. The masks and families equal the archive.
+**[P+C]** Second checks of paper §§3–4 (23 Dec 2026, gate G9). `verify/verify_zeta_section.py` (6 s) re-checks the
+Λ_ζ computations of THEORY §2–3 in the paper's notation: its own enumeration of the Wolff set T (1,156 pairs, equal to
+the audit checker's list), the 2·1,156 inequalities, the contacts, KKT modulo the cubic, rank 13, the kernel and the
+determinant identity, with exact sign tests at ζ by Sturm counts on (5239/10000, 131/250]. `verify/verify_strata_generators.py`
+(83 s) classifies the strata by adding generators, independently of the HNF enumeration: 39 classes, 1,040 lattices,
+the per-index counts of data/strata.json.
 **[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).

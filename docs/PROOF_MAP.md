@@ -14,11 +14,11 @@ computation alone.
 | Step | Statement used | Where | Tag | Computation and its checks |
 |---|---|---|---|---|
 | 0 | Normalisation: packing ⟺ admissibility; D_pack = inf det; det ≥ 2/3 | THEORY §§0–1 (Lemma 1.1, Cor 1.4) | [P] | — |
-| 1 | Upper bound: B(z) is admissible, det minimal at ζ, so D_pack ≤ D* | THEORY §2 (Thm 2.1) | [P+C] | `verify/verify_audit.py` (external audit) |
+| 1 | Upper bound: B(z) is admissible, det minimal at ζ, so D_pack ≤ D* | THEORY §2 (Thm 2.1) | [P+C] | `verify/verify_audit.py` (external audit); `verify/verify_zeta_section.py` (second check, own enumeration of T) |
 | 2 | Existence of a critical lattice; its minimal vectors span | THEORY §4 (Thm 4.1/4.2) | [Cite] Mahler + [P] | — |
 | 3 | Selection: a minimiser inequivalent to Λ_ζ with the most contact pairs. Any uniform bound on the number of minimal vectors suffices: Minkowski's 3⁴−1 for a convex body, or Miller's 20 pairs | FINAL_CELLS §1; THEORY 5.3 | [P] (+ [Cite]) | — |
 | 4 | Necessary conditions at a local minimum: rank ≥ 10, ℓ¹-eutaxy for every facet choice | THEORY §5 (Thm 5.1, 5.2; Lemma 5.0) | [P] | used by B1 (dim ≤ 6) and the §4 filter |
-| 5 | Maximal-determinant frame; 39 strata | THEORY §6 (Thm 6.1, 6.2) | [P] / [P+C] | `scripts/make_strata.py`, gate G1 |
+| 5 | Maximal-determinant frame; 39 strata | THEORY §6 (Thm 6.1, 6.2) | [P] / [P+C] | `scripts/make_strata.py` (HNFs), gate G1; `verify/verify_strata_generators.py` (by generators, G9) |
 | 6a | Exclusion of 15 strata with p ≥ 8 by forced contacts | THEORY_REVIEW §§2–3 | [P+C] | G9 `verify_structural_exclusions.py` |
 | 6b | Strata 28, 31 | BLOCK_COUPLING §§1–3 | [P] | G9 |
 | 6c | Strata 12, 13, 16, 18, 19 | FACET_LAYERS §§1–3 | [P] | G9 |
