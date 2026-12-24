@@ -8,6 +8,8 @@ import CrossPolytope.BLayers
 import CrossPolytope.C725
 import CrossPolytope.C30
 import CrossPolytope.D1S8
+import CrossPolytope.D2S910
+import CrossPolytope.D2S17
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -46,8 +48,16 @@ structure Steps : Prop where
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
   /-- Proposition D1-box (§5.5) [P+C], stratum `15` (stratum `8` is `prop_D1_s8`). -/
   prop_D1_box : ∀ s ∈ ({15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition D2-masses (§5.6) [P+C]. -/
-  prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Proposition D2-masses (§5.6) [P+C], stratum `14` (Lemma D2-affine). Strata `9, 10, 17` are
+  `prop_D2_s910` and `prop_D2_s17`, from the run facts below. -/
+  prop_D2_masses : ∀ s ∈ ({14} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Lemma D2-comp910, stratum `9` [Lean+eval]: the mass-box searches of `cases9` close
+  (`MassBox.fact9`, evaluated by `lake exe massrun facts 9`; 168 167 570 nodes). -/
+  run9 : MassBox.fact9 = true
+  /-- Lemma D2-comp910, stratum `10` [Lean+eval]: `MassBox.fact10` (317 365 042 nodes). -/
+  run10 : MassBox.fact10 = true
+  /-- Lemma D2-comp17 [Lean+eval]: `MassBox.fact17` (46 567 839 nodes). -/
+  run17 : MassBox.fact17 = true
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
   `1, 2, 3, 4, 5, 11`. This is Proposition E2-kept (§6), Proposition F-families (§7) and Theorem G-closing
   (§8); it will be split into these as their data are formalised. -/
@@ -82,7 +92,12 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
   · rcases (by simpa using h : s = 8 ∨ s = 15) with rfl | rfl
     · exact prop_D1_s8 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
     · exact H.prop_D1_box 15 (by simp) B hB
-  · exact H.prop_D2_masses s h B hB
+  · simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl | rfl | rfl
+    · exact prop_D2_s910 (Or.inl rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
+    · exact prop_D2_s910 (Or.inr rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
+    · exact H.prop_D2_masses 14 (by simp) B hB
+    · exact prop_D2_s17 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run17
   · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
   · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
     have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h

@@ -1,13 +1,20 @@
 """Data for `lake exe massrun` (Lean milestone 6d, docs/LEAN.md) and its cross-check against the C++ engine.
 
-  python3 scripts/lean_mass_data.py --write            # lean/CrossPolytope/Run/MassData.lean
+  python3 scripts/lean_mass_data.py --write            # lean/CrossPolytope/D2Data.lean
   python3 scripts/lean_mass_data.py --check 17 [--unlabelled] [--jobs 3]
   python3 scripts/lean_mass_data.py --check 9 --check 10 --jobs 3 [--log results/lean_massrun.log]
   python3 scripts/lean_mass_data.py --controls         # negative controls (must stay unresolved)
+  python3 scripts/lean_mass_data.py --facts 9 --facts 10 --facts 17 --jobs 4 [--log results/lean_facts.log]
 
 The tests, sign patterns and supports are those of verify/verify_pair_bounds.py and verify/verify_stratum17.py
 (imported, so they cannot drift). --check runs the compiled Lean search per case and compares the node count
 with the C++ engine verify/mass_bounds.hpp, case by case; it prints MASSRUN PASS on agreement.
+
+--facts evaluates the run facts fact9 / fact10 / fact17 (lean/CrossPolytope/D2Problems.lean) case by case with
+`massrun facts SID K`, appending one line per case to the log; a rerun skips the cases already in the log
+(resume). The node counts are compared with the C++ logs results/pair_bounds.log and
+results/stratum17_unlabelled.log. It prints FACTS PASS when every case of every requested fact is closed and
+agrees with C++.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -22,7 +29,7 @@ import verify_pair_bounds as PB  # noqa: E402
 import verify_stratum17 as S17  # noqa: E402
 
 LEAN = ROOT / 'lean'
-OUT = LEAN / 'CrossPolytope/Run/MassData.lean'
+OUT = LEAN / 'CrossPolytope/D2Data.lean'
 EXE = LEAN / '.lake/build/bin/massrun'
 
 
@@ -123,14 +130,81 @@ def check(sids, unlabelled, jobs, controls):
     return ok
 
 
+def cpp_counts():
+    """Node counts of the C++ runs, by (sid, case string as massrun prints it)."""
+    import re
+    out = {}
+    for line in (ROOT / 'results/pair_bounds.log').read_text().splitlines():
+        m = re.match(r'(9|10) \((\d+), (\d+), (\d+)\) closed (\d+)$', line)
+        if m:
+            out[(int(m[1]), f'[{m[2]}, {m[3]}, {m[4]}]')] = int(m[5])
+    for line in (ROOT / 'results/stratum17_unlabelled.log').read_text().splitlines():
+        m = re.match(r'mask (\d+) labelled 0 threshold 81 closed (\d+)$', line)
+        if m:
+            out[(17, m[1])] = int(m[2])
+    return out
+
+
+def facts(sids, jobs, log):
+    from concurrent.futures import as_completed
+    import time
+    subprocess.run([str(Path.home() / '.elan/bin/lake'), 'build', 'massrun'], cwd=LEAN, check=True,
+                   capture_output=True)
+    log = Path(log)
+    done = {}
+    if log.exists():
+        for line in log.read_text().splitlines():
+            f = line.split()
+            if f and f[0] == 'fact':
+                done[(int(f[1]), int(f[2]))] = line
+    work = [(sid, k) for sid in sids for k in range(3 if sid == 17 else len(PB.inputs(sid)[0]))]
+    todo = [w for w in work if w not in done]
+    print(f'{len(work) - len(todo)} cases in {log.name}, {len(todo)} to run', flush=True)
+
+    def one(item):
+        sid, k = item
+        t = time.time()
+        r = subprocess.run([str(EXE), 'facts', str(sid), str(k)], capture_output=True, text=True, check=False)
+        f = r.stdout.splitlines()[0].split()
+        return item, ' '.join(f[1:-2]), f[-2], int(f[-1]), time.time() - t
+
+    with ThreadPoolExecutor(jobs) as pool, open(log, 'a') as fh:
+        for fut in as_completed([pool.submit(one, w) for w in todo]):
+            (sid, k), name, status, n, dt = fut.result()
+            line = f'fact {sid} {k} {name} {status} {n} {dt:.0f}s'
+            done[(sid, k)] = line
+            fh.write(line + '\n'); fh.flush()
+            print(line, flush=True)
+    ref = cpp_counts()
+    ok = True
+    for sid in sids:
+        tot = 0
+        for k in range(3 if sid == 17 else len(PB.inputs(sid)[0])):
+            f = done[(sid, k)].split()
+            name, status, n = ' '.join(f[3:-3]), f[-3], int(f[-2])
+            want = ref.get((sid, name))
+            good = status == 'closed' and want == n
+            ok &= good
+            tot += n
+            if not good:
+                print('MISMATCH', sid, name, status, n, 'c++', want)
+        print(f'fact{sid}: {tot} nodes')
+    print('FACTS PASS' if ok else 'FACTS FAIL')
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--check', type=int, action='append', default=[])
     ap.add_argument('--controls', action='store_true')
     ap.add_argument('--unlabelled', action='store_true')
+    ap.add_argument('--facts', type=int, action='append', default=[])
+    ap.add_argument('--log', default=str(ROOT / 'results/lean_facts.log'))
     ap.add_argument('--jobs', type=int, default=3)
     a = ap.parse_args()
+    if a.facts:
+        sys.exit(0 if facts(a.facts, a.jobs, a.log) else 1)
     if a.write:
         write()
     if a.check or a.controls:

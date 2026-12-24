@@ -36,4 +36,10 @@ import CrossPolytope.D1S8Cases
 import CrossPolytope.D1S8
 import CrossPolytope.MassBox
 import CrossPolytope.MassSound
+import CrossPolytope.D2Data
+import CrossPolytope.D2Problems
+import CrossPolytope.D2Glue
+import CrossPolytope.D2S910Words
+import CrossPolytope.D2S910
+import CrossPolytope.D2S17
 import CrossPolytope.Chain

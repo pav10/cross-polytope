@@ -1,37 +1,23 @@
-import CrossPolytope.MassBox
-import CrossPolytope.Run.MassData
+import CrossPolytope.D2Problems
 
 /-!
 # `lake exe massrun`: the mass-box searches in compiled Lean
 
-A cross-check of `MassBox.visit` against the C++ engine `verify/mass_bounds.hpp` (not a proof step; the
-soundness of `visit` is `MassBox.visit_sound`). Node counts must agree with the C++ ones case by case:
-`python3 scripts/lean_mass_data.py --check 9 --check 10 --check 17 --unlabelled`.
-
-usage: `massrun SID (K | all | control) [THRESHOLD] [--unlabelled]`, SID ∈ {9, 10, 17}.
+* `massrun facts SID K`: evaluates the conjunct `(runOne (prob910 tests9 81 c)).1` (resp. `tests10`, or
+  `(runOne (prob17 81 m)).1`) of the run fact `fact9`/`fact10`/`fact17` (D2Problems.lean) for the `K`-th case `c`
+  of `cases9`/`cases10` (resp. mask of `[0, 1, 3]`); `K = all` runs every case in turn.  Driver with resume and
+  the C++ comparison: `python3 scripts/lean_mass_data.py --facts 9 --facts 10 --facts 17 --jobs 4`.
+* `massrun SID (K | all | control) [THRESHOLD] [--unlabelled]`: the 6d cross-check against the C++ engine
+  `verify/mass_bounds.hpp`, including the labelled stratum-17 boxes and the negative controls.
 -/
 
 open MassBox MassData
 
-/-- The initial box: `L_r(A) = N` for every `A ⊇ S_r` (verify/pair_bounds.cpp, verify/stratum17.cpp). -/
-def initBox (support : List Nat) : Array Int := Id.run do
-  let mut l : Array Int := Array.replicate 64 0
-  for r in [0, 1, 2, 3] do
-    for m in List.range 16 do
-      if m &&& support.getD r 0 = support.getD r 0 then
-        l := l.setIfInBounds (16 * r + m) NN
-  return l
-
-/-- Strata 9, 10: a case `(split, a, b)`, index 4, norms ≤ 10. -/
-def prob910 (tests : List (List Int)) (threshold : Int) (case : List Nat) : MProb × Array Int :=
-  let part := 2 ^ case.getD 0 1 - 1
-  let support := [15, 15, part, 15 - part]
-  (mkProb 4 10 threshold [case.getD 1 0, case.getD 2 0, 0, 0] support tests, initBox support)
-
-/-- Stratum 17: a mask of row 1, index 6, norms ≤ 12; labelled: the main-entry bounds of COMMON_FACET §7. -/
-def prob17 (labelled : Bool) (threshold : Int) (mask : Nat) (control : Bool := false) : MProb × Array Int :=
-  let l := initBox [15, 15, 15, 15]
-  -- the negative control: the entries of the witness frame of det 15/16 (verify_stratum17.py, `control`)
+/-- Stratum 17 for the cross-check: labelled boxes (COMMON_FACET §7), and the negative control (the entries of
+the witness frame of det 15/16, verify_stratum17.py). -/
+def prob17x (labelled : Bool) (threshold : Int) (mask : Nat) (control : Bool) : MProb × Array Int :=
+  let P := prob17 threshold mask
+  let l := P.2
   let l := if control then
       [0, 1, 2, 3].foldl (fun l r => [0, 1, 2, 3].foldl (fun l j =>
         raise l (16 * r + 2 ^ j) ((control17.getD r []).getD j 0 * NN / 8)) l) l
@@ -40,29 +26,21 @@ def prob17 (labelled : Bool) (threshold : Int) (mask : Nat) (control : Bool := f
       ((((l.setIfInBounds 1 (NN / 2)).setIfInBounds (16 + 2) (3 * NN / 4)).setIfInBounds (32 + 4) (3 * NN / 8)).setIfInBounds
         (48 + 8) (3 * NN / 8))
     else l
-  (mkProb 6 12 threshold [mask, 0, 0, 0] [15, 15, 15, 15] tests17, l)
+  (P.1, l)
 
-def runOne (P : MProb × Array Int) : Bool × Nat := visit P.1 1000 P.2 0
+/-- The conjuncts of `fact9`, `fact10`, `fact17`, named. -/
+def factCases (sid : Nat) : List (String × (MProb × Array Int)) :=
+  if sid == 17 then [0, 1, 3].map fun m => (toString m, prob17 81 m)
+  else if sid == 9 then cases9.map fun c => (toString c, prob910 tests9 81 c)
+  else cases10.map fun c => (toString c, prob910 tests10 81 c)
 
-def main (args : List String) : IO UInt32 := do
-  let labelled := !args.contains "--unlabelled"
-  let args := args.filter (· != "--unlabelled")
-  let sid := (args.getD 0 "17").toNat!
-  let which := args.getD 1 "all"
-  let threshold : Int := (args.getD 2 "81").toNat!
-  let cases : List (String × (MProb × Array Int)) :=
-    if sid == 17 then
-      let masks := if which == "control" then [0] else if labelled then [0, 2, 4, 6, 12, 14] else [0, 1, 3]
-      masks.map fun m => (toString m, prob17 labelled threshold m (which == "control"))
-    else
-      let tests := if sid == 9 then tests9 else tests10
-      let cs := if which == "control" then [if sid == 9 then control9 else control10]
-        else if sid == 9 then cases9 else cases10
-      cs.map fun c => (toString c, prob910 tests threshold c)
-  let cases := if which == "all" || which == "control" then cases else
+def pick (which : String) (cases : List (String × (MProb × Array Int))) : List (String × (MProb × Array Int)) :=
+  if which == "all" || which == "control" then cases else
     match cases[which.toNat!]? with
     | some c => [c]
     | none => []
+
+def report (sid : Nat) (cases : List (String × (MProb × Array Int))) : IO UInt32 := do
   let mut tot := 0
   let mut ok := true
   for (name, P) in cases do
@@ -71,4 +49,24 @@ def main (args : List String) : IO UInt32 := do
     tot := tot + n
     ok := ok && c
   IO.println s!"nodes {tot}"
-  return if ok then 0 else 1
+  return if ok && !cases.isEmpty then 0 else 1
+
+def main (args : List String) : IO UInt32 := do
+  if args.head? == some "facts" then
+    let sid := (args.getD 1 "17").toNat!
+    return ← report sid (pick (args.getD 2 "all") (factCases sid))
+  let labelled := !args.contains "--unlabelled"
+  let args := args.filter (· != "--unlabelled")
+  let sid := (args.getD 0 "17").toNat!
+  let which := args.getD 1 "all"
+  let threshold : Int := (args.getD 2 "81").toNat!
+  let cases : List (String × (MProb × Array Int)) :=
+    if sid == 17 then
+      let masks := if which == "control" then [0] else if labelled then [0, 2, 4, 6, 12, 14] else [0, 1, 3]
+      masks.map fun m => (toString m, prob17x labelled threshold m (which == "control"))
+    else
+      let tests := if sid == 9 then tests9 else tests10
+      let cs := if which == "control" then [if sid == 9 then control9 else control10]
+        else if sid == 9 then cases9 else cases10
+      cs.map fun c => (toString c, prob910 tests threshold c)
+  report sid (pick which cases)

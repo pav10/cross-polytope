@@ -18,6 +18,18 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lean')
 LAKE = os.environ.get('LAKE', os.path.expanduser('~/.elan/bin/lake'))
 STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
 THEOREMS = [
+    'CrossPolytope.passes_of_frame',
+    'CrossPolytope.inv_initBox',
+    'CrossPolytope.reduce17',
+    'CrossPolytope.s17_data',
+    'CrossPolytope.prop_D2_s17',
+    'CrossPolytope.words_ok9',
+    'CrossPolytope.words_ok10',
+    'CrossPolytope.word_sound',
+    'CrossPolytope.reduce910',
+    'CrossPolytope.d910_9',
+    'CrossPolytope.d910_10',
+    'CrossPolytope.prop_D2_s910',
     'CrossPolytope.theorem_Z_of_steps',
     'CrossPolytope.Dpack_bounds',
     'CrossPolytope.two_thirds_le_det',
