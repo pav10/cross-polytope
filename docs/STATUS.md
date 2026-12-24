@@ -36,6 +36,12 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Paper v1n, 24 December 2026**: Lemma C-block (3) and its proof are removed (paper/cp4-v1n.tex). The new display
+(C-eight) at the end of Step 3 shows that `Y + L ≤ 1` implies `|det X| ≥ 8`, from (1), (2) and `Σ_f ≤ L`. Step 4 and the
+first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had an undefined `F` for `Σ_f`) is gone.
+Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
+they are no longer used by the paper.
+
 **Lean milestone 6c, 24 December 2026 [Lean]**: Proposition C-30 in Lean (lean/CrossPolytope/C30Core.lean,
 C30.lean); the field `prop_C30` leaves `Steps`. The Lean proof shortens the paper's: Lemma C-block (3) is not needed,
 since (1), (2) and `Σ_f ≤ L` give `(2 − Y)(8 − 4L) − 4YΣ_f ≥ 8 − 8(Y + L) + 4Y(L − Σ_f) ≥ 8` whenever `Y + L ≤ 1`, which
