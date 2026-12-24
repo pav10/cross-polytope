@@ -118,6 +118,11 @@ python3 scripts/lean_s15_data.py --write    # D1S15Data.lean + trees results/lea
 cd lean && for k in 0 1 2 3 4; do lake exe boxrun15 $k; done   # run15: `run true`, 1–4 s each; --control fails
 ```
 
+Pitfall (24 Dec): a closed computable constant (`def fact9 : Bool := …`) is evaluated when a compiled program
+that imports its module starts, before `main`. With `fact9`, `fact10`, `fact17` computable, every `massrun`
+process first spent ≈ 8.7 CPU-h on all three facts (a 6-case run took > 8 min instead of 22 s). They are now
+`noncomputable` (the statement is unchanged); keep any future run fact `noncomputable` or a function.
+
 The mass-box search, compiled:
 ```
 cd lean && lake exe massrun 17 all 81 --unlabelled      # compiled mass-box search (not a proof step)

@@ -38,9 +38,11 @@ def prob17 (threshold : Int) (mask : Nat) : MProb × Array Int :=
 /-- One search, with fuel 1000 (the depth is at most 16 · 23). -/
 def runOne (P : MProb × Array Int) : Bool × Nat := visit P.1 1000 P.2 0
 
-/-- The run facts (Lemmas D2-comp910, D2-comp17). -/
-def fact9 : Bool := cases9.all fun c => (runOne (prob910 tests9 81 c)).1
-def fact10 : Bool := cases10.all fun c => (runOne (prob910 tests10 81 c)).1
-def fact17 : Bool := [0, 1, 3].all fun m => (runOne (prob17 81 m)).1
+/-- The run facts (Lemmas D2-comp910, D2-comp17). They are `noncomputable` only so that a compiled program
+importing this module does not evaluate them at start-up (closed constants are initialised eagerly, ≈ 8.7 CPU-h);
+`lake exe massrun facts` evaluates their conjuncts, the same terms, one per process. -/
+noncomputable def fact9 : Bool := cases9.all fun c => (runOne (prob910 tests9 81 c)).1
+noncomputable def fact10 : Bool := cases10.all fun c => (runOne (prob910 tests10 81 c)).1
+noncomputable def fact17 : Bool := [0, 1, 3].all fun m => (runOne (prob17 81 m)).1
 
 end MassBox
