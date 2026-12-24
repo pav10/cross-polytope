@@ -10,6 +10,7 @@ import CrossPolytope.C30
 import CrossPolytope.D1S8
 import CrossPolytope.D2S910
 import CrossPolytope.D2S17
+import CrossPolytope.D1S15
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -46,8 +47,6 @@ structure Steps : Prop where
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition D1-box (§5.5) [P+C], stratum `15` (stratum `8` is `prop_D1_s8`). -/
-  prop_D1_box : ∀ s ∈ ({15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D2-masses (§5.6) [P+C], stratum `14` (Lemma D2-affine). Strata `9, 10, 17` are
   `prop_D2_s910` and `prop_D2_s17`, from the run facts below. -/
   prop_D2_masses : ∀ s ∈ ({14} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
@@ -58,6 +57,9 @@ structure Steps : Prop where
   run10 : MassBox.fact10 = true
   /-- Lemma D2-comp17 [Lean+eval]: `MassBox.fact17` (46 567 839 nodes). -/
   run17 : MassBox.fact17 = true
+  /-- Lemma D1-comp15 [Lean+eval]: the five box searches of stratum `15` have accepting trees
+  (`fact15`; witnesses from `scripts/lean_s15_data.py`, checked by `lake exe boxrun15`). -/
+  run15 : fact15
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
   `1, 2, 3, 4, 5, 11`. This is Proposition E2-kept (§6), Proposition F-families (§7) and Theorem G-closing
   (§8); it will be split into these as their data are formalised. -/
@@ -91,7 +93,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
   · exact prop_C7_25 (by simpa using h) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
   · rcases (by simpa using h : s = 8 ∨ s = 15) with rfl | rfl
     · exact prop_D1_s8 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
-    · exact H.prop_D1_box 15 (by simp) B hB
+    · exact prop_D1_s15 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run15
   · simp only [Finset.mem_insert, Finset.mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl
     · exact prop_D2_s910 (Or.inl rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10

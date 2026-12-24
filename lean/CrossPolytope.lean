@@ -42,4 +42,6 @@ import CrossPolytope.D2Glue
 import CrossPolytope.D2S910Words
 import CrossPolytope.D2S910
 import CrossPolytope.D2S17
+import CrossPolytope.D1S15Data
+import CrossPolytope.D1S15
 import CrossPolytope.Chain

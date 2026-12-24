@@ -3,7 +3,8 @@
 Date: 14 October 2026.  Tags: **[P]** proved (proof here or in `THEORY.md`, section given);
 **[P+C]** proved with an exact finite computation (script named, reproducible);
 **[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open;
-**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`).
+**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`);
+**[Lean+eval]** a Lean Bool fact evaluated by compiled Lean (`lake exe`), not by the kernel.
 
 Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not tagged [P]/[P+C]/[Cite] in a proof.
 
@@ -41,6 +42,19 @@ q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/ch
 first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had an undefined `F` for `Σ_f`) is gone.
 Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
 they are no longer used by the paper.
+
+**Lean milestone 6e, 24 December 2026 [Lean] / [Lean+eval]**: Propositions D1 (stratum 15) and D2-masses
+(strata 9, 10, 17) in Lean. `prop_D1_box` leaves `Steps`; `prop_D2_masses` keeps only stratum 14 (6f).
+* The hand reductions are Lean proofs: Lemma D2-910 (`reduce910`; 2·256 sign patterns to `cases9`/`cases10` by
+  kernel-checked words), Lemma D2-17 (`reduce17`), Lemma D1-cases15 (`reduce15`, five normal forms, `Xs(v) = 960·Y`).
+* New Steps fields, one per stratum, each a closed computational fact about Lean terms, tagged **[Lean+eval]**
+  (evaluated by compiled Lean, not by the kernel; docs/LEAN.md, trust model): `run9`, `run10`, `run17`
+  (`MassBox.factN = true`, `lake exe massrun facts`) and `run15` (accepting trees for the five box problems).
+* `run15` evaluated: all five `run true` (`lake exe boxrun15`, 1–4 s each; leaves 53 700 / 100 988 / 50 503 /
+  29 791 / 83 293; the controls at θ = 6·0.9 fail). Trees from `scripts/lean_s15_data.py` (local cert15*.pkl).
+* `run9`, `run10`, `run17`: `scripts/lean_mass_data.py --facts` (resumable, ≈ 8.7 CPU-h) or
+  `scripts/slurm_lean_facts.sbatch` (47 tasks). Result: see results/lean_facts.log (FACTS PASS pending).
+* `verify_lean.py`: LEAN PASS, standard axioms only.
 
 **Lean milestone 6d part 2, 24 December 2026 [Lean]**: the mass-box search of §5.6 in Lean.
 * `MassBox.visit` (lean/CrossPolytope/MassBox.lean) mirrors `verify/mass_bounds.hpp` step by step.

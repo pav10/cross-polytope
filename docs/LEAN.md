@@ -1,8 +1,10 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 6d (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
-C-6, B-layers, C-7-25, C-30 and D1 for stratum 8 (27 of the 33 excluded strata need no assumption; left: stratum 15
-of D1, D2); the box-search checker of §5.5 and the mass-box checker of §5.6 with their soundness proofs; Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 6e (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
+C-6, B-layers, C-7-25, C-30, D1 (strata 8, 15) and D2 for strata 9, 10, 17; the box-search checker of §5.5 and the
+mass-box checker of §5.6 with their soundness proofs; Theorem exclusions. Of the 33 excluded strata, 27 need no
+assumption, 4 (9, 10, 15, 17) need only their run facts [Lean+eval], stratum 0 is `index_one` and stratum 14 is
+still a Steps field (6f). Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -14,6 +16,13 @@ theorem theorem_Z_of_steps (H : Steps) : TheoremZ
 ```
 
 is proved with Lean's three standard axioms only. Fields are removed one at a time as their proofs are formalised.
+
+**[Lean+eval]** (the `run*` fields): a closed Bool statement about Lean terms (the checker applied to its data)
+whose value `true` was obtained by evaluating those same terms with compiled Lean (`lake exe massrun facts`,
+`lake exe boxrun15`). The kernel did not check the evaluation; the trust is the Lean compiler and runtime, not
+any external program. The search programs are proved sound in Lean, so no other part of the step is assumed.
+For `run15` the witness trees are read from files written by `scripts/lean_s15_data.py`; the parser is not
+trusted, since any parsed `T` with `run … T = true` is a witness.
 
 Searches (decision of 24 Dec 2026): **verified checkers**. A Bool checker is proved sound in Lean, and its run on
 the data is a theorem. When the kernel can afford it (stratum 8: `decide +kernel`, ≈ 18 min), the field is gone. For
@@ -36,7 +45,9 @@ by compiled Lean (`lake exe`) and tagged [Lean+eval]. `native_decide` is not use
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
 | `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
-| `prop_D1_box` (stratum 15), `prop_D2_masses` (9, 10, 14, 17) : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.5–5.6 | [P+C] |
+| `prop_D2_masses` (stratum 14) : the lower bound of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.6, Lemma D2-affine | [P+C] |
+| `run9 : MassBox.fact9 = true`, `run10 : MassBox.fact10 = true`, `run17 : MassBox.fact17 = true` : the mass-box searches of strata 9, 10, 17 close | Lemmas D2-comp910, D2-comp17 | [Lean+eval] |
+| `run15 : fact15` (`∀ k : Fin 5, ∃ T, BoxSearch.run (p15 k) (lo15 k) (hi15 k) T = true`) : the five box searches of stratum 15 have accepting trees | Lemma D1-comp15 | [Lean+eval] |
 | `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
 
 `InM B` (the set 𝓜 of §5), `Selected B` (N maximal in 𝓜) and `FrameIn B s` are defined in Chain.lean;
@@ -85,6 +96,9 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `tightenAll_sound`, `sigma_id`, `exists_sigma`, `ruleStep_sound`, `propagate_sound` (MassSound.lean) | Lemma D2-rules (1) (the row rules), (D2-sigma), Lemma D2-budget, Lemma D2-rules (2) (the unique-σ raise, with the rounding of `verify/mass_bounds.hpp`), the five rounds |
 | `detIv_sound`, `finalB_sound` (MassSound.lean) | Lemma D2-rules (3) (interval Laplace expansion along rows 1, 2) and (4) (the final test at width `2⁻²²`) |
 | `visit_sound`, `search_sound` (MassSound.lean) | Lemma D2-tree for the program `MassBox.visit` (MassBox.lean, a step-by-step mirror of `verify/mass_bounds.hpp`): a closed search gives `θ p < 100 |det X|` for every frame matrix with the sign pattern, supports and tests of the problem in the initial box. Exhausted fuel returns `false`, which is sound |
+| `reduce910`, `words_ok9`, `words_ok10`, `prop_D2_s910` (D2Glue.lean, D2S910.lean, D2S910Words.lean) | Lemma D2-910 and Prop D2-masses for strata 9, 10: B-sign for `(0, 0, 1/2, ±1/2)`, column signs, a row swap and a column permutation give the supports of `prob910`; the 2·256 sign patterns map to `cases9` / `cases10` by kernel-checked words (≤ 6 moves) of tests-preserving moves; then `search_sound` and `run9`, `run10` |
+| `reduce17`, `prop_D2_s17` (D2S17.lean) | Lemma D2-17 and Prop D2-masses for stratum 17: B-sign for `(0,1,1,1)/3`, column signs, the negation of row 1 and a column permutation give mask ∈ {0, 1, 3}; then `search_sound` and `run17` |
+| `frame15`, `reduce15`, `realise15`, `prop_D1_s15` (D1S15.lean, data D1S15Data.lean) | Lemma D1-cases15 and Prop D1 for stratum 15: in the paper frame `Y = X∘π` (π = (3,1,2,4)), B-sign for `(2,2,0,2)/6` and `(0,0,3,±3)/6` gives rows 2–4 of one sign per column and disjoint supports of rows 1, 4; by column permutations and signs, `X₁ ↦ −X₁` and `X₂ ↔ X₃` (the 39 tests are kernel-checked in `Γ₁₅` and closed under both), `|supp X₄| ∈ {1,2,3}` gives the five normal forms (1±), (2), (3±); `Xs(v) = 960·Y` for the scaled parameters, the A rows hold, and `run_sound` with `run15` gives `|det Y| > 6·81/100` |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -93,6 +107,15 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 ```
 cd lean && lake exe cache get && lake build     # fresh checkout: downloads Mathlib's cache (~5 GB)
 python3 verify/verify_lean.py                   # LEAN PASS: build, no sorry/axiom/native_decide, #print axioms
+```
+
+The run facts [Lean+eval]:
+```
+python3 scripts/lean_mass_data.py --facts 17 --facts 9 --facts 10 --jobs 4   # run9/10/17, resumable, ≈ 8.7 CPU-h;
+                                       # FACTS PASS when every conjunct is true with the C++ node count
+sbatch --array=0-46 scripts/slurm_lean_facts.sbatch                          # the same as a job array (one case per task)
+python3 scripts/lean_s15_data.py --write    # D1S15Data.lean + trees results/lean_s15/tree15_k.txt (needs cert15*.pkl)
+cd lean && for k in 0 1 2 3 4; do lake exe boxrun15 $k; done   # run15: `run true`, 1–4 s each; --control fails
 ```
 
 The mass-box search, compiled:
@@ -111,8 +134,7 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. 6e: Lemma D1-cases15 and the stratum-15 run fact; the hand lemmas of D2 (strata 9, 10, 14,
-   17, Lemma D2-affine as a discard hook of `visit`) and their run facts (`visit … = true`, executed by `massrun`,
-   tagged [Lean+eval]). The kernel is out of reach for D2: stratum 8 took ≈ 18 min for 7.7·10⁴ nodes, D2 has ≈ 5·10⁸ (9, 10, 17).
+1. 6f: stratum 14: Lemma D2-affine as a discard hook of `visit`, its soundness, the hand reduction and `run14`
+   [Lean+eval]; then `prop_D2_masses` leaves `Steps`.
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).

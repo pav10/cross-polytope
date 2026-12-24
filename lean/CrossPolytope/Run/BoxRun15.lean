@@ -9,7 +9,7 @@ parser is not trusted (any parsed list is a witness).  Prints the number of tags
 `--control` (third argument): the negative control at the threshold `6 · 0.9`, which must print `run false`.
 -/
 
-open BoxSearch
+open BoxSearch BoxSearch.S15
 
 def ints (ws : List String) : List Int := ws.map String.toInt!
 

@@ -2,7 +2,7 @@
 """Gate for the Lean formalisation (docs/LEAN.md).
 
 1. The sources under lean/CrossPolytope contain no `sorry`, `admit`, `axiom` declaration or `native_decide`.
-2. `lake build` succeeds (the library and the `massrun` executable).
+2. `lake build` succeeds (the library and the `massrun`, `boxrun15` executables).
 3. `#print axioms` of the main theorems lists only Lean's standard axioms
    (propext, Classical.choice, Quot.sound).
 
@@ -23,6 +23,12 @@ THEOREMS = [
     'CrossPolytope.reduce17',
     'CrossPolytope.s17_data',
     'CrossPolytope.prop_D2_s17',
+    'CrossPolytope.s15_data',
+    'CrossPolytope.frame15',
+    'CrossPolytope.realise15',
+    'CrossPolytope.reduce15',
+    'CrossPolytope.s15_det',
+    'CrossPolytope.prop_D1_s15',
     'CrossPolytope.words_ok9',
     'CrossPolytope.words_ok10',
     'CrossPolytope.word_sound',
@@ -125,7 +131,7 @@ def main():
                 m = FORBIDDEN.search(strip_comments(f.read()))
             if m:
                 sys.exit(f'LEAN FAIL: {name} contains {m.group(0).strip()!r}')
-    r = subprocess.run([LAKE, 'build', 'CrossPolytope', 'massrun'], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([LAKE, 'build', 'CrossPolytope', 'massrun', 'boxrun15'], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit('LEAN FAIL: lake build\n' + r.stdout[-3000:] + r.stderr[-3000:])
     if 'sorry' in r.stdout + r.stderr:
