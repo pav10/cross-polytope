@@ -68,6 +68,11 @@ THEOREMS = [
     'CrossPolytope.axis_core',
     'CrossPolytope.window_case',
     'CrossPolytope.prop_C7_25',
+    'CrossPolytope.block_det',
+    'CrossPolytope.det_ge_eight',
+    'CrossPolytope.core30',
+    'CrossPolytope.pre30_det',
+    'CrossPolytope.prop_C30',
     'CrossPolytope.parity',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)

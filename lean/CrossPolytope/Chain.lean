@@ -6,6 +6,7 @@ import CrossPolytope.StrataProof
 import CrossPolytope.Axis
 import CrossPolytope.BLayers
 import CrossPolytope.C725
+import CrossPolytope.C30
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -46,8 +47,6 @@ structure Steps : Prop where
   prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D2-masses (§5.6) [P+C]. -/
   prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition C-30 (§5.4) [P+C]. -/
-  prop_C30 : ∀ B : Mat, FrameIn B 30 → 37 / 45 ≤ |B.det|
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
   `1, 2, 3, 4, 5, 11`. This is Proposition E2-kept (§6), Proposition F-families (§7) and Theorem G-closing
   (§8); it will be split into these as their data are formalised. -/
@@ -86,7 +85,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
     have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h
     push_cast at h2
     linarith
-  · subst h; linarith [H.prop_C30 B hB]
+  · subst h; linarith [prop_C30 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
 
 /-- **Theorem exclusions** (§5): every maximal frame of a selected minimiser lies in one of the strata
 `1, 2, 3, 4, 5, 11`. -/

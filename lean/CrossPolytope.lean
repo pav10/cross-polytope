@@ -26,4 +26,6 @@ import CrossPolytope.BLayers
 import CrossPolytope.WindowGrid
 import CrossPolytope.Window
 import CrossPolytope.C725
+import CrossPolytope.C30Core
+import CrossPolytope.C30
 import CrossPolytope.Chain

@@ -36,6 +36,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 6c, 24 December 2026 [Lean]**: Proposition C-30 in Lean (lean/CrossPolytope/C30Core.lean,
+C30.lean); the field `prop_C30` leaves `Steps`. The Lean proof shortens the paper's: Lemma C-block (3) is not needed,
+since (1), (2) and `Σ_f ≤ L` give `(2 − Y)(8 − 4L) − 4YΣ_f ≥ 8 − 8(Y + L) + 4Y(L − Σ_f) ≥ 8` whenever `Y + L ≤ 1`, which
+covers Step 4 and the first case of Step 5. Table 4 in Lean: 26 of the 33 strata (left: D1-box, D2-masses).
+
 **Lean milestone 6b, 23 December 2026 [Lean]**: Proposition C-7-25 in Lean (lean/CrossPolytope/Window.lean,
 WindowGrid.lean, C725.lean); the field `prop_C7_25` leaves `Steps`. Lemma C-window's grid is checked by
 `decide +kernel` (about 3 min; the bound 5903/1600 is attained at (D, θ, δ) = (33, 31, 13)/40, so it is sharp on the
