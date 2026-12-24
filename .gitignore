@@ -11,3 +11,4 @@ verify/mass_bounds_rs/target-fault/
 results/flat_certificates.jsonl
 results/flat_certificates.jsonl.gz
 lean/.lake/
+results/lean_s15/

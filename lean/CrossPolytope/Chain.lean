@@ -2,7 +2,15 @@ import CrossPolytope.Statement
 import CrossPolytope.Frames
 import CrossPolytope.ZetaAdm
 import CrossPolytope.Local
-import CrossPolytope.Strata
+import CrossPolytope.StrataProof
+import CrossPolytope.Axis
+import CrossPolytope.BLayers
+import CrossPolytope.C725
+import CrossPolytope.C30
+import CrossPolytope.D1S8
+import CrossPolytope.D2S910
+import CrossPolytope.D2S17
+import CrossPolytope.D1S15
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -37,25 +45,21 @@ def FrameIn (B : Mat) (s : Fin 39) : Prop := Admissible B ∧ ∃ X, IsFrame B X
 structure Steps : Prop where
   /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
-  /-- Theorem strata (§4) [P+C]: the frame lattice of every frame lies in one of the 39 strata of Table 3. -/
-  strata : ∀ B X : Mat, Admissible B → IsFrame B X → ∃ s, InStratum B X s
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition C-6 (§5.4) [P]. -/
-  prop_C6 : ∀ B : Mat, FrameIn B 6 → 1 ≤ |B.det|
-  /-- Proposition C-7-25 (§5.4) [P+C]. -/
-  prop_C7_25 : ∀ s ∈ ({7, 25} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition D1-box (§5.5) [P+C]. -/
-  prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition D2-masses (§5.6) [P+C]. -/
-  prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
-  /-- Proposition B-layers (§5.3) [P]. -/
-  prop_B_layers : ∀ s ∈ ({12, 13, 16, 18, 19, 28, 31} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s →
-    5 / 6 ≤ |B.det|
-  /-- Proposition B-forced (§5.2) [P], with the bounds `forcedBound s` of Table 4. -/
-  prop_B_forced : ∀ s ∈ forcedStrata, ∀ B : Mat, FrameIn B s → (forcedBound s : ℝ) ≤ |B.det|
-  /-- Proposition C-30 (§5.4) [P+C]. -/
-  prop_C30 : ∀ B : Mat, FrameIn B 30 → 37 / 45 ≤ |B.det|
+  /-- Proposition D2-masses (§5.6) [P+C], stratum `14` (Lemma D2-affine). Strata `9, 10, 17` are
+  `prop_D2_s910` and `prop_D2_s17`, from the run facts below. -/
+  prop_D2_masses : ∀ s ∈ ({14} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Lemma D2-comp910, stratum `9` [Lean+eval]: the mass-box searches of `cases9` close
+  (`MassBox.fact9`, evaluated by `lake exe massrun facts 9`; 168 167 570 nodes). -/
+  run9 : MassBox.fact9 = true
+  /-- Lemma D2-comp910, stratum `10` [Lean+eval]: `MassBox.fact10` (317 365 042 nodes). -/
+  run10 : MassBox.fact10 = true
+  /-- Lemma D2-comp17 [Lean+eval]: `MassBox.fact17` (46 567 839 nodes). -/
+  run17 : MassBox.fact17 = true
+  /-- Lemma D1-comp15 [Lean+eval]: the five box searches of stratum `15` have accepting trees
+  (`fact15`; witnesses from `scripts/lean_s15_data.py`, checked by `lake exe boxrun15`). -/
+  run15 : fact15
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
   `1, 2, 3, 4, 5, 11`. This is Proposition E2-kept (§6), Proposition F-families (§7) and Theorem G-closing
   (§8); it will be split into these as their data are formalised. -/
@@ -83,22 +87,31 @@ theorem exists_selected {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
 theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 : s ≠ 0) {B : Mat}
     (hB : FrameIn B s) : 81 / 100 < |B.det| := by
   rcases table4_cover s hs h0 with h | h | h | h | h | h | h
-  · subst h; linarith [H.prop_C6 B hB]
-  · exact H.prop_C7_25 s h B hB
-  · exact H.prop_D1_box s h B hB
-  · exact H.prop_D2_masses s h B hB
-  · linarith [H.prop_B_layers s h B hB]
-  · have h1 := H.prop_B_forced s h B hB
+  · subst h
+    obtain ⟨hB', X, hX, hs⟩ := hB
+    linarith [prop_C6 hB' hX hs]
+  · exact prop_C7_25 (by simpa using h) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
+  · rcases (by simpa using h : s = 8 ∨ s = 15) with rfl | rfl
+    · exact prop_D1_s8 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
+    · exact prop_D1_s15 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run15
+  · simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl | rfl | rfl
+    · exact prop_D2_s910 (Or.inl rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
+    · exact prop_D2_s910 (Or.inr rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
+    · exact H.prop_D2_masses 14 (by simp) B hB
+    · exact prop_D2_s17 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run17
+  · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
+  · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
     have h2 : ((81 / 100 : ℚ) : ℝ) < (forcedBound s : ℝ) := by exact_mod_cast forcedBound_gt s h
     push_cast at h2
     linarith
-  · subst h; linarith [H.prop_C30 B hB]
+  · subst h; linarith [prop_C30 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
 
 /-- **Theorem exclusions** (§5): every maximal frame of a selected minimiser lies in one of the strata
 `1, 2, 3, 4, 5, 11`. -/
 theorem exclusions (H : Steps) {B X : Mat} (hB : Selected B) (hX : IsMaxFrame B X) :
     ∃ s ∈ remainingStrata, InStratum B X s := by
-  obtain ⟨s, hs⟩ := H.strata B X hB.1.1 hX.1
+  obtain ⟨s, hs⟩ := strata hB.1.1 hX.1
   refine ⟨s, ?_, hs⟩
   by_contra hrem
   have h0 : s ≠ 0 := by rintro rfl; exact H.index_one B X hB hX hs

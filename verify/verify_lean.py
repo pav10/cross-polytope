@@ -2,7 +2,7 @@
 """Gate for the Lean formalisation (docs/LEAN.md).
 
 1. The sources under lean/CrossPolytope contain no `sorry`, `admit`, `axiom` declaration or `native_decide`.
-2. `lake build` succeeds.
+2. `lake build` succeeds (the library and the `massrun`, `boxrun15` executables).
 3. `#print axioms` of the main theorems lists only Lean's standard axioms
    (propext, Classical.choice, Quot.sound).
 
@@ -18,6 +18,24 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lean')
 LAKE = os.environ.get('LAKE', os.path.expanduser('~/.elan/bin/lake'))
 STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
 THEOREMS = [
+    'CrossPolytope.passes_of_frame',
+    'CrossPolytope.inv_initBox',
+    'CrossPolytope.reduce17',
+    'CrossPolytope.s17_data',
+    'CrossPolytope.prop_D2_s17',
+    'CrossPolytope.s15_data',
+    'CrossPolytope.frame15',
+    'CrossPolytope.realise15',
+    'CrossPolytope.reduce15',
+    'CrossPolytope.s15_det',
+    'CrossPolytope.prop_D1_s15',
+    'CrossPolytope.words_ok9',
+    'CrossPolytope.words_ok10',
+    'CrossPolytope.word_sound',
+    'CrossPolytope.reduce910',
+    'CrossPolytope.d910_9',
+    'CrossPolytope.d910_10',
+    'CrossPolytope.prop_D2_s910',
     'CrossPolytope.theorem_Z_of_steps',
     'CrossPolytope.Dpack_bounds',
     'CrossPolytope.two_thirds_le_det',
@@ -45,7 +63,56 @@ THEOREMS = [
     'CrossPolytope.strata_cert',
     'CrossPolytope.stratumLat_eq',
     'CrossPolytope.exclusions',
+    'CrossPolytope.exists_hnf',
+    'CrossPolytope.quadB_ok',
+    'CrossPolytope.checkH_sound',
+    'CrossPolytope.strata',
+    'CrossPolytope.B_sign',
+    'CrossPolytope.planar_minkowski',
+    'CrossPolytope.witOK_all',
+    'CrossPolytope.blocks_four',
+    'CrossPolytope.blocks_three',
+    'CrossPolytope.prop_B_forced',
+    'CrossPolytope.c6_core',
+    'CrossPolytope.prop_C6',
+    'CrossPolytope.slice_cert',
+    'CrossPolytope.volume_slice',
+    'CrossPolytope.exists_lat_mem',
+    'CrossPolytope.B_layer',
+    'CrossPolytope.layerOK_all',
+    'CrossPolytope.prop_B_layers',
+    'CrossPolytope.gridOK_true',
+    'CrossPolytope.window',
+    'CrossPolytope.axis_core',
+    'CrossPolytope.window_case',
+    'CrossPolytope.prop_C7_25',
+    'CrossPolytope.block_det',
+    'CrossPolytope.det_ge_eight',
+    'CrossPolytope.core30',
+    'CrossPolytope.pre30_det',
+    'CrossPolytope.prop_C30',
     'CrossPolytope.parity',
+    'BoxSearch.polyR_mem',
+    'BoxSearch.MA_det',
+    'BoxSearch.leaf_sound',
+    'BoxSearch.chk_sound',
+    'BoxSearch.run_sound',
+    'BoxSearch.realise',
+    'BoxSearch.case_det',
+    'BoxSearch.reduce8',
+    'BoxSearch.all_solved',
+    'CrossPolytope.pre8_of_frame',
+    'CrossPolytope.pre8_det',
+    'CrossPolytope.prop_D1_s8',
+    'MassBox.tightenAll_sound',
+    'MassBox.sigma_id',
+    'MassBox.exists_sigma',
+    'MassBox.ruleStep_sound',
+    'MassBox.propagate_sound',
+    'MassBox.detIv_sound',
+    'MassBox.finalB_sound',
+    'MassBox.visit_sound',
+    'MassBox.search_sound',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
 
@@ -57,13 +124,14 @@ def strip_comments(src):
 
 def main():
     srcdir = os.path.join(ROOT, 'CrossPolytope')
-    for name in sorted(os.listdir(srcdir)):
+    files = sorted(os.path.relpath(os.path.join(d, n), srcdir) for d, _, ns in os.walk(srcdir) for n in ns)
+    for name in files:
         if name.endswith('.lean'):
             with open(os.path.join(srcdir, name), encoding='utf-8') as f:
                 m = FORBIDDEN.search(strip_comments(f.read()))
             if m:
                 sys.exit(f'LEAN FAIL: {name} contains {m.group(0).strip()!r}')
-    r = subprocess.run([LAKE, 'build'], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([LAKE, 'build', 'CrossPolytope', 'massrun', 'boxrun15'], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit('LEAN FAIL: lake build\n' + r.stdout[-3000:] + r.stderr[-3000:])
     if 'sorry' in r.stdout + r.stderr:

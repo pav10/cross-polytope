@@ -3,7 +3,8 @@
 Date: 14 October 2026.  Tags: **[P]** proved (proof here or in `THEORY.md`, section given);
 **[P+C]** proved with an exact finite computation (script named, reproducible);
 **[Cite]** literature; **[Num]** numerical evidence only; **[Conj]** open;
-**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`).
+**[Lean]** proved in Lean 4 + Mathlib (`lean/`, docs/LEAN.md, gate `verify/verify_lean.py`);
+**[Lean+eval]** a Lean Bool fact evaluated by compiled Lean (`lake exe`), not by the kernel.
 
 Do **not** re-derive anything tagged [P] or [P+C]. Do **not** use anything not tagged [P]/[P+C]/[Cite] in a proof.
 
@@ -35,6 +36,72 @@ the per-index counts of data/strata.json.
 **[P+C]** The 9,094 `fast_flat` exclusions carry cofactor certificates (EXACT_B1 §5b, 23 Dec 2026): unit-ideal and
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
+
+**Paper v1n, 24 December 2026**: Lemma C-block (3) and its proof are removed (paper/cp4-v1n.tex). The new display
+(C-eight) at the end of Step 3 shows that `Y + L ≤ 1` implies `|det X| ≥ 8`, from (1), (2) and `Σ_f ≤ L`. Step 4 and the
+first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had an undefined `F` for `Σ_f`) is gone.
+Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
+they are no longer used by the paper.
+
+**Lean milestone 6e, 24 December 2026 [Lean] / [Lean+eval]**: Propositions D1 (stratum 15) and D2-masses
+(strata 9, 10, 17) in Lean. `prop_D1_box` leaves `Steps`; `prop_D2_masses` keeps only stratum 14 (6f).
+* The hand reductions are Lean proofs: Lemma D2-910 (`reduce910`; 2·256 sign patterns to `cases9`/`cases10` by
+  kernel-checked words), Lemma D2-17 (`reduce17`), Lemma D1-cases15 (`reduce15`, five normal forms, `Xs(v) = 960·Y`).
+* New Steps fields, one per stratum, each a closed computational fact about Lean terms, tagged **[Lean+eval]**
+  (evaluated by compiled Lean, not by the kernel; docs/LEAN.md, trust model): `run9`, `run10`, `run17`
+  (`MassBox.factN = true`, `lake exe massrun facts`) and `run15` (accepting trees for the five box problems).
+* `run15` evaluated: all five `run true` (`lake exe boxrun15`, 1–4 s each; leaves 53 700 / 100 988 / 50 503 /
+  29 791 / 83 293; the controls at θ = 6·0.9 fail). Trees from `scripts/lean_s15_data.py` (local cert15*.pkl).
+* `run9`, `run10`, `run17`: `scripts/lean_mass_data.py --facts` (resumable, ≈ 8.7 CPU-h) or
+  `scripts/slurm_lean_facts.sbatch` (47 tasks). Result: see results/lean_facts.log (FACTS PASS pending).
+* `verify_lean.py`: LEAN PASS, standard axioms only.
+
+**Lean milestone 6d part 2, 24 December 2026 [Lean]**: the mass-box search of §5.6 in Lean.
+* `MassBox.visit` (lean/CrossPolytope/MassBox.lean) mirrors `verify/mass_bounds.hpp` step by step.
+* MassSound.lean proves it sound: Lemmas D2-budget, D2-rules (1)–(4) and D2-tree (`visit_sound`; `search_sound`
+  in frame coordinates, `θ p < 100 |det X|`).
+* Compiled (`lake exe massrun`), its node counts equal the C++ ones case by case on stratum 17: labelled
+  1 665 574, unlabelled 46 567 839 (38 min). Negative controls: same node counts, unresolved.
+* Strata 9, 10: run `scripts/lean_mass_data.py --check 9 --check 10` (log `results/lean_massrun_910.log`).
+* `prop_D2_masses` stays a Steps field. The hand reductions and Lemma D2-affine come in 6e.
+* `verify_lean.py`: LEAN PASS, 77 theorems, standard axioms only.
+
+**Lean milestone 6d part 1, 24 December 2026 [Lean]**: Proposition D1 for stratum 8 in Lean; `prop_D1_box` keeps
+only stratum 15. The box-search checker (lean/CrossPolytope/BoxSearch.lean) is proved sound (BoxSound.lean,
+`run_sound`: Lemma D1-vertex, D1-relax, the tests C1–C5 of D1-closed, the bisection). Lemma D1-cases8 is a Lean proof
+(D1S8Reduce.lean). The 112 cases run in the kernel (`decide +kernel`, 8 files of 116–174 s, ≈ 18 min sequential,
+77 124 nodes). They use the C2–C5 certificate trees of frontA/s8.py, converted by `scripts/lean_d1s8_data.py`, which
+re-checks every leaf with the same integer tests. Control: at 17/5 the same trees fail in 104 of the 112 cases.
+`verify_lean.py`: LEAN PASS, 68 theorems, standard axioms only. Table 4 in Lean: 27 of the 33 strata
+(left: stratum 15 of D1, and D2).
+
+**Lean milestone 6c, 24 December 2026 [Lean]**: Proposition C-30 in Lean (lean/CrossPolytope/C30Core.lean,
+C30.lean); the field `prop_C30` leaves `Steps`. The Lean proof shortens the paper's: Lemma C-block (3) is not needed,
+since (1), (2) and `Σ_f ≤ L` give `(2 − Y)(8 − 4L) − 4YΣ_f ≥ 8 − 8(Y + L) + 4Y(L − Σ_f) ≥ 8` whenever `Y + L ≤ 1`, which
+covers Step 4 and the first case of Step 5. Table 4 in Lean: 26 of the 33 strata (left: D1-box, D2-masses).
+
+**Lean milestone 6b, 23 December 2026 [Lean]**: Proposition C-7-25 in Lean (lean/CrossPolytope/Window.lean,
+WindowGrid.lean, C725.lean); the field `prop_C7_25` leaves `Steps`. Lemma C-window's grid is checked by
+`decide +kernel` (about 3 min; the bound 5903/1600 is attained at (D, θ, δ) = (33, 31, 13)/40, so it is sharp on the
+grid). Lemma C-axis is now one lemma for strata 6, 7 and 25 (`axis_core`). Table 4 in Lean: 25 of the 33 strata.
+
+**Lean milestone 6b part 1, 23 December 2026 [Lean]**: Proposition B-layers (7 strata) in Lean
+(lean/CrossPolytope/Slice.lean, BLayers.lean); the field `prop_B_layers` leaves `Steps`. Lemma B-section is proved
+as the lower bound vol ≥ 20/3 by 20 kernel-checked unimodular simplices (`scripts/lean_layers_cert.py`, which also
+checks that their volumes add up to exactly 20/3), and Minkowski is applied in ℝ⁴ to a cylinder over the slice.
+
+**Lean milestone 6a, 23 December 2026 [Lean]**: Propositions B-forced (15 strata) and C-6 in Lean
+(lean/CrossPolytope/Exclusions.lean, Forced.lean, Axis.lean); the fields `prop_B_forced` and `prop_C6` leave
+`Steps`. Lemma B-graph by kernel-checked witnesses (generator `scripts/lean_table4_cert.py` recomputes the sign-graph
+components and agrees with Table 5 and `verify/verify_support_reduction.py`). Prop C-6 uses a direct choice of
+`c ∈ Γ₆` in place of the projection of Lemma C-axis (same bound `det ≥ 1`); the paper is unchanged.
+
+**Lean milestone 5b, 23 December 2026 [Lean]**: Theorem strata (§4) in Lean (lean/CrossPolytope/HNF.lean,
+StrataCert.lean, StrataCheck0–3.lean, StrataProof.lean), so the field `strata` leaves `Steps`. Column HNF existence;
+a kernel-checked certificate (`decide +kernel`, no `native_decide`) over all 201 677 HNFs of index ≤ 24: each is
+rejected by an explicit short point or matched to one of 1 040 table entries (stratum, signed permutation). Kernel
+time ≈ 530 s; negative control: an HNF with its table entry dropped is refuted by the kernel. Generator:
+`scripts/lean_strata_cert.py --cert` (replays every check in Python; counts per p as in the paper).
 
 **Lean milestone 5a, 23 December 2026 [Lean]**: the 39 strata of Table 3 in Lean (lean/CrossPolytope/Strata.lean; data
 from `scripts/lean_strata_cert.py`, transcription checked against data/strata.json). The step "no selected

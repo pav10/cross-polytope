@@ -1,0 +1,10 @@
+stratum 15 problem 0: tags 107399 leaves 53700 run true
+stratum 15 problem 1: tags 201975 leaves 100988 run true
+stratum 15 problem 2: tags 101005 leaves 50503 run true
+stratum 15 problem 3: tags 59581 leaves 29791 run true
+stratum 15 problem 4: tags 166585 leaves 83293 run true
+stratum 15 problem 0: tags 107399 leaves 53700 run false (control)
+stratum 15 problem 1: tags 201975 leaves 100988 run false (control)
+stratum 15 problem 2: tags 101005 leaves 50503 run false (control)
+stratum 15 problem 3: tags 59581 leaves 29791 run false (control)
+stratum 15 problem 4: tags 166585 leaves 83293 run false (control)
