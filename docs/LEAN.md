@@ -1,7 +1,8 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 6c (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced, C-6,
-B-layers, C-7-25 and C-30 of Table 4 (26 of the 33 excluded strata need no assumption; left: D1, D2); Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 6d, part 1 (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
+C-6, B-layers, C-7-25, C-30 and D1 for stratum 8 (27 of the 33 excluded strata need no assumption; left: stratum 15
+of D1, D2); the box-search checker of §5.5 with its soundness proof; Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -13,8 +14,11 @@ theorem theorem_Z_of_steps (H : Steps) : TheoremZ
 ```
 
 is proved with Lean's three standard axioms only. Fields are removed one at a time as their proofs are formalised.
-The large computations will eventually be checked by Lean programs (via `native_decide`, which adds the compiler
-to the trusted base; a later decision).
+
+Searches (decision of 24 Dec 2026): **verified checkers**. A Bool checker is proved sound in Lean, and its run on
+the data is a theorem. When the kernel can afford it (stratum 8: `decide +kernel`, ≈ 18 min), the field is gone. For
+the larger searches (stratum 15, D2), the field will shrink to the computational fact `checker data = true`, executed
+by compiled Lean (`lake exe`) and tagged [Lean+eval]. `native_decide` is not used, and the axioms stay the standard ones.
 
 ## The statement (`lean/CrossPolytope/Statement.lean`; check it against paper Theorem 1.1)
 * `l1 x = ∑ |xᵢ|`; `lat B = ℤ⁴ B` (rows); `Admissible B :⇔ det B ≠ 0 ∧ ∀ q ∈ ℤ⁴ ∖ 0, ‖qB‖ ≥ 2`;
@@ -32,7 +36,7 @@ to the trusted base; a later decision).
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
 | `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
-| `prop_D1_box`, `prop_D2_masses` : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.2–5.6 | [P], [P+C] |
+| `prop_D1_box` (stratum 15), `prop_D2_masses` (9, 10, 14, 17) : the lower bounds of Table 4 for every admissible lattice with a frame in the stratum (`FrameIn B s`) | §5.5–5.6 | [P+C] |
 | `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
 
 `InM B` (the set 𝓜 of §5), `Selected B` (N maximal in 𝓜) and `FrameIn B s` are defined in Chain.lean;
@@ -73,6 +77,11 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `core30`, `pre30_det`, `prop_C30` (C30Core.lean, C30.lean) | Prop C-30. Step 1 from the lattice (B-sign for `(0,1,1,1)/3`, the six vectors `v_{ijl}`, `w_{ijl}`); the columns are normalised by a sign change and a permutation putting the main coordinates on the diagonal. Each cost inequality is used as `Σ_k min(P_k, N_k) ≤ R`, and Step 3 picks the side of each `min`. Lemma C-block (3) is not needed: (1), (2) and `Σ_f ≤ L` give `|det X| ≥ 8` whenever `Y + L ≤ 1` (`det_ge_eight`), which covers Step 4 and the first case of Step 5. In the second case of Step 5, `c⁺`, `c⁻` are replaced by their bounds `4Σ_f`, `Σ_e/2` (`step5_final`) |
 | `slice_cert`, `volume_slice` (Slice.lean, data LayersData.lean) | Lemma B-section as a lower bound: the slice `{y ∈ ℝ³ : ‖φ(y)‖ < 2}` contains 20 disjoint open unimodular simplices (kernel-checked: inverses, vertex norms 2, a separating form for each of the 190 pairs; generator `scripts/lean_layers_cert.py`, total exactly 10/3), and the open standard simplex has volume ≥ 1/6 (eight reflections cover the ℓ¹ ball of volume 4/3) |
 | `exists_lat_mem`, `B_layer`, `prop_B_layers` (BLayers.lean) | Minkowski for a general convex symmetric body; Prop B-layer by Minkowski on the cylinder `{|σ·x| < 2, ‖x − (σ·x/4)σ‖ < 2}` of volume ≥ 4 · 10/3 (in place of the paper's 3-dimensional Minkowski in `H`, same bound 5/6); Prop B-layers with kernel-checked `r/p ∈ Γ_s` and `H_s w = 𝟙` |
+| `polyR_mem`, `MA_det`, `leaf_sound`, `chk_sound`, `run_sound` (BoxSearch.lean, BoxSound.lean) | §5.5, the box search in integers: Lemma D1-vertex (a multi-affine polynomial on a box lies between its vertex values; `det Xs(v)` is multi-affine when each parameter sits in one row, interpolated by its Möbius coefficients, `polyOK` checks them at `{0,1}ⁿ`), Lemma D1-relax and the leaf tests C1–C5 of Lemma D1-closed (C4/C5 with integer Farkas multipliers, C5 with an affine bound of `M·det − G·v` over the box), and the bisection tree (depth first, cut at the integer midpoint). `run_sound`: if `wfB p n` and `run p lo hi T` hold, every feasible `v` of the box has `|det Xs(v)| > th` |
+| `realise`, `case_det` (D1S8Defs.lean) | stratum 8: the layout of a sign pattern (`mkE`, `mkA`, scaling `S = 5·2²⁴`), `Xs(v) = S·Y` for the parameter vector of a frame `Y` with that pattern; a solved case gives `|det Y| > 81/25` |
+| `reduce8` (D1S8Reduce.lean) | Lemma D1-cases8: by signed column permutations, the swap of rows 1, 2 and the negation of row 3 or 4 (which keep `Pre8` and `|det|`), every frame with `Pre8` gets the pattern of a case in normal form (`CodeOK`) |
+| `all_solved` (D1S8Data0–7.lean, D1S8Cases.lean) | Lemma D1-comp8: 112 cases, 77 124 nodes (the C2–C5 certificate trees of `scripts/mas/strategy_review/frontA/s8.py`, converted and re-checked by `scripts/lean_d1s8_data.py`), one `decide +kernel` theorem per case; ≈ 2–3 min per file, 18 min sequential. Control: at the threshold 17/5 (> 4·68/81) the same trees fail in 104 of the 112 cases (compiled `#eval`) |
+| `pre8_of_frame`, `prop_D1_s8` (D1S8.lean) | Prop D1 for stratum 8: `Pre8` from the frame (B-sign for `(1/2, ±1/2, 0, 0)`, `(0, 0, 1/2, ±1/2)`; the 52 test vectors are kernel-checked in `Γ₈`), so `|det B| > 81/100` |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -86,6 +95,8 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. The rest of Table 4: D1/D2 (box certificates, strata 8, 15, 9, 10, 14, 17) to be decided.
+1. 6d part 2: the mass-box checker of §5.6 (D2) with its soundness proof and a compiled run whose node counts
+   match the C++ ones. 6e: Lemma D1-cases15 and the stratum-15 run fact; the hand lemmas of D2 (strata 9, 10, 14,
+   17, Lemma D2-affine) and their run facts.
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).

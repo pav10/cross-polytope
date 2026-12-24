@@ -74,6 +74,18 @@ THEOREMS = [
     'CrossPolytope.pre30_det',
     'CrossPolytope.prop_C30',
     'CrossPolytope.parity',
+    'BoxSearch.polyR_mem',
+    'BoxSearch.MA_det',
+    'BoxSearch.leaf_sound',
+    'BoxSearch.chk_sound',
+    'BoxSearch.run_sound',
+    'BoxSearch.realise',
+    'BoxSearch.case_det',
+    'BoxSearch.reduce8',
+    'BoxSearch.all_solved',
+    'CrossPolytope.pre8_of_frame',
+    'CrossPolytope.pre8_det',
+    'CrossPolytope.prop_D1_s8',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
 

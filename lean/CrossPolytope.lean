@@ -30,4 +30,8 @@ import CrossPolytope.C30Core
 import CrossPolytope.C30
 import CrossPolytope.BoxSearch
 import CrossPolytope.BoxSound
+import CrossPolytope.D1S8Defs
+import CrossPolytope.D1S8Reduce
+import CrossPolytope.D1S8Cases
+import CrossPolytope.D1S8
 import CrossPolytope.Chain

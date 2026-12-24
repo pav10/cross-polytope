@@ -42,6 +42,15 @@ first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had
 Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
 they are no longer used by the paper.
 
+**Lean milestone 6d part 1, 24 December 2026 [Lean]**: Proposition D1 for stratum 8 in Lean; `prop_D1_box` keeps
+only stratum 15. The box-search checker (lean/CrossPolytope/BoxSearch.lean) is proved sound (BoxSound.lean,
+`run_sound`: Lemma D1-vertex, D1-relax, the tests C1–C5 of D1-closed, the bisection). Lemma D1-cases8 is a Lean proof
+(D1S8Reduce.lean). The 112 cases run in the kernel (`decide +kernel`, 8 files of 116–174 s, ≈ 18 min sequential,
+77 124 nodes). They use the C2–C5 certificate trees of frontA/s8.py, converted by `scripts/lean_d1s8_data.py`, which
+re-checks every leaf with the same integer tests. Control: at 17/5 the same trees fail in 104 of the 112 cases.
+`verify_lean.py`: LEAN PASS, 68 theorems, standard axioms only. Table 4 in Lean: 27 of the 33 strata
+(left: stratum 15 of D1, and D2).
+
 **Lean milestone 6c, 24 December 2026 [Lean]**: Proposition C-30 in Lean (lean/CrossPolytope/C30Core.lean,
 C30.lean); the field `prop_C30` leaves `Steps`. The Lean proof shortens the paper's: Lemma C-block (3) is not needed,
 since (1), (2) and `Σ_f ≤ L` give `(2 − Y)(8 − 4L) − 4YΣ_f ≥ 8 − 8(Y + L) + 4Y(L − Σ_f) ≥ 8` whenever `Y + L ≤ 1`, which

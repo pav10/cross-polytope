@@ -7,6 +7,7 @@ import CrossPolytope.Axis
 import CrossPolytope.BLayers
 import CrossPolytope.C725
 import CrossPolytope.C30
+import CrossPolytope.D1S8
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -43,8 +44,8 @@ structure Steps : Prop where
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition D1-box (§5.5) [P+C]. -/
-  prop_D1_box : ∀ s ∈ ({8, 15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
+  /-- Proposition D1-box (§5.5) [P+C], stratum `15` (stratum `8` is `prop_D1_s8`). -/
+  prop_D1_box : ∀ s ∈ ({15} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Proposition D2-masses (§5.6) [P+C]. -/
   prop_D2_masses : ∀ s ∈ ({9, 10, 14, 17} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Paper §§6–8 [P+C]: there is no selected minimiser all of whose maximal frames lie in the strata
@@ -78,7 +79,9 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
     obtain ⟨hB', X, hX, hs⟩ := hB
     linarith [prop_C6 hB' hX hs]
   · exact prop_C7_25 (by simpa using h) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
-  · exact H.prop_D1_box s h B hB
+  · rcases (by simpa using h : s = 8 ∨ s = 15) with rfl | rfl
+    · exact prop_D1_s8 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
+    · exact H.prop_D1_box 15 (by simp) B hB
   · exact H.prop_D2_masses s h B hB
   · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
   · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
