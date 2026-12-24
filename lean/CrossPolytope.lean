@@ -28,4 +28,6 @@ import CrossPolytope.Window
 import CrossPolytope.C725
 import CrossPolytope.C30Core
 import CrossPolytope.C30
+import CrossPolytope.BoxSearch
+import CrossPolytope.BoxSound
 import CrossPolytope.Chain
