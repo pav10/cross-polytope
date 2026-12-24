@@ -17,3 +17,7 @@ name = "CrossPolytope"
 [[lean_exe]]
 name = "massrun"
 root = "CrossPolytope.Run.MassRun"
+
+[[lean_exe]]
+name = "boxrun15"
+root = "CrossPolytope.Run.BoxRun15"

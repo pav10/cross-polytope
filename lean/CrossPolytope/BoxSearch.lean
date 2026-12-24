@@ -1,4 +1,3 @@
-import Mathlib
 
 /-!
 # Box search (paper §5.5, Lemma D1-vertex, Lemma D1-closed): the checker
@@ -13,6 +12,9 @@ it; every arithmetic step is in `ℤ`, so `decide +kernel` can run it. Soundness
 -/
 
 namespace BoxSearch
+
+local notation "ℤ" => Int
+local notation "ℕ" => Nat
 
 /-! ## Multilinear polynomials and vertex values -/
 
