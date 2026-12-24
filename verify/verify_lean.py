@@ -2,7 +2,7 @@
 """Gate for the Lean formalisation (docs/LEAN.md).
 
 1. The sources under lean/CrossPolytope contain no `sorry`, `admit`, `axiom` declaration or `native_decide`.
-2. `lake build` succeeds.
+2. `lake build` succeeds (the library and the `massrun` executable).
 3. `#print axioms` of the main theorems lists only Lean's standard axioms
    (propext, Classical.choice, Quot.sound).
 
@@ -86,6 +86,15 @@ THEOREMS = [
     'CrossPolytope.pre8_of_frame',
     'CrossPolytope.pre8_det',
     'CrossPolytope.prop_D1_s8',
+    'MassBox.tightenAll_sound',
+    'MassBox.sigma_id',
+    'MassBox.exists_sigma',
+    'MassBox.ruleStep_sound',
+    'MassBox.propagate_sound',
+    'MassBox.detIv_sound',
+    'MassBox.finalB_sound',
+    'MassBox.visit_sound',
+    'MassBox.search_sound',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
 
@@ -97,13 +106,14 @@ def strip_comments(src):
 
 def main():
     srcdir = os.path.join(ROOT, 'CrossPolytope')
-    for name in sorted(os.listdir(srcdir)):
+    files = sorted(os.path.relpath(os.path.join(d, n), srcdir) for d, _, ns in os.walk(srcdir) for n in ns)
+    for name in files:
         if name.endswith('.lean'):
             with open(os.path.join(srcdir, name), encoding='utf-8') as f:
                 m = FORBIDDEN.search(strip_comments(f.read()))
             if m:
                 sys.exit(f'LEAN FAIL: {name} contains {m.group(0).strip()!r}')
-    r = subprocess.run([LAKE, 'build'], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([LAKE, 'build', 'CrossPolytope', 'massrun'], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit('LEAN FAIL: lake build\n' + r.stdout[-3000:] + r.stderr[-3000:])
     if 'sorry' in r.stdout + r.stderr:

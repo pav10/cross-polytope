@@ -1,8 +1,8 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 6d, part 1 (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
+Status: milestone 6d (24 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
 C-6, B-layers, C-7-25, C-30 and D1 for stratum 8 (27 of the 33 excluded strata need no assumption; left: stratum 15
-of D1, D2); the box-search checker of §5.5 with its soundness proof; Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+of D1, D2); the box-search checker of §5.5 and the mass-box checker of §5.6 with their soundness proofs; Theorem exclusions from the remaining Table 4 rows. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
 Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
@@ -82,6 +82,9 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `reduce8` (D1S8Reduce.lean) | Lemma D1-cases8: by signed column permutations, the swap of rows 1, 2 and the negation of row 3 or 4 (which keep `Pre8` and `|det|`), every frame with `Pre8` gets the pattern of a case in normal form (`CodeOK`) |
 | `all_solved` (D1S8Data0–7.lean, D1S8Cases.lean) | Lemma D1-comp8: 112 cases, 77 124 nodes (the C2–C5 certificate trees of `scripts/mas/strategy_review/frontA/s8.py`, converted and re-checked by `scripts/lean_d1s8_data.py`), one `decide +kernel` theorem per case; ≈ 2–3 min per file, 18 min sequential. Control: at the threshold 17/5 (> 4·68/81) the same trees fail in 104 of the 112 cases (compiled `#eval`) |
 | `pre8_of_frame`, `prop_D1_s8` (D1S8.lean) | Prop D1 for stratum 8: `Pre8` from the frame (B-sign for `(1/2, ±1/2, 0, 0)`, `(0, 0, 1/2, ±1/2)`; the 52 test vectors are kernel-checked in `Γ₈`), so `|det B| > 81/100` |
+| `tightenAll_sound`, `sigma_id`, `exists_sigma`, `ruleStep_sound`, `propagate_sound` (MassSound.lean) | Lemma D2-rules (1) (the row rules), (D2-sigma), Lemma D2-budget, Lemma D2-rules (2) (the unique-σ raise, with the rounding of `verify/mass_bounds.hpp`), the five rounds |
+| `detIv_sound`, `finalB_sound` (MassSound.lean) | Lemma D2-rules (3) (interval Laplace expansion along rows 1, 2) and (4) (the final test at width `2⁻²²`) |
+| `visit_sound`, `search_sound` (MassSound.lean) | Lemma D2-tree for the program `MassBox.visit` (MassBox.lean, a step-by-step mirror of `verify/mass_bounds.hpp`): a closed search gives `θ p < 100 |det X|` for every frame matrix with the sign pattern, supports and tests of the problem in the initial box. Exhausted fuel returns `false`, which is sound |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -91,12 +94,25 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 cd lean && lake exe cache get && lake build     # fresh checkout: downloads Mathlib's cache (~5 GB)
 python3 verify/verify_lean.py                   # LEAN PASS: build, no sorry/axiom/native_decide, #print axioms
 ```
+
+The mass-box search, compiled:
+```
+cd lean && lake exe massrun 17 all 81 --unlabelled      # compiled mass-box search (not a proof step)
+python3 scripts/lean_mass_data.py --check 9 --check 10 --jobs 3   # Lean vs C++ node counts, case by case
+python3 scripts/lean_mass_data.py --controls            # negative controls stay unresolved, same node counts
+```
+`massrun` runs `MassBox.visit` compiled. On stratum 17 its node counts equal the C++ ones case by case:
+labelled 1 665 574 (97 s), unlabelled 46 567 839 (20 825 337 + 15 002 011 + 10 740 491, 38 min, one core).
+Controls: 17 at 94/100 with the witness entries, 1 node; 9 at 85/100, 733 410 nodes; both unresolved, as in C++.
+Data: `scripts/lean_mass_data.py --write` → `lean/CrossPolytope/Run/MassData.lean`. It imports the tests and
+cases from verify_pair_bounds.py and verify_stratum17.py, so they cannot drift.
+
 In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathlib checkout in the scratchpad, so
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. 6d part 2: the mass-box checker of §5.6 (D2) with its soundness proof and a compiled run whose node counts
-   match the C++ ones. 6e: Lemma D1-cases15 and the stratum-15 run fact; the hand lemmas of D2 (strata 9, 10, 14,
-   17, Lemma D2-affine) and their run facts.
+1. 6e: Lemma D1-cases15 and the stratum-15 run fact; the hand lemmas of D2 (strata 9, 10, 14,
+   17, Lemma D2-affine as a discard hook of `visit`) and their run facts (`visit … = true`, executed by `massrun`,
+   tagged [Lean+eval]). The kernel is out of reach for D2: stratum 8 took ≈ 18 min for 7.7·10⁴ nodes, D2 has ≈ 5·10⁸ (9, 10, 17).
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).

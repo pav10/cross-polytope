@@ -42,6 +42,16 @@ first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had
 Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
 they are no longer used by the paper.
 
+**Lean milestone 6d part 2, 24 December 2026 [Lean]**: the mass-box search of §5.6 in Lean.
+* `MassBox.visit` (lean/CrossPolytope/MassBox.lean) mirrors `verify/mass_bounds.hpp` step by step.
+* MassSound.lean proves it sound: Lemmas D2-budget, D2-rules (1)–(4) and D2-tree (`visit_sound`; `search_sound`
+  in frame coordinates, `θ p < 100 |det X|`).
+* Compiled (`lake exe massrun`), its node counts equal the C++ ones case by case on stratum 17: labelled
+  1 665 574, unlabelled 46 567 839 (38 min). Negative controls: same node counts, unresolved.
+* Strata 9, 10: run `scripts/lean_mass_data.py --check 9 --check 10` (log `results/lean_massrun_910.log`).
+* `prop_D2_masses` stays a Steps field. The hand reductions and Lemma D2-affine come in 6e.
+* `verify_lean.py`: LEAN PASS, 77 theorems, standard axioms only.
+
 **Lean milestone 6d part 1, 24 December 2026 [Lean]**: Proposition D1 for stratum 8 in Lean; `prop_D1_box` keeps
 only stratum 15. The box-search checker (lean/CrossPolytope/BoxSearch.lean) is proved sound (BoxSound.lean,
 `run_sound`: Lemma D1-vertex, D1-relax, the tests C1–C5 of D1-closed, the bisection). Lemma D1-cases8 is a Lean proof

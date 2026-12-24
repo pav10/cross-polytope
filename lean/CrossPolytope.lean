@@ -34,4 +34,6 @@ import CrossPolytope.D1S8Defs
 import CrossPolytope.D1S8Reduce
 import CrossPolytope.D1S8Cases
 import CrossPolytope.D1S8
+import CrossPolytope.MassBox
+import CrossPolytope.MassSound
 import CrossPolytope.Chain
