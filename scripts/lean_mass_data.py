@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'verify'))
 import verify_pair_bounds as PB  # noqa: E402
 import verify_stratum17 as S17  # noqa: E402
+import verify_stratum14_signs as S14  # noqa: E402
 
 LEAN = ROOT / 'lean'
 OUT = LEAN / 'CrossPolytope/D2Data.lean'
@@ -43,6 +44,27 @@ def lean_list(rows):
     return '[' + ', '.join('[' + ', '.join(map(str, r)) + ']' for r in rows) + ']'
 
 
+def cases14a():
+    """E_1: the `single` list of verify_stratum14_signs.main (2 176 sign patterns)."""
+    return [(a, b, c, d) for a in range(0, 16, 2) for b in (2, 10) for c in range(16) for d in range(c, 16)]
+
+
+def cases14b():
+    """E_2: the 501 balanced representatives, in the order of verify_stratum14_signs."""
+    return list(S14.representatives())
+
+
+def group14(key):
+    """The archived group of an E_2 case: sparse, one-block or remaining."""
+    m = S14.misses(key)
+    return 'sparse' if sum(m) >= 3 else 'one' if sorted(m) == [0, 2] else 'rest'
+
+
+# L14(13/100) in units of 1/200 (verify_stratum14_signs.check_control)
+CONTROL14_ROWS = [(237, 63, -37, 63), (0, 263, 26, -111), (0, 11, 389, 0), (-26, 11, 89, 274)]
+CONTROL14_MASKS = [sum(1 << j for j, x in enumerate(row) if x < 0) for row in CONTROL14_ROWS]
+
+
 def write():
     cases9, t9 = PB.inputs(9)
     cases10, t10 = PB.inputs(10)
@@ -57,6 +79,12 @@ def write():
     parts.append(f'def control10 : List Nat := {list(PB.control(10))}'.replace('(', '[').replace(')', ']'))
     w = list(map(int, S17.control().split()))
     parts.append(f'def control17 : List (List Nat) := {lean_list([w[4*r:4*r+4] for r in range(4)])}')
+    # stratum 14 (verify_stratum14_signs.py): the 12 tests, E_1 (split 1) and E_2 (split 2, with groups)
+    parts.append(f'def tests14 : List (List Int) := {lean_list(S14.tests())}')
+    parts.append(f'def cases14a : List (List Nat) := {lean_list(cases14a())}')
+    parts.append(f'def cases14b : List (List Nat) := {lean_list(cases14b())}')
+    parts.append(f'def control14 : List Nat := {list(CONTROL14_MASKS)}'.replace('(', '[').replace(')', ']'))
+    parts.append(f'def control14e : List Nat := {[abs(x) for row in CONTROL14_ROWS for x in row]}')
     parts += ['', 'end MassData', '']
     OUT.write_text('\n'.join(parts))
     print('wrote', OUT.relative_to(ROOT), len(cases9), len(cases10))
@@ -130,6 +158,38 @@ def check(sids, unlabelled, jobs, controls):
     return ok
 
 
+def cpp14(jobs, log):
+    """Per-case C++ node counts for stratum 14 (verify/stratum14_signs.cpp, one case per run) -> log.
+    Lines `14 a K nodes` (E_1) and `14 b K group nodes` (E_2); the totals must equal the archived ones."""
+    data = '12\n' + ''.join(' '.join(map(str, v)) + '\n' for v in S14.tests())
+    work = [('a', k, 1, key) for k, key in enumerate(cases14a())] + \
+        [('b', k, 2, key) for k, key in enumerate(cases14b())]
+    with tempfile.TemporaryDirectory() as tmp:
+        binary = Path(tmp) / 'signs'
+        subprocess.run(['g++', '-std=c++17', '-O3', '-march=native', str(ROOT / 'verify/stratum14_signs.cpp'),
+                        '-o', str(binary)], check=True)
+
+        def one(item):
+            part, k, split, key = item
+            r = subprocess.run([str(binary)], input=data + f'{split} 1\n' + ' '.join(map(str, key)) + '\n',
+                               stdout=subprocess.PIPE, text=True, check=True)
+            cases, nodes = map(int, r.stdout.split())
+            assert cases == 1
+            return item, nodes
+
+        with ThreadPoolExecutor(jobs) as pool:
+            res = list(pool.map(one, work))
+    lines, tot = [], {}
+    for (part, k, split, key), n in res:
+        grp = '' if part == 'a' else ' ' + group14(key)
+        lines.append(f'14 {part} {k}{grp} {n}')
+        tot[part if part == 'a' else group14(key)] = tot.get(part if part == 'a' else group14(key), 0) + n
+    Path(log).write_text('\n'.join(lines) + '\n')
+    print('c++ stratum 14 totals', tot)
+    assert tot == {'a': 122348, 'sparse': 1746523, 'one': 5939694, 'rest': 443424532}, tot
+    print('CPP14 PASS (archived totals reproduced)')
+
+
 def cpp_counts():
     """Node counts of the C++ runs, by (sid, case string as massrun prints it)."""
     import re
@@ -198,6 +258,7 @@ def main():
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--check', type=int, action='append', default=[])
     ap.add_argument('--controls', action='store_true')
+    ap.add_argument('--cpp14', action='store_true', help='per-case C++ node counts of stratum 14 -> results/stratum14_cases.log')
     ap.add_argument('--unlabelled', action='store_true')
     ap.add_argument('--facts', type=int, action='append', default=[])
     ap.add_argument('--log', default=str(ROOT / 'results/lean_facts.log'))
@@ -205,6 +266,8 @@ def main():
     a = ap.parse_args()
     if a.facts:
         sys.exit(0 if facts(a.facts, a.jobs, a.log) else 1)
+    if a.cpp14:
+        cpp14(a.jobs, ROOT / 'results/stratum14_cases.log')
     if a.write:
         write()
     if a.check or a.controls:
