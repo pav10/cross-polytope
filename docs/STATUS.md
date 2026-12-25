@@ -37,6 +37,13 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Prior art found, 25 December 2026 [Cite] + [P+C]**: Λ_ζ is already in N. Miller's doctoral thesis *Lattices and
+packings of convex bodies* (Aalto, Doctoral Theses 147/2025), §3.2.7. His L₄ has generator matrix (B(z)/2)ᵀ with
+z = (11+α)/21, α the smallest positive root of x³+33x²−2283x+8, and x = 21z−11 turns this cubic into 21³(z³−6z+3)
+(checked exactly), so Λ_ζ = 2L₄. He states local criticality (Thm 3.2.12, details omitted), proves the eutaxy identity
+for polytopes (Prop 3.2.10), and conjectures global criticality (Conj 3.2.1), which Theorem Z proves. The rational
+lattice ℤ⁴B(11/21) is only the arXiv version of his article. Paper v1t (paper/cp4-v1t.tex) attributes accordingly.
+
 **Paper v1s, 25 December 2026** (paper/cp4-v1s.tex): new Corollary 1.2 on lattice rules, [P] given Theorem Z. The
 smallest number ν(δ) of points of a 4-dimensional lattice rule of trigonometric degree δ−1 satisfies ν(δ) > D*δ⁴/16,
 and ν(δ)/δ⁴ → D*/16. An exact enumeration of all sublattices of ℤ⁴ of the relevant indices (scratch program, no gate)
