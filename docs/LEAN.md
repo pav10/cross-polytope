@@ -111,12 +111,17 @@ python3 verify/verify_lean.py                   # LEAN PASS: build, no sorry/axi
 
 The run facts [Lean+eval]:
 ```
-python3 scripts/lean_mass_data.py --facts 17 --facts 9 --facts 10 --jobs 4   # run9/10/17, resumable, ≈ 8.7 CPU-h;
+python3 scripts/lean_mass_data.py --facts 17 --facts 9 --facts 10 --jobs 4   # run9/10/17, resumable, 7.7 CPU-h;
                                        # FACTS PASS when every conjunct is true with the C++ node count
 sbatch --array=0-46 scripts/slurm_lean_facts.sbatch                          # the same as a job array (one case per task)
 python3 scripts/lean_s15_data.py --write    # D1S15Data.lean + trees results/lean_s15/tree15_k.txt (needs cert15*.pkl)
 cd lean && for k in 0 1 2 3 4; do lake exe boxrun15 $k; done   # run15: `run true`, 1–4 s each; --control fails
 ```
+
+Evaluated 24 Dec: **FACTS PASS** (results/lean_facts.log). Stratum 9: 18 cases, 168 167 570 nodes, 2.6 CPU-h;
+10: 26 cases, 317 365 042 nodes, 4.5 CPU-h; 17: 3 masks, 46 567 839 nodes, 0.6 CPU-h; every case equal to C++.
+`run15`: five `run true`, 1–4 s each. In the cloud container a detached run survives only while the session is
+active (the container is reclaimed when idle); use `scripts/slurm_lean_facts.sbatch` for unattended runs.
 
 Pitfall (24 Dec): a closed computable constant (`def fact9 : Bool := …`) is evaluated when a compiled program
 that imports its module starts, before `main`. With `fact9`, `fact10`, `fact17` computable, every `massrun`

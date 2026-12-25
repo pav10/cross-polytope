@@ -52,8 +52,10 @@ they are no longer used by the paper.
   (`MassBox.factN = true`, `lake exe massrun facts`) and `run15` (accepting trees for the five box problems).
 * `run15` evaluated: all five `run true` (`lake exe boxrun15`, 1–4 s each; leaves 53 700 / 100 988 / 50 503 /
   29 791 / 83 293; the controls at θ = 6·0.9 fail). Trees from `scripts/lean_s15_data.py` (local cert15*.pkl).
-* `run9`, `run10`, `run17`: `scripts/lean_mass_data.py --facts` (resumable, ≈ 8.7 CPU-h) or
-  `scripts/slurm_lean_facts.sbatch` (47 tasks). Result: see results/lean_facts.log (FACTS PASS pending).
+* `run9`, `run10`, `run17` evaluated (24 Dec, `scripts/lean_mass_data.py --facts`, results/lean_facts.log):
+  **FACTS PASS**, all 47 conjuncts closed, node counts equal to C++ case by case. Stratum 9: 18 cases,
+  168 167 570 nodes, 2.6 CPU-h; 10: 26 cases, 317 365 042 nodes, 4.5 CPU-h; 17: 3 masks, 46 567 839 nodes,
+  0.6 CPU-h (7.7 CPU-h in all, ≈ 2 h on 4 cores, ≈ 2·10⁴ nodes/s).
 * `verify_lean.py`: LEAN PASS, standard axioms only.
 
 **Lean milestone 6d part 2, 24 December 2026 [Lean]**: the mass-box search of §5.6 in Lean.
