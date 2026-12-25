@@ -11,6 +11,7 @@ import CrossPolytope.D1S8
 import CrossPolytope.D2S910
 import CrossPolytope.D2S17
 import CrossPolytope.D1S15
+import CrossPolytope.D2S14Hand
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -47,9 +48,6 @@ structure Steps : Prop where
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
   /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
   index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
-  /-- Proposition D2-masses (§5.6) [P+C], stratum `14` (Lemma D2-affine). Strata `9, 10, 17` are
-  `prop_D2_s910` and `prop_D2_s17`, from the run facts below. -/
-  prop_D2_masses : ∀ s ∈ ({14} : Finset (Fin 39)), ∀ B : Mat, FrameIn B s → 81 / 100 < |B.det|
   /-- Lemma D2-comp910, stratum `9` [Lean+eval]: the mass-box searches of `cases9` close
   (`MassBox.fact9`, evaluated by `lake exe massrun facts 9`; 168 167 570 nodes). -/
   run9 : MassBox.fact9 = true
@@ -57,6 +55,9 @@ structure Steps : Prop where
   run10 : MassBox.fact10 = true
   /-- Lemma D2-comp17 [Lean+eval]: `MassBox.fact17` (46 567 839 nodes). -/
   run17 : MassBox.fact17 = true
+  /-- Lemma D2-comp14 [Lean+eval]: the searches of `𝓔₁` and `𝓔₂` with the affine rule of Lemma D2-affine close
+  (`MassBox.fact14`, evaluated by `lake exe massrun facts 14`; 122 348 + 451 110 749 nodes). -/
+  run14 : MassBox.fact14 = true
   /-- Lemma D1-comp15 [Lean+eval]: the five box searches of stratum `15` have accepting trees
   (`fact15`; witnesses from `scripts/lean_s15_data.py`, checked by `lake exe boxrun15`). -/
   run15 : fact15
@@ -98,7 +99,7 @@ theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 :
     rcases h with rfl | rfl | rfl | rfl
     · exact prop_D2_s910 (Or.inl rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
     · exact prop_D2_s910 (Or.inr rfl) hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run9 H.run10
-    · exact H.prop_D2_masses 14 (by simp) B hB
+    · exact prop_D2_s14 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run14
     · exact prop_D2_s17 hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2 H.run17
   · linarith [prop_B_layers h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2]
   · have h1 := prop_B_forced h hB.1 hB.2.choose_spec.1 hB.2.choose_spec.2
