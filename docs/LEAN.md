@@ -137,6 +137,11 @@ Controls: 17 at 94/100 with the witness entries, 1 node; 9 at 85/100, 733 410 no
 Data: `scripts/lean_mass_data.py --write` → `lean/CrossPolytope/Run/MassData.lean`. It imports the tests and
 cases from verify_pair_bounds.py and verify_stratum17.py, so they cannot drift.
 
+Stratum 14 (6f): `lake exe massrun facts 14 K` runs case `K` of `fact14` (`visitA` with `affine14`); `massrun 14
+control` gives the L14(13/100) control (closed at 86/100, open at 87/100, as in C++). `run14` evaluated 25 Dec 2026:
+FACTS PASS, 451 233 097 nodes, equal to the C++ counts case by case (results/lean_facts14.log; fallback
+`SID=14 sbatch --array=0-99 scripts/slurm_lean_facts.sbatch`).
+
 In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathlib checkout in the scratchpad, so
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 

@@ -49,8 +49,10 @@ they are no longer used by the paper.
   `affine14_sound`; the cut tests as rules (`mkCut_ok`); `visitA_sound`.
 * The hand reduction (Lemma D2-14hand, the three steps of the proof) is a Lean proof (`s14_main`); the 4 096
   positive-diagonal patterns reach 𝓔₂ by kernel-checked words (`words_ok14`).
-* New Steps field `run14 : MassBox.fact14 = true` [Lean+eval] (`lake exe massrun facts 14`; the Lean node counts
-  equal the C++ ones, per case for 𝓔₁ and per group for 𝓔₂: `scripts/lean_mass_data.py --facts 14`).
+* New Steps field `run14 : MassBox.fact14 = true` [Lean+eval], **evaluated 25 Dec 2026: FACTS PASS**. All 2 677
+  searches close; 451 233 097 nodes (𝓔₁ 122 348, 𝓔₂ 451 110 749), equal to the C++ counts case by case
+  (`results/stratum14_cases.log`). The run was `scripts/lean_mass_data.py --facts 14 --jobs 3` here (≈ 12 CPU-h; longest
+  case 2 h 10 min). Log: results/lean_facts14.log, results/lean_facts14_run.log.
 * `verify_lean.py`: LEAN PASS (108 theorems), standard axioms only.
 
 **Lean milestone 6e, 24 December 2026 [Lean] / [Lean+eval]**: Propositions D1 (stratum 15) and D2-masses
