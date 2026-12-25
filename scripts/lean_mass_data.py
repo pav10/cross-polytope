@@ -202,7 +202,16 @@ def cpp_counts():
         m = re.match(r'mask (\d+) labelled 0 threshold 81 closed (\d+)$', line)
         if m:
             out[(17, m[1])] = int(m[2])
+    log14 = ROOT / 'results/stratum14_cases.log'
+    if log14.exists():
+        for line in log14.read_text().splitlines():
+            f = line.split()
+            out[(14, f'{f[1]} {f[2]}')] = int(f[-1])
     return out
+
+
+def ncases(sid):
+    return 3 if sid == 17 else len(cases14a()) + len(cases14b()) if sid == 14 else len(PB.inputs(sid)[0])
 
 
 def facts(sids, jobs, log):
@@ -217,7 +226,7 @@ def facts(sids, jobs, log):
             f = line.split()
             if f and f[0] == 'fact':
                 done[(int(f[1]), int(f[2]))] = line
-    work = [(sid, k) for sid in sids for k in range(3 if sid == 17 else len(PB.inputs(sid)[0]))]
+    work = [(sid, k) for sid in sids for k in range(ncases(sid))]
     todo = [w for w in work if w not in done]
     print(f'{len(work) - len(todo)} cases in {log.name}, {len(todo)} to run', flush=True)
 
@@ -239,7 +248,7 @@ def facts(sids, jobs, log):
     ok = True
     for sid in sids:
         tot = 0
-        for k in range(3 if sid == 17 else len(PB.inputs(sid)[0])):
+        for k in range(ncases(sid)):
             f = done[(sid, k)].split()
             name, status, n = ' '.join(f[3:-3]), f[-3], int(f[-2])
             want = ref.get((sid, name))
