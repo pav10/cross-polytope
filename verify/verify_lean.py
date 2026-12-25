@@ -113,6 +113,19 @@ THEOREMS = [
     'MassBox.finalB_sound',
     'MassBox.visit_sound',
     'MassBox.search_sound',
+    'MassBox.mkCut_ok',
+    'MassBox.propagateA_sound',
+    'MassBox.visitA_sound',
+    'MassBox.affine14_sound',
+    'CrossPolytope.s14_data',
+    'CrossPolytope.words_ok14',
+    'CrossPolytope.search14_sound',
+    'CrossPolytope.hand2',
+    'CrossPolytope.not_extreme',
+    'CrossPolytope.odd_close',
+    'CrossPolytope.close2',
+    'CrossPolytope.s14_main',
+    'CrossPolytope.prop_D2_s14',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
 

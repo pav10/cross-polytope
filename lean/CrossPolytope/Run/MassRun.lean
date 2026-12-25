@@ -1,4 +1,4 @@
-import CrossPolytope.D2Problems
+import CrossPolytope.D2Problems14
 
 /-!
 # `lake exe massrun`: the mass-box searches in compiled Lean
@@ -51,7 +51,34 @@ def report (sid : Nat) (cases : List (String × (MProb × Array Int))) : IO UInt
   IO.println s!"nodes {tot}"
   return if ok && !cases.isEmpty then 0 else 1
 
+/-- Stratum 14: the conjuncts of `fact14`, named `a K` (𝓔₁) and `b K` (𝓔₂), in the order of the data. -/
+def cases14 : List (String × (MProb × Array Int)) :=
+  (cases14a.zipIdx.map fun (c, k) => (s!"a {k}", prob14 1 81 c)) ++
+    (cases14b.zipIdx.map fun (c, k) => (s!"b {k}", prob14 2 81 c))
+
+def report14 (cases : List (String × (MProb × Array Int))) : IO UInt32 := do
+  let mut tot := 0
+  let mut ok := true
+  for (name, P) in cases do
+    let (c, n) := runOne14 P
+    IO.println s!"14 {name} {if c then "closed" else "unresolved"} {n}"
+    tot := tot + n
+    ok := ok && c
+  IO.println s!"nodes {tot}"
+  return if ok && !cases.isEmpty then 0 else 1
+
 def main (args : List String) : IO UInt32 := do
+  if args.head? == some "facts" && args.getD 1 "" == "14" then
+    return ← report14 (pick (args.getD 2 "all") cases14)
+  if args.head? == some "14" then
+    -- `massrun 14 a` / `14 b` (all of 𝓔₁ / 𝓔₂), `14 control` (closes at 86, open at 87)
+    match args.getD 1 "a" with
+    | "control" =>
+      let (c86, n86) := runOne14 (control14Box 86)
+      let (c87, n87) := runOne14 (control14Box 87)
+      IO.println s!"control14 86 {c86} {n86} 87 {c87} {n87}"
+      return if c86 && !c87 then 0 else 1
+    | part => return ← report14 (cases14.filter fun (name, _) => name.startsWith part)
   if args.head? == some "facts" then
     let sid := (args.getD 1 "17").toNat!
     return ← report sid (pick (args.getD 2 "all") (factCases sid))

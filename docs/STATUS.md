@@ -43,6 +43,18 @@ first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had
 Proposition C-30's bound 37/45 is unchanged. `verify_structural_exclusions.py` still checks the removed part's identities;
 they are no longer used by the paper.
 
+**Lean milestone 6f, 25 December 2026 [Lean] / [Lean+eval]**: Proposition D2-masses for stratum 14 in Lean;
+`prop_D2_masses` leaves `Steps`, so all of Table 4 is in Lean.
+* Lemma D2-affine and the affine discard rule (`MassBox.affine14`, a mirror of `verify/determinant14.hpp`) with
+  `affine14_sound`; the cut tests as rules (`mkCut_ok`); `visitA_sound`.
+* The hand reduction (Lemma D2-14hand, the three steps of the proof) is a Lean proof (`s14_main`); the 4 096
+  positive-diagonal patterns reach 𝓔₂ by kernel-checked words (`words_ok14`).
+* New Steps field `run14 : MassBox.fact14 = true` [Lean+eval], **evaluated 25 Dec 2026: FACTS PASS**. All 2 677
+  searches close; 451 233 097 nodes (𝓔₁ 122 348, 𝓔₂ 451 110 749), equal to the C++ counts case by case
+  (`results/stratum14_cases.log`). The run was `scripts/lean_mass_data.py --facts 14 --jobs 3` here (≈ 12 CPU-h; longest
+  case 2 h 10 min). Log: results/lean_facts14.log, results/lean_facts14_run.log.
+* `verify_lean.py`: LEAN PASS (108 theorems), standard axioms only.
+
 **Lean milestone 6e, 24 December 2026 [Lean] / [Lean+eval]**: Propositions D1 (stratum 15) and D2-masses
 (strata 9, 10, 17) in Lean. `prop_D1_box` leaves `Steps`; `prop_D2_masses` keeps only stratum 14 (6f).
 * The hand reductions are Lean proofs: Lemma D2-910 (`reduce910`; 2·256 sign patterns to `cases9`/`cases10` by
