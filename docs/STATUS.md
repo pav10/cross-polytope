@@ -37,6 +37,11 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Paper v1s, 25 December 2026** (paper/cp4-v1s.tex): new Corollary 1.2 on lattice rules, [P] given Theorem Z. The
+smallest number ν(δ) of points of a 4-dimensional lattice rule of trigonometric degree δ−1 satisfies ν(δ) > D*δ⁴/16,
+and ν(δ)/δ⁴ → D*/16. An exact enumeration of all sublattices of ℤ⁴ of the relevant indices (scratch program, no gate)
+gives ν(2..6) = 2, 9, 16, 45, 68 [P+C], and shows ν(8) > 207 although the bound rounds up to 207.
+
 **Paper v1n, 24 December 2026**: Lemma C-block (3) and its proof are removed (paper/cp4-v1n.tex). The new display
 (C-eight) at the end of Step 3 shows that `Y + L ≤ 1` implies `|det X| ≥ 8`, from (1), (2) and `Σ_f ≤ L`. Step 4 and the
 first case of Step 5 use it, so the vertex enumeration of Step 5 (which also had an undefined `F` for `Σ_f`) is gone.
