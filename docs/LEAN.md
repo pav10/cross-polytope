@@ -1,13 +1,13 @@
 # LEAN.md — the Lean formalisation of Theorem Z
 
-Status: milestone 6f (25 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Propositions B-forced,
-C-6, B-layers, C-7-25, C-30, D1 (strata 8, 15) and D2 (strata 9, 10, 14, 17); the box-search checker of §5.5 and
-the mass-box checker of §5.6, with the affine rule of Lemma D2-affine, with their soundness proofs; Theorem
-exclusions. Of the 33 excluded strata, 27 need no assumption, 5 (9, 10, 14, 15, 17) need only their run facts
-[Lean+eval], and stratum 0 is `index_one`. Table 4 is in Lean. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
+Status: milestone 6g (27 Dec 2026): Λ_ζ admissible; §2 in full; Theorem strata (§4); Theorem indexone (§5.1);
+Propositions B-forced, C-6, B-layers, C-7-25, C-30, D1 (strata 8, 15) and D2 (strata 9, 10, 14, 17); the
+box-search checker of §5.5 and the mass-box checker of §5.6, with the affine rule of Lemma D2-affine, with their
+soundness proofs; Theorem exclusions. Of the 33 excluded strata, 28 need no assumption and 5 (9, 10, 14, 15, 17)
+need only their run facts [Lean+eval]. Table 4 is in Lean. Lean 4.38.0-rc2, Mathlib commit `0388df2`.
 
 ## Trust model: hypotheses first
-Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1m) that is not yet formalised is a field
+Lean proves **"named steps ⇒ Theorem Z"**. Each step of the paper (cp4-v1t) that is not yet formalised is a field
 of the structure `CrossPolytope.Steps` (`lean/CrossPolytope/Chain.lean`). It is a `Prop` with the paper reference
 and tag in its docstring, never an `axiom` and never a `sorry`. The theorem
 
@@ -44,7 +44,6 @@ by compiled Lean (`lake exe`) and tagged [Lean+eval]. `native_decide` is not use
 | field | paper | tag |
 |---|---|---|
 | `mahler : ∃ B, Admissible B ∧ |det B| = Dpack` | Mahler's selection theorem | [Cite] |
-| `index_one` : no maximal frame of a selected minimiser in stratum 0 | §5.1, Thm indexone | [P] |
 | `run9 : MassBox.fact9 = true`, `run10 : MassBox.fact10 = true`, `run17 : MassBox.fact17 = true`, `run14 : MassBox.fact14 = true` : the mass-box searches of strata 9, 10, 17, and those of stratum 14 with the affine rule, close | Lemmas D2-comp910, D2-comp17, D2-comp14 | [Lean+eval] |
 | `run15 : fact15` (`∀ k : Fin 5, ∃ T, BoxSearch.run (p15 k) (lo15 k) (hi15 k) T = true`) : the five box searches of stratum 15 have accepting trees | Lemma D1-comp15 | [Lean+eval] |
 | `remaining` : no selected minimiser has all its maximal frames in strata 1, 2, 3, 4, 5, 11 | §§6–8: Prop E2-kept, Prop F-families, Thm G-closing | [P+C] |
@@ -101,6 +100,11 @@ as their data (sets 𝓚_s, families) are brought into Lean.
 | `det_expand`, `euler`, `qall_bound` (MassAffineAlg.lean); `affine14_sound` (MassAffineSound.lean) | Lemma D2-affine (the expansion of `det (x + Δ)` by rows, Euler `Σ cof·x = 4 det x`, the permanent bound of the remainder) and the rule of eq. (D2-affine) as programmed in `verify/determinant14.hpp` (`MassBox.affine14`, MassAffine.lean): midpoints and radii in units `2⁻⁸`, multipliers `λ ≥ 0` (exact since `2¹⁴ ∣ budget`), summation by parts along the sorted row; a `true` verdict gives `θ p < 100 |det X|` |
 | `search14_sound`, `words_ok14`, `hand2`, `not_extreme`, `odd_close`, `close2`, `s14_main`, `prop_D2_s14` (D2S14.lean, D2S14Hand.lean, D2S14Words.lean) | Lemma D2-14hand and Prop D2-masses for stratum 14: `σ·(5u) ≥ 10`, `τ·(5w) ≥ 10` for the sign vectors of `u, w`; `|H| ∈ {0, 4}` is impossible; `|H|` odd: the third map, column signs and permutations, Lemma D2-14hand (2) (an LP in positive and negative parts plus the test `(2,−3,−1,−1)`), the 𝓔₁ box; `|H| = 2`: a vanishing coordinate of `u` or `w` makes `|H|` odd, else `u > 0`, `H = {1,2}`, a positive diagonal, and a kernel-checked word (≤ 5 of the five generators; `scripts/lean_s14_words.py`) to a representative of 𝓔₂; then `visitA_sound`, `affine14_sound` and `run14` |
 | `frame15`, `reduce15`, `realise15`, `prop_D1_s15` (D1S15.lean, data D1S15Data.lean) | Lemma D1-cases15 and Prop D1 for stratum 15: in the paper frame `Y = X∘π` (π = (3,1,2,4)), B-sign for `(2,2,0,2)/6` and `(0,0,3,±3)/6` gives rows 2–4 of one sign per column and disjoint supports of rows 1, 4; by column permutations and signs, `X₁ ↦ −X₁` and `X₂ ↔ X₃` (the 39 tests are kernel-checked in `Γ₁₅` and closed under both), `|supp X₄| ∈ {1,2,3}` gives the five normal forms (1±), (2), (3±); `Xs(v) = 960·Y` for the scaled parameters, the A rows hold, and `run_sound` with `run15` gives `|det Y| > 6·81/100` |
+| `noExt_seven`, `noExt_sound`, `config_card` (IndexOneConfig.lean) | Lemma A-config: a backtracking search over the 36 normalized vectors of `{-1,0,1}⁴` other than `e₁…e₄` (5 249 nodes, `decide +kernel`, ≈ 25 s), with its soundness proof |
+| `N_eq`, `ten_le_N`, `N_le_ten` (IndexOneCount.lean) | `N` as the number of lexicographically positive `q`; Prop perfection gives `N ≥ 10`; a maximal frame in stratum 0 has integer coordinates in `{-1,0,1}⁴` and unimodular minors, so `N ≤ 10` by Lemma A-config |
+| `quartic`, `trace_sq_nonpos`, `mem_E_of_trace`, `exists_K` (IndexOneTrace.lean) | Lemma E2-trace in the case used: `tr T = 0`, `tr T² ≤ 0` on `E` (second-order expansion of `det(I + tT)`); `dim E ≥ 6` and `E ∩ Sym₄ = 0` give `E ⊕ Sym₄`; the matrix `K = σᵀ(x − y)` of Prop A-eleven lies in `E`, with `K² = 0` and `det(I + tK) = 1` |
+| `zeta_rigid` (ZetaRigid.lean) | the consequence of Thm local used by Lemma E2-shear: no line `B(ζ)(I + sK)`, `s ∈ (−η, 0]`, with `K ≠ 0`, `tr K = 0`, `det(I + sK) = 1`, keeps the 15 contacts of Table 2 at norm `≥ 2` (signs of `qM(ζ)`, Lemma kkt via `adj M(ζ)`, the kernel `span(M₁, U, V)`, the positive definite `s²`-coefficient of (eq:detidentity)); no Taylor expansion |
+| `eleven_le_N`, `not_index_one` (IndexOneShear.lean); `index_one` (Chain.lean) | Lemma E2-shear, Prop A-eleven and Thm indexone. The shear argument takes `τ` as the supremum of the `t ≥ 0` up to which `ℤ⁴B(I + tK)` stays admissible with all old minimal vectors of norm 2 (the paper uses the set `J`); Lemma gap past `τ` and `ten_le_N` give a new minimal vector at `τ`, and `zeta_rigid` keeps `Y_τ` in 𝓜 |
 | `exclusions` (Chain.lean) | Thm exclusions: from `strata`, `index_one` and the Table 4 fields, every maximal frame of a selected minimiser lies in strata 1, 2, 3, 4, 5, 11 |
 | `facet` | Lemma B-facet (§5.3) |
 | `parity` | Lemma E1-parity (§6.1, [Au, Lemma 6.1]) |
@@ -151,6 +155,6 @@ In the cloud container, `lean/.lake/packages/*` are symlinks to a prebuilt Mathl
 `lake build` takes ~30 s. `verify_lean.py` is not part of `run_all.py` (it needs the Lean toolchain).
 
 ## Next milestones
-1. `index_one` (§5.1) in Lean, or the data of §§6–8 (`remaining`).
+1. The data of §§6–8 (`remaining`).
 2. The certificate checkers (B1 traces, cubic certificates) as Lean programs.
 4. Mahler's selection theorem (or keep it as [Cite]).
