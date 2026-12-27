@@ -51,4 +51,9 @@ import CrossPolytope.D2Problems14
 import CrossPolytope.D2S14Words
 import CrossPolytope.D2S14
 import CrossPolytope.D2S14Hand
+import CrossPolytope.IndexOneConfig
+import CrossPolytope.IndexOneCount
+import CrossPolytope.IndexOneTrace
+import CrossPolytope.ZetaRigid
+import CrossPolytope.IndexOneShear
 import CrossPolytope.Chain

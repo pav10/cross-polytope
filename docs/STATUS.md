@@ -37,6 +37,22 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Lean milestone 6g, 27 December 2026 [Lean]**: Theorem indexone (§5.1) in Lean; `index_one` leaves `Steps`, so
+28 of the 33 excluded strata need no assumption and the other 5 only their run facts [Lean+eval].
+* Lemma A-config: a kernel-checked backtracking search (IndexOneConfig.lean, 5 249 nodes, ≈ 25 s) with a soundness
+  proof; it agrees with `verify/verify_index_one_config.py` (largest sets 10).
+* Counting (IndexOneCount.lean): `N` is the number of lexicographically positive `q`; perfection gives `N ≥ 10`, and
+  a maximal frame in stratum 0 gives `N ≤ 10`.
+* Lemma E2-trace in the case used (IndexOneTrace.lean): second-order expansion of `det(I + tT)`, `E ⊕ Sym₄`, and
+  `K = σᵀ(x − y) ∈ E` with `K² = 0`, `det(I + tK) = 1`.
+* Theorem local is used only through `zeta_rigid` (ZetaRigid.lean): no line `B(ζ)(I + sK)`, `s ∈ (−η, 0]`, with
+  `tr K = 0` and constant determinant keeps the 15 contacts at norm ≥ 2. The proof uses Lemma kkt (checked modulo the
+  cubic), the integer kernel `span(M₁, U, V)` and the `s²`-coefficient of (eq:detidentity); no Taylor expansion.
+* Lemma E2-shear and Prop A-eleven (IndexOneShear.lean). The Lean proof takes `τ` as the supremum of the `t ≥ 0` up
+  to which `ℤ⁴B(I + tK)` stays admissible with all old minimal vectors of norm 2, instead of the paper's set `J`.
+  The paper is unchanged.
+* `verify_lean.py`: LEAN PASS (118 theorems), standard axioms only.
+
 **Prior art found, 25 December 2026 [Cite] + [P+C]**: Λ_ζ is already in N. Miller's doctoral thesis *Lattices and
 packings of convex bodies* (Aalto, Doctoral Theses 147/2025), §3.2.7. His L₄ has generator matrix (B(z)/2)ᵀ with
 z = (11+α)/21, α the smallest positive root of x³+33x²−2283x+8, and x = 21z−11 turns this cubic into 21³(z³−6z+3)

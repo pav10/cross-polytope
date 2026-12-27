@@ -126,6 +126,16 @@ THEOREMS = [
     'CrossPolytope.close2',
     'CrossPolytope.s14_main',
     'CrossPolytope.prop_D2_s14',
+    'CrossPolytope.IndexOne.noExt_seven',
+    'CrossPolytope.IndexOne.config_card',
+    'CrossPolytope.IndexOne.N_le_ten',
+    'CrossPolytope.IndexOne.ten_le_N',
+    'CrossPolytope.IndexOne.trace_sq_nonpos',
+    'CrossPolytope.IndexOne.mem_E_of_trace',
+    'CrossPolytope.IndexOne.exists_K',
+    'CrossPolytope.ZetaRigid.zeta_rigid',
+    'CrossPolytope.IndexOne.eleven_le_N',
+    'CrossPolytope.index_one',
 ]
 FORBIDDEN = re.compile(r'\b(sorry|admit|native_decide)\b|^\s*(private\s+)?axiom\s', re.M)
 

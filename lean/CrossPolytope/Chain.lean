@@ -12,6 +12,7 @@ import CrossPolytope.D2S910
 import CrossPolytope.D2S17
 import CrossPolytope.D1S15
 import CrossPolytope.D2S14Hand
+import CrossPolytope.IndexOneShear
 
 /-!
 # The reduction of Theorem Z to named steps
@@ -46,8 +47,6 @@ def FrameIn (B : Mat) (s : Fin 39) : Prop := Admissible B ∧ ∃ X, IsFrame B X
 structure Steps : Prop where
   /-- Mahler's selection theorem [Cite, Ma]: the infimum `D_pack` is attained. -/
   mahler : ∃ B : Mat, Admissible B ∧ |B.det| = Dpack
-  /-- Theorem indexone (§5.1) [P]: a selected minimiser has no maximal frame in stratum `0`. -/
-  index_one : ∀ B X : Mat, Selected B → IsMaxFrame B X → ¬ InStratum B X 0
   /-- Lemma D2-comp910, stratum `9` [Lean+eval]: the mass-box searches of `cases9` close
   (`MassBox.fact9`, evaluated by `lake exe massrun facts 9`; 168 167 570 nodes). -/
   run9 : MassBox.fact9 = true
@@ -84,6 +83,11 @@ theorem exists_selected {B : Mat} (hB : InM B) : ∃ B', Selected B' := by
   rw [hN]
   exact le_csSup hbdd ⟨B', hB', rfl⟩
 
+/-- **Theorem indexone** (§5.1): a selected minimiser has no maximal frame in stratum `0`. -/
+theorem index_one {B X : Mat} (hB : Selected B) (hX : IsMaxFrame B X) : ¬ InStratum B X 0 :=
+  IndexOne.not_index_one hB.1.1 hB.1.2.1 hB.1.2.2
+    (fun B' h1 h2 h3 => hB.2 B' ⟨h1, h2, h3⟩) hX
+
 /-- Every stratum outside `0` and `1, 2, 3, 4, 5, 11` forces `|det| > 81/100` (Table 4). -/
 theorem excluded_det (H : Steps) {s : Fin 39} (hs : s ∉ remainingStrata) (h0 : s ≠ 0) {B : Mat}
     (hB : FrameIn B s) : 81 / 100 < |B.det| := by
@@ -115,7 +119,7 @@ theorem exclusions (H : Steps) {B X : Mat} (hB : Selected B) (hX : IsMaxFrame B 
   obtain ⟨s, hs⟩ := strata hB.1.1 hX.1
   refine ⟨s, ?_, hs⟩
   by_contra hrem
-  have h0 : s ≠ 0 := by rintro rfl; exact H.index_one B X hB hX hs
+  have h0 : s ≠ 0 := by rintro rfl; exact index_one hB hX hs
   have hlt := excluded_det H hrem h0 ⟨hB.1.1, X, hX.1, hs⟩
   have hle : |B.det| ≤ Dstar := hB.1.2.1 ▸ abs_det_Bζ ▸ Dpack_le zeta_admissible
   have := Dstar_lt_Dplus
