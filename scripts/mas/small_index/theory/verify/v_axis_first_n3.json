@@ -1,0 +1,62 @@
+[
+ {
+  "sid": 0,
+  "p": 1,
+  "pairs": 3,
+  "milp": -1.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 1,
+  "p": 2,
+  "pairs": 5,
+  "milp": -1.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 2,
+  "p": 2,
+  "pairs": 3,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 3,
+  "p": 3,
+  "pairs": 4,
+  "milp": -2.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 4,
+  "p": 4,
+  "pairs": 9,
+  "milp": -1.4999999999999998,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-3/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 5,
+  "p": 4,
+  "pairs": 7,
+  "milp": -0.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-1/2",
+  "theory_cert": true
+ }
+]

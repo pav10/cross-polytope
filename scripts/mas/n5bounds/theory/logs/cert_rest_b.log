@@ -1,0 +1,29 @@
+HEARTBEAT 15:01:31 sid=836
+{"n": 5, "sid": 836, "p": 36, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 360, "boxes": 112856, "det":
+CHECK PASS n=5 sid=836 p=36 T=781/2000 leaves=56460: every admissible realization has det > T
+HEARTBEAT 15:01:48 sid=837
+{"n": 5, "sid": 837, "p": 36, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 687, "boxes": 86474, "det": 
+CHECK PASS n=5 sid=837 p=36 T=781/2000 leaves=43269: every admissible realization has det > T
+HEARTBEAT 15:02:12 sid=842
+{"n": 5, "sid": 842, "p": 36, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 363, "boxes": 111616, "det":
+CHECK PASS n=5 sid=842 p=36 T=781/2000 leaves=55840: every admissible realization has det > T
+HEARTBEAT 15:02:31 sid=843
+{"n": 5, "sid": 843, "p": 36, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 363, "boxes": 111616, "det":
+CHECK PASS n=5 sid=843 p=36 T=781/2000 leaves=55840: every admissible realization has det > T
+HEARTBEAT 15:02:48 sid=609
+CHECK PASS n=5 sid=609 p=24 T=781/2000 leaves=286: every admissible realization has det > T
+HEARTBEAT 15:02:49 sid=619
+CHECK PASS n=5 sid=619 p=25 T=781/2000 leaves=467: every admissible realization has det > T
+HEARTBEAT 15:02:50 sid=652
+CHECK PASS n=5 sid=652 p=27 T=781/2000 leaves=506: every admissible realization has det > T
+HEARTBEAT 15:02:51 sid=708
+CHECK PASS n=5 sid=708 p=30 T=781/2000 leaves=535: every admissible realization has det > T
+HEARTBEAT 15:02:52 sid=797
+CHECK PASS n=5 sid=797 p=32 T=781/2000 leaves=393: every admissible realization has det > T
+HEARTBEAT 15:02:53 sid=801
+CHECK PASS n=5 sid=801 p=32 T=781/2000 leaves=401: every admissible realization has det > T
+HEARTBEAT 15:02:53 sid=806
+CHECK PASS n=5 sid=806 p=32 T=781/2000 leaves=393: every admissible realization has det > T
+HEARTBEAT 15:02:55 sid=859
+CHECK PASS n=5 sid=859 p=36 T=781/2000 leaves=380: every admissible realization has det > T
+done

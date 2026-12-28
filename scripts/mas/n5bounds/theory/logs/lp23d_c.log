@@ -1,0 +1,5 @@
+HEARTBEAT 17:43:03 sid=229
+{"n": 5, "sid": 229, "p": 14, "T": "781/2000", "R": [], "blocks": [[0, 1], [2, 3, 4]], "ncons": 591, "boxes": 1291034, "det": 149664, "inf": 277271, "emp": 44366, "lp": 174344, "cuts": 343065, "lpfail": 645389, "unresolved": 0, "candidates": [], "roots": 256, "secs": 2960.97, "closed_fraction": 1.0,
+CHECK PASS n=5 sid=229 p=14 T=781/2000 leaves=645645 (L 174344): every admissible realization has det > T
+check secs 284
+done

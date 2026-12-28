@@ -1,0 +1,80 @@
+[
+ {
+  "name": "n3_minkowski_circ(3,-2,1)",
+  "n": 3,
+  "pairs": 7,
+  "p": 2,
+  "num_maxdet_frames": 1,
+  "minor_distribution": {
+   "0": 6,
+   "1": 28,
+   "2": 1
+  },
+  "strata_of_maxdet_frames": {
+   "2": 1
+  },
+  "lambda1": "6",
+  "det_normalised": "38/27"
+ },
+ {
+  "name": "n4_zeta",
+  "n": 4,
+  "pairs": 15,
+  "p": 4,
+  "num_maxdet_frames": 1,
+  "minor_distribution": {
+   "0": 420,
+   "1": 831,
+   "2": 104,
+   "3": 9,
+   "4": 1
+  },
+  "strata_of_maxdet_frames": {
+   "11": 1
+  }
+ },
+ {
+  "name": "n5_circ(-1,-4,4,5,6)",
+  "n": 5,
+  "pairs": 25,
+  "p": 3,
+  "num_maxdet_frames": 90,
+  "minor_distribution": {
+   "0": 23997,
+   "1": 25872,
+   "2": 3171,
+   "3": 90
+  },
+  "strata_of_maxdet_frames": {
+   "7": 90
+  },
+  "lambda1": "20",
+  "det_normalised": "781/2000"
+ },
+ {
+  "name": "n5_hd_best5_exact_strict_minimal",
+  "pairs": 1,
+  "note": "minimal vectors do not span",
+  "lambda1": "2000071/1000000",
+  "lambda1_float": 2.000071
+ },
+ {
+  "name": "n5_hd_best5_exact_near_contacts(rel 2e-4)",
+  "n": 5,
+  "pairs": 23,
+  "p": 4,
+  "num_maxdet_frames": 11,
+  "minor_distribution": {
+   "0": 15209,
+   "1": 16103,
+   "2": 2165,
+   "3": 161,
+   "4": 11
+  },
+  "strata_of_maxdet_frames": {
+   "17": 2,
+   "18": 7,
+   "20": 2
+  }
+ }
+]

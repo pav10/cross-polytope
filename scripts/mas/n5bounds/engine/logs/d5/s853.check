@@ -1,0 +1,10 @@
+n=5 stratum 853 p=36 TH=7029/500 = 781/2000 * p  N=1024
+CASES-COVER True (patterns 96, shell 24, maximal columns 16, |Aut| 32, cases 7/7) [283.6s]
+case 0: CHECKED True leaves 47 failures 0 0.0s 
+case 1: CHECKED True leaves 53 failures 0 0.0s 
+case 2: CHECKED True leaves 31 failures 0 0.0s 
+case 3: CHECKED True leaves 37 failures 0 0.0s 
+case 4: CHECKED True leaves 62 failures 0 0.0s 
+case 5: CHECKED True leaves 59 failures 0 0.0s 
+case 6: CHECKED True leaves 65 failures 0 0.0s 
+CHECK PASS [284s]

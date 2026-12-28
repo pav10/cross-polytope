@@ -1,0 +1,42 @@
+{"n": 5, "sid": 262, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 185, "boxes": 1380876, "det"
+CHECK PASS n=5 sid=262 p=16 T=781/2000 leaves=690454: every admissible realization has det > T
+{"n": 5, "sid": 272, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 167, "boxes": 972892, "det":
+CHECK PASS n=5 sid=272 p=16 T=781/2000 leaves=486462: every admissible realization has det > T
+{"n": 5, "sid": 287, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 185, "boxes": 1380876, "det"
+CHECK PASS n=5 sid=287 p=16 T=781/2000 leaves=690454: every admissible realization has det > T
+{"n": 5, "sid": 314, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 182, "boxes": 843876, "det":
+CHECK PASS n=5 sid=314 p=16 T=781/2000 leaves=421970: every admissible realization has det > T
+{"n": 5, "sid": 315, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 182, "boxes": 843876, "det":
+CHECK PASS n=5 sid=315 p=16 T=781/2000 leaves=421970: every admissible realization has det > T
+{"n": 5, "sid": 418, "p": 20, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 196, "boxes": 387426, "det":
+CHECK PASS n=5 sid=418 p=20 T=781/2000 leaves=193745: every admissible realization has det > T
+{"n": 5, "sid": 449, "p": 20, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 199, "boxes": 420138, "det":
+CHECK PASS n=5 sid=449 p=20 T=781/2000 leaves=210101: every admissible realization has det > T
+{"n": 5, "sid": 450, "p": 20, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 199, "boxes": 420138, "det":
+CHECK PASS n=5 sid=450 p=20 T=781/2000 leaves=210101: every admissible realization has det > T
+{"n": 5, "sid": 517, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 258, "boxes": 372356, "det":
+CHECK PASS n=5 sid=517 p=24 T=781/2000 leaves=186210: every admissible realization has det > T
+{"n": 5, "sid": 518, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 258, "boxes": 704620, "det":
+CHECK PASS n=5 sid=518 p=24 T=781/2000 leaves=352342: every admissible realization has det > T
+{"n": 5, "sid": 524, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 258, "boxes": 372356, "det":
+CHECK PASS n=5 sid=524 p=24 T=781/2000 leaves=186210: every admissible realization has det > T
+{"n": 5, "sid": 531, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 258, "boxes": 704620, "det":
+CHECK PASS n=5 sid=531 p=24 T=781/2000 leaves=352342: every admissible realization has det > T
+{"n": 5, "sid": 581, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 276, "boxes": 205966, "det":
+CHECK PASS n=5 sid=581 p=24 T=781/2000 leaves=103015: every admissible realization has det > T
+{"n": 5, "sid": 583, "p": 24, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 276, "boxes": 205966, "det":
+CHECK PASS n=5 sid=583 p=24 T=781/2000 leaves=103015: every admissible realization has det > T
+{"n": 5, "sid": 668, "p": 28, "T": "781/2000", "R": [1, 2], "blocks": [[0, 3, 4]], "ncons": 529, "boxes": 166910, "det":
+CHECK PASS n=5 sid=668 p=28 T=781/2000 leaves=83487: every admissible realization has det > T
+{"n": 5, "sid": 736, "p": 32, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 349, "boxes": 163972, "det":
+CHECK PASS n=5 sid=736 p=32 T=781/2000 leaves=82002: every admissible realization has det > T
+{"n": 5, "sid": 763, "p": 32, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 349, "boxes": 474720, "det":
+CHECK PASS n=5 sid=763 p=32 T=781/2000 leaves=237392: every admissible realization has det > T
+{"n": 5, "sid": 780, "p": 32, "T": "781/2000", "R": [1, 2], "blocks": [[0, 3, 4]], "ncons": 355, "boxes": 188244, "det":
+CHECK PASS n=5 sid=780 p=32 T=781/2000 leaves=94154: every admissible realization has det > T
+{"n": 5, "sid": 781, "p": 32, "T": "781/2000", "R": [1, 2], "blocks": [[0, 3, 4]], "ncons": 355, "boxes": 192636, "det":
+CHECK PASS n=5 sid=781 p=32 T=781/2000 leaves=96350: every admissible realization has det > T
+{"n": 5, "sid": 804, "p": 32, "T": "781/2000", "R": [1, 2], "blocks": [[0, 3, 4]], "ncons": 670, "boxes": 105902, "det":
+CHECK PASS n=5 sid=804 p=32 T=781/2000 leaves=52983: every admissible realization has det > T
+{"n": 5, "sid": 807, "p": 32, "T": "781/2000", "R": [1, 3], "blocks": [[0, 2, 4]], "ncons": 619, "boxes": 88770, "det": 
+CHECK PASS n=5 sid=807 p=32 T=781/2000 leaves=44417: every admissible realization has det > T

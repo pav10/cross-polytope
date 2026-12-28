@@ -1,0 +1,384 @@
+[
+ {
+  "sid": 0,
+  "p": 1,
+  "pairs": 4,
+  "milp": -2.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 1,
+  "p": 2,
+  "pairs": 6,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 2,
+  "p": 2,
+  "pairs": 4,
+  "milp": -3.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-7/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 3,
+  "p": 2,
+  "pairs": 4,
+  "milp": -4.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-4",
+  "theory_cert": true
+ },
+ {
+  "sid": 4,
+  "p": 3,
+  "pairs": 5,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 5,
+  "p": 3,
+  "pairs": 4,
+  "milp": -4.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-9/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 6,
+  "p": 4,
+  "pairs": 10,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 7,
+  "p": 4,
+  "pairs": 8,
+  "milp": -2.5,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-5/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 8,
+  "p": 4,
+  "pairs": 8,
+  "milp": -4.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-4",
+  "theory_cert": true
+ },
+ {
+  "sid": 9,
+  "p": 4,
+  "pairs": 6,
+  "milp": -5.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5",
+  "theory_cert": true
+ },
+ {
+  "sid": 10,
+  "p": 4,
+  "pairs": 6,
+  "milp": -4.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-9/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 11,
+  "p": 4,
+  "pairs": 4,
+  "milp": -5.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5",
+  "theory_cert": true
+ },
+ {
+  "sid": 12,
+  "p": 4,
+  "pairs": 5,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 13,
+  "p": 5,
+  "pairs": 5,
+  "milp": -3.5000000000000004,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-7/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 14,
+  "p": 5,
+  "pairs": 4,
+  "milp": -5.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5",
+  "theory_cert": true
+ },
+ {
+  "sid": 15,
+  "p": 6,
+  "pairs": 7,
+  "milp": -5.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-11/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 16,
+  "p": 6,
+  "pairs": 7,
+  "milp": -3.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-7/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 17,
+  "p": 6,
+  "pairs": 5,
+  "milp": -4.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-9/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 18,
+  "p": 6,
+  "pairs": 7,
+  "milp": -2.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 19,
+  "p": 7,
+  "pairs": 5,
+  "milp": -4.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-4",
+  "theory_cert": true
+ },
+ {
+  "sid": 20,
+  "p": 8,
+  "pairs": 16,
+  "milp": -5.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5",
+  "theory_cert": true
+ },
+ {
+  "sid": 21,
+  "p": 8,
+  "pairs": 12,
+  "milp": -4.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-9/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 22,
+  "p": 8,
+  "pairs": 12,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 23,
+  "p": 8,
+  "pairs": 10,
+  "milp": -2.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 24,
+  "p": 8,
+  "pairs": 10,
+  "milp": -1.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 25,
+  "p": 8,
+  "pairs": 8,
+  "milp": -4.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-4",
+  "theory_cert": true
+ },
+ {
+  "sid": 26,
+  "p": 8,
+  "pairs": 8,
+  "milp": -2.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 27,
+  "p": 8,
+  "pairs": 10,
+  "milp": -1.9999999999999996,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 28,
+  "p": 8,
+  "pairs": 7,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3",
+  "theory_cert": true
+ },
+ {
+  "sid": 29,
+  "p": 9,
+  "pairs": 8,
+  "milp": -2.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-2",
+  "theory_cert": true
+ },
+ {
+  "sid": 30,
+  "p": 9,
+  "pairs": 5,
+  "milp": -5.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-11/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 31,
+  "p": 10,
+  "pairs": 8,
+  "milp": -3.0,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-5/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 32,
+  "p": 12,
+  "pairs": 13,
+  "milp": -1.5,
+  "first_order_exact": true,
+  "den": 1,
+  "slope": "-3/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 33,
+  "p": 12,
+  "pairs": 11,
+  "milp": -2.5,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-5/2",
+  "theory_cert": true
+ },
+ {
+  "sid": 34,
+  "p": 16,
+  "pairs": 20,
+  "milp": 0.0,
+  "first_order_exact": false,
+  "theory_cert": null
+ },
+ {
+  "sid": 35,
+  "p": 16,
+  "pairs": 18,
+  "milp": -1.7500000000000002,
+  "first_order_exact": true,
+  "den": 2,
+  "slope": "-7/4",
+  "theory_cert": true
+ },
+ {
+  "sid": 36,
+  "p": 16,
+  "pairs": 14,
+  "milp": 0.0,
+  "first_order_exact": false,
+  "theory_cert": null
+ },
+ {
+  "sid": 37,
+  "p": 16,
+  "pairs": 11,
+  "milp": -1.0408340855860843e-16,
+  "first_order_exact": false,
+  "theory_cert": null
+ },
+ {
+  "sid": 38,
+  "p": 18,
+  "pairs": 16,
+  "milp": 0.0,
+  "first_order_exact": false,
+  "theory_cert": null
+ }
+]

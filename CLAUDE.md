@@ -55,6 +55,8 @@ scripts/              make_strata, zeta_frame, stageA_run, stageB_faces_zeta, st
 data/                 strata.json, zeta.json, audit_certificate.json, wolff test sets, catalog
 results/              outputs + logs of runs
 docs/STRATUM15_BB.md, RANK_ONE.md, AXIS_FIBER.md, HEAVY_STRATA.md, HIGHER_DIM.md   18 Dec 2026 multi-agent theory pass
+docs/SMALL_INDEX.md       28 Dec 2026 small-index lemma (local form false in n = 5) and local leaf certificates
+docs/N5_BOUNDS.md         28 Dec 2026 n = 5 det bounds at 781/2000 for p >= 5: 370/891 strata excluded (scripts/mas/n5bounds/)
 docs/STRATEGY_REVIEW.md   18 Dec 2026 whole-strategy review (engine triage, certification gap, route ranking)
 scripts/stratum15_bb/ Theorem 15 certificate: run_cert.sh (build + 2 exact checkers + cover; ~25 min on 4 cores)
 scripts/stratum8_bb/  Theorem 8 certificate checkers: run_cert.sh (~10 min; the gate verify_stratum8.py is the third)

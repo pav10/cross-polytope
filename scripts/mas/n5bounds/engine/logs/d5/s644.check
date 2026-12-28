@@ -1,0 +1,5 @@
+n=5 stratum 644 p=27 TH=21087/2000 = 781/2000 * p  N=1024
+CASES-COVER True (patterns 4, shell 10, maximal columns 8, |Aut| 6, cases 2/2) [75.9s]
+case 0: CHECKED True leaves 60 failures 0 0.0s 
+case 1: CHECKED True leaves 62 failures 0 0.0s 
+CHECK PASS [76s]

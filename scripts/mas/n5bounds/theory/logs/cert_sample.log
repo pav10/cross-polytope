@@ -1,0 +1,9 @@
+CHECK PASS n=5 sid=775 p=32 T=781/2000 leaves=46357: every admissible realization has det > T
+check secs 5
+{"n": 5, "sid": 413, "p": 20, "T": "781/2000", "R": [2, 3], "blocks": [[0, 1, 4]], "ncons": 196, "boxes": 387426, "det": 13231, "inf": 114008, "emp": 66506, "unresolved": 0, "candidates": [], "roots":
+CHECK PASS n=5 sid=413 p=20 T=781/2000 leaves=193745: every admissible realization has det > T
+check secs 22
+{"n": 5, "sid": 258, "p": 16, "T": "781/2000", "R": [3, 4], "blocks": [[0, 1, 2]], "ncons": 167, "boxes": 843160, "det": 58902, "inf": 250992, "emp": 111702, "unresolved": 0, "candidates": [], "roots"
+CHECK PASS n=5 sid=258 p=16 T=781/2000 leaves=421596: every admissible realization has det > T
+check secs 53
+done

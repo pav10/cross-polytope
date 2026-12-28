@@ -8,6 +8,10 @@ index p, Λ = ΓX admissible (‖v‖₁ ≥ 2 on Λ∖0), det Λ = |det X|/p, D
 
 ## 0. Summary
 
+> **Update (28 Dec 2026, docs/SMALL_INDEX.md).** The small-index conjecture below is false for local minima in n = 5
+> (107 certified strict local minima with p ≥ 5); its global form is open. The optimum indices are 2, 4, 3 if the
+> circulant is optimal in n = 5, and `hd_best5_exact.json` has one minimal pair (its contacts were lost in rounding).
+
 > **Superseded bound (18 Dec 2026, STRATEGY_REVIEW §4).** The Cools–Govaert circulant circ(−1,−4,4,5,6) gives
 > **D₅ ≤ 781/2000 = 0.3905** [P+C], 3.8 % below the 0.4057546 below. It is a strict local minimum: 25 contact
 > pairs, contact rank 25 = n², exact positive multipliers; its max-det index is 3. circ(−3,−4,5,4,9,3) gives
