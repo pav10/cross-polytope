@@ -10,7 +10,7 @@ R5 = {r['id']: r for r in json.load(open('r_induct.json'))}
 import re
 # sids whose certificate passed the independent replay (check_blockbb / check_blocklp logs)
 PASS = set()
-for f in glob.glob('logs/cert_*.log') + glob.glob('logs/lp23c_*.log'):
+for f in glob.glob('logs/cert_*.log') + glob.glob('logs/lp23c_*.log') + glob.glob('logs/lp23d_*.log'):
     for l in open(f):
         m = re.match(r'CHECK PASS n=5 sid=(\d+) ', l)
         if m:

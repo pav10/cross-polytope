@@ -1,0 +1,27 @@
+HEARTBEAT 16:53:48 sid=229
+{"n": 5, "sid": 229, "p": 14, "T": "781/2000", "R": [], "blocks": [[0, 1], [2, 3, 4]], "ncons": 591, "boxes": 608220, "det": 84309, "inf": 124524, "emp": 19779, "lp": 75525, "cuts": 161316, "lpfail": 304082, "unresolved": 201, "candidates": [], "roots": 256, "secs": 1500.0, "closed_fraction": 0.2477
+HEARTBEAT 17:18:49 sid=342
+{"n": 5, "sid": 342, "p": 16, "T": "781/2000", "R": [], "blocks": [[0, 3, 4], [1, 2]], "ncons": 687, "boxes": 525722, "det": 37042, "inf": 124721, "emp": 18522, "lp": 82704, "cuts": 141020, "lpfail": 262733, "unresolved": 0, "candidates": [], "roots": 256, "secs": 1289.75, "closed_fraction": 1.0, "c
+CHECK PASS n=5 sid=342 p=16 T=781/2000 leaves=262989 (L 82704): every admissible realization has det > T
+check secs 92
+HEARTBEAT 17:41:52 sid=370
+{"n": 5, "sid": 370, "p": 18, "T": "781/2000", "R": [], "blocks": [[0, 1, 4], [2, 3]], "ncons": 753, "boxes": 255312, "det": 12752, "inf": 63919, "emp": 10590, "lp": 40523, "cuts": 66829, "lpfail": 127528, "unresolved": 0, "candidates": [], "roots": 256, "secs": 618.16, "closed_fraction": 1.0, "clos
+CHECK PASS n=5 sid=370 p=18 T=781/2000 leaves=127784 (L 40523): every admissible realization has det > T
+check secs 50
+HEARTBEAT 17:53:01 sid=400
+{"n": 5, "sid": 400, "p": 18, "T": "781/2000", "R": [], "blocks": [[0, 4], [1, 2, 3]], "ncons": 739, "boxes": 296064, "det": 12243, "inf": 76153, "emp": 12965, "lp": 46799, "cuts": 77777, "lpfail": 147904, "unresolved": 0, "candidates": [], "roots": 256, "secs": 783.3, "closed_fraction": 1.0, "close
+CHECK PASS n=5 sid=400 p=18 T=781/2000 leaves=148160 (L 46799): every admissible realization has det > T
+check secs 53
+HEARTBEAT 18:06:59 sid=467
+{"n": 5, "sid": 467, "p": 20, "T": "781/2000", "R": [], "blocks": [[0, 3], [1, 2, 4]], "ncons": 857, "boxes": 171392, "det": 6653, "inf": 41223, "emp": 7007, "lp": 30941, "cuts": 46812, "lpfail": 85568, "unresolved": 0, "candidates": [], "roots": 256, "secs": 421.35, "closed_fraction": 1.0, "closed"
+CHECK PASS n=5 sid=467 p=20 T=781/2000 leaves=85824 (L 30941): every admissible realization has det > T
+check secs 43
+HEARTBEAT 18:14:44 sid=489
+{"n": 5, "sid": 489, "p": 22, "T": "781/2000", "R": [], "blocks": [[0, 1], [2, 3, 4]], "ncons": 875, "boxes": 166274, "det": 3064, "inf": 44531, "emp": 8860, "lp": 26810, "cuts": 42071, "lpfail": 83009, "unresolved": 0, "candidates": [], "roots": 256, "secs": 449.7, "closed_fraction": 1.0, "closed":
+CHECK PASS n=5 sid=489 p=22 T=781/2000 leaves=83265 (L 26810): every admissible realization has det > T
+check secs 38
+HEARTBEAT 18:22:52 sid=505
+{"n": 5, "sid": 505, "p": 22, "T": "781/2000", "R": [], "blocks": [[0, 1, 2], [3, 4]], "ncons": 853, "boxes": 230512, "det": 12767, "inf": 60405, "emp": 10286, "lp": 31926, "cuts": 61839, "lpfail": 115128, "unresolved": 0, "candidates": [], "roots": 256, "secs": 622.68, "closed_fraction": 1.0, "clos
+CHECK PASS n=5 sid=505 p=22 T=781/2000 leaves=115384 (L 31926): every admissible realization has det > T
+check secs 45
+done

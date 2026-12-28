@@ -39,11 +39,11 @@ q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/ch
 
 **n = 5 stratum-wide determinant bounds, 28 December 2026** (docs/N5_BOUNDS.md; multi-agent pass, four tracks, each
 checked by an independent verifier; `scripts/mas/n5bounds/`). Target: det > T = 781/2000 on every n = 5 stratum with p ≥ 5.
-* [P+C] 341 of the 891 strata with p ≥ 5 are excluded at T. By rule: R1 block rule 213 ([P]); block B&B R4 41 and R4′
-  19; R5 (induction through the n = 4 exclusions) 5; a dimension-generic port of the STRATUM15 box engine 77, of which
+* [P+C] 370 of the 891 strata with p ≥ 5 are excluded at T. By rule: R1 block rule 213 ([P]); block B&B R4 41 and R4′
+  34; R5 (induction through the n = 4 exclusions) 5; a dimension-generic port of the STRATUM15 box engine 91, of which
   14 overlap the block rules. Every B&B exclusion passed an independent exact replay.
-* [Num] 14 more are closed by the box engine with the exact check not yet run; 536 are open. These include all 8
-  strata with p ≥ 5 local minima (d = 20), and 517 connected strata with 5–20 free parameters.
+* 521 are open: 517 connected strata with 5–20 free parameters (including all 8 with p ≥ 5 local minima, d = 20) and
+  4 of pattern 1+4.
 * [P+C] 615 strata with p ≥ 5 have an exact admissible lattice above T with a max-det frame there (upper bounds on the
   stratum minima). [Num] No lattice with p ≥ 5 below T was found; the lowest is still 0.40221668 (stratum 25).
 * [P+C] Fixed-list relaxations (r ≤ 3) cannot prove the target on 40 strata: exact frames satisfy the list below T

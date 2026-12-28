@@ -194,8 +194,8 @@ not bounds.
 
 ## 6. What this changes, and next steps
 
-> **Update 28 Dec 2026:** step 1 below was attempted (docs/N5_BOUNDS.md). 341 of the 891 strata with p ≥ 5 are
-> excluded at 781/2000 [P+C]. The 8 local-minimum strata and 517 connected strata remain open.
+> **Update 28 Dec 2026:** step 1 below was attempted (docs/N5_BOUNDS.md). 370 of the 891 strata with p ≥ 5 are
+> excluded at 781/2000 [P+C]. 517 connected strata (including the 8 local-minimum strata) and 4 of pattern 1+4 remain open.
 
 1. **Restate the target globally.** For n = 5: every admissible lattice whose max-det frame lies in a stratum with
    p ≥ 5 has det > 781/2000. This is a stratum-wide bound and must be sharp to about 3 % on strata 25, 26, 37, 39,

@@ -15,12 +15,11 @@ complete, as HIGHER_DIM does.
 
 | status at T = 781/2000 | strata with p ≥ 5 | tag |
 |---|---|---|
-| excluded | **341** | [P+C] (R1 alone: [P]) |
-| closed by the box engine, exact check not yet run | 14 | [Num] |
-| open | 536 | — |
+| excluded | **370** | [P+C] (R1 alone: [P]) |
+| open | 521 | — |
 | total | 891 | |
 
-* Of the 550 strata not excluded, 497 have an exact admissible lattice with det > T and a max-det frame in that
+* Of the 521 strata not excluded, 471 have an exact admissible lattice with det > T and a max-det frame in that
   stratum (an upper bound on the stratum minimum [P+C], §4). No lattice with p ≥ 5 below T was found [Num].
 * No rule claims any of the 8 strata that carry certified p ≥ 5 local minima (25, 26, 37, 38, 39, 45, 47, 79); the
   script asserts it.
@@ -28,19 +27,19 @@ complete, as HIGHER_DIM does.
   known values are 3.0–4.6 % above T.
 * The lowest lattice with p ≥ 5 is still the stratum-25 minimum, det 0.40221668, 3.00 % above T.
 
-## 1. Exclusions (341, [P+C])
+## 1. Exclusions (370, [P+C])
 
 | rule | strata | engine | checker |
 |---|---|---|---|
 | R1 block rule (HIGHER_DIM §1.5) | 213 | exact Fractions | two independent implementations agree |
 | R4 block box B&B | 41 | `theory/blockbb.py` | `theory/check_blockbb.py` |
-| R4′ block B&B with LP leaves | 19 | `theory/blocklp.py` | `theory/check_blocklp.py` |
+| R4′ block B&B with LP leaves | 34 | `theory/blocklp.py` | `theory/check_blocklp.py` |
 | R5 induction through n = 4 exclusions | 5 | `theory/r_induct.py` | — ([P] given the n = 4 results) |
-| dimension-generic box B&B | 77 | `engine/bbn.py` | `engine/check.py` |
+| dimension-generic box B&B | 91 | `engine/bbn.py` | `engine/check.py` |
 
-The union is 341: 14 strata are closed by both the block B&B (R4, R4′ or R5) and the generic engine, which
-cross-checks two independent codes. Counts by rule in `exclusions_T.json`: R1 213, BB alone 63, R4 alone 30, R4′
-alone 17, R5 alone 4, R4+BB 11, R4′+BB 2, R5+BB 1.
+The union is 370: 14 strata are closed by both the block B&B (R4, R4′ or R5) and the generic engine, which
+cross-checks two independent codes. Counts by rule in `exclusions_T.json`: R1 213, BB alone 77, R4 alone 30, R4′
+alone 32, R5 alone 4, R4+BB 11, R4′+BB 2, R5+BB 1.
 
 * **R1** [P + Cite]. An exact block decomposition forced by the shell (equality in the triangle inequality forces
   disjoint supports). det Λ = ∏(p_a det L_a)/p with D₁ = D₂ = 2, D₃ = 38/27 (Minkowski) and D₄ ≥ 2/3. It excludes
@@ -71,25 +70,27 @@ Checker fix after the verifier's report. `check_blockbb.py` and `check_blocklp.p
 c_B = 0 and rhs ≤ 2p (the zero residue lifts it), which is not a valid row. No shipped certificate has such a row
 (all 67 scanned). Both checkers now reject it, and the tamper test t4 fails as it must.
 
-## 2. Not yet exact (14, [Num])
+## 2. Second session (28 Dec 2026): the cheap remainder
 
-The generic engine closed 39 more strata with d ≤ 5 (89 and 701–859, list in `engine/REPORT.md` §5.1). Their exact
-check was stopped at the 3 CPU-h budget. 25 of the 39 are already excluded by R4/R4′/R5, which leaves 14 new ones.
-Run `engine/checkall.sh d5` before counting them.
+* The generic engine had closed 39 more strata with d ≤ 5 whose exact check was stopped at the budget. 25 of them
+  were already excluded by R4/R4′/R5. The other 14 (89, 701, 712, 728, 744, 754, 756, 779, 787, 803, 805, 830, 834,
+  853) now pass `engine/check.py` (`engine/check14.sh`, 2–6 min each).
+* R4′ with certificates closed all 15 open strata of pattern 2+3 (189, 229, 341, 342, 343, 370, 399, 400, 446, 467,
+  487, 489, 491, 505, 614; p ≤ 24), each replayed by `check_blocklp.py` (logs `theory/logs/lp23d_*.log`). Times were
+  6–25 min, except 229: 25 % in 1500 s, closed in 2961 s on a second run.
 
 Stratum 55 (p = 8): 14 of 17 cases closed, and 3 are open at the 60 s cap.
 
-## 3. Open (536) and why
+## 3. Open (521) and why
 
 | kind | count | obstruction |
 |---|---|---|
 | connected (no block structure) | 517 | no structural rule. The box engine costs ≈ 140 CPU-h per stratum at d = 10 (one Knuth probe, stratum 51; likely an underestimate) and is out of reach at d ≥ 12 |
-| pattern 2+3 with p ≤ 24 | 15 | the generic engine excluded 7 of the 22; the rest were not run (budget). R4′ forecast 4–25 min each [Num]; stratum 589 closed in 215 s without a certificate |
-| pattern 1+4 | 4 | the generic engine excluded 4 of the 11 and closed 3 more [Num]; R4′ (12 parameters) closed 0.02 % of stratum 812 in 90 s |
-| of all 536: no sign pattern forced by the shell, d = 20 | 260 (incl. all 8 local-minimum strata) | a box of half-width 32/1024 around the circulant does not close in 60 s |
+| pattern 1+4 | 4 (391, 600, 809, 812) | the generic engine excluded 7 of the 11; R4′ (12 parameters) closed 0.02 % of stratum 812 in 90 s |
+| of all 521: no sign pattern forced by the shell, d = 20 | 260 (incl. all 8 local-minimum strata) | a box of half-width 32/1024 around the circulant does not close in 60 s |
 
-Free parameters (`engine/triage_bb.json`, an overcount: it ignores common-facet layers and contacts) of the 536
-open strata: d ≤ 9: 42; d = 10: 102; d = 12–15: 132; d = 20: 260.
+Free parameters (`engine/triage_bb.json`, an overcount: it ignores common-facet layers and contacts) of the 521
+open strata: d ≤ 9: 27; d = 10: 102; d = 12–15: 132; d = 20: 260.
 
 **Relaxations cannot do the hard strata** (triage, [P+C] witnesses). Fixed-list relaxations impose ‖cX‖₁ ≥ 2 for
 every c of ℓ¹-norm ≤ r in the residue lattice. For 40 of the 42 strata where the r = 3 relaxation value is below T
@@ -121,14 +122,13 @@ points in 133 strata, so margins under 10 % are optimistic.
 
 ## 5. What this means
 
-* The target is not proved. 341/891 strata are excluded, but these are the cheap ones: blocks, few parameters, and
+* The target is not proved. 370/891 strata are excluded, but these are the cheap ones: blocks, few parameters, and
   mostly p ≥ 16.
 * What remains is 517 connected strata with 6–20 parameters, including every stratum within 5 % of T. Their
   margins are 3–10 % and no structural rule applies.
 * Neither the box engine (exponential in d) nor fixed-list relaxations (exact counterexamples at r ≤ 3) closes them.
 * Next steps, in order of expected value:
-  1. finish the cheap part: `engine/checkall.sh d5` (14 strata), and R4′ with certificates on the 15 open 2+3 strata
-     (under 3–4 CPU-h);
+  1. stratum 55 (3 cases at the 60 s cap) and the four 1+4 strata, which need a faster engine;
   2. for the connected low-p strata, contact-set methods as in n = 4 (Stage A under T, then B1), or adaptive-cut
      relaxations rather than fixed lists;
   3. a residue-coupling block rule for the 98 block strata with p ≥ 16 [Conj].
