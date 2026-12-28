@@ -1,0 +1,31 @@
+{
+ "probes": 400,
+ "seconds": 6.507214069366455,
+ "nodes_mean": 9839.8,
+ "nodes_se": 441.13304115652,
+ "nodes_median": 8191.0,
+ "nodes_max": 65535.0,
+ "results_mean": 40.96,
+ "results_se": 40.90876795993739,
+ "frac_result_probes": 0.0025,
+ "depth_mean": 12.495,
+ "final_size_mean": 10.4975,
+ "sid": 4,
+ "p": 2,
+ "pool": 137,
+ "pool_swap_excluded": 116,
+ "swap": true,
+ "seed": 1,
+ "stats": {
+  "nodes": 0,
+  "dead_det": 35,
+  "dead_interior": 0,
+  "dead_volume": 0,
+  "dead_size": 0,
+  "dead_excl_forced": 0,
+  "dead_swap": 477,
+  "dead_count": 391,
+  "leaves": 0,
+  "results": 0
+ }
+}

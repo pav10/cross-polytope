@@ -37,6 +37,20 @@ the per-index counts of data/strata.json.
 q(f₀) ∈ I identities from Singular, checked by exact expansion in `verify/check_flat_certificates.py`
 (`FLAT CERTIFICATES PASS 9094`; gate G9 `verify_flat_certificates.py`).
 
+**Small-index lemma and local leaf certificates, 28 December 2026** (docs/SMALL_INDEX.md; multi-agent pass, every
+track checked by an independent verifier; `scripts/mas/small_index/`):
+* [P+C] The local small-index lemma is false in n = 5: 107 certified strict local minima with p ≥ 5 (DEAD_ENDS A19).
+  The global form (critical lattice of C₅ has p ≤ 4) is open; the best p ≥ 5 minimum found is 3.0 % above 781/2000 [Num].
+* [P + Cite] Theorem CB: p·det Λ ≥ √(n!)(2/n)ⁿ at every local minimum, so the critical lattice of Cₙ has p → ∞
+  (p > 4 from n = 73).
+* [P+C] The axis lattice 2Γ₁₈ (n = 4, p = 18) is perfect and eutactic but not a local minimum; no axis lattice with
+  p ≥ 5 is a local minimum in n = 3, 4, 5. A second-order test must use the one-sided critical cone.
+* [P] logic, [P+C] on the tested leaves: a local leaf certificate (exact box cover, seven tests) agrees with B2 on all
+  n = 4 leaves tested and isolates ζ above D* without an eliminant; independent replay checker. It does not close
+  n = 5 leaves of dim 7–10 (DEAD_ENDS B22).
+* `faces.eutaxy_residual` and `exact_b1.eutaxy_certificate` use Σλ = 2 = n/2 for n = 4; any n ≥ 5 port must use n/2.
+* [Num] n = 5 with the lemma is still out of reach of the n = 4 pipeline (DEAD_ENDS B23).
+
 **Lean milestone 6g, 27 December 2026 [Lean]**: Theorem indexone (§5.1) in Lean; `index_one` leaves `Steps`, so
 28 of the 33 excluded strata need no assumption and the other 5 only their run facts [Lean+eval].
 * Lemma A-config: a kernel-checked backtracking search (IndexOneConfig.lean, 5 249 nodes, ≈ 25 s) with a soundness

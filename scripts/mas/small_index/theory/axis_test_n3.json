@@ -1,0 +1,74 @@
+[
+ {
+  "sid": 0,
+  "p": 1,
+  "det": "8",
+  "pairs": 3,
+  "zero_coords": 6,
+  "rank_generic": 3,
+  "milp_min_slope": -1.5,
+  "certified_not_local_min": true,
+  "t": "1/5",
+  "det_after": "28/5"
+ },
+ {
+  "sid": 1,
+  "p": 2,
+  "det": "4",
+  "pairs": 5,
+  "zero_coords": 8,
+  "rank_generic": 5,
+  "milp_min_slope": -2.0,
+  "certified_not_local_min": true,
+  "t": "1/5",
+  "det_after": "316/125"
+ },
+ {
+  "sid": 2,
+  "p": 2,
+  "det": "4",
+  "pairs": 3,
+  "zero_coords": 6,
+  "rank_generic": 3,
+  "milp_min_slope": -3.0,
+  "certified_not_local_min": true,
+  "t": "1/16",
+  "det_after": "209/64"
+ },
+ {
+  "sid": 3,
+  "p": 3,
+  "det": "8/3",
+  "pairs": 4,
+  "zero_coords": 6,
+  "rank_generic": 4,
+  "milp_min_slope": -3.5,
+  "certified_not_local_min": true,
+  "t": "1/64",
+  "det_after": "121/48"
+ },
+ {
+  "sid": 4,
+  "p": 4,
+  "det": "2",
+  "pairs": 9,
+  "zero_coords": 12,
+  "rank_generic": 9,
+  "milp_min_slope": -1.9999999999999771,
+  "certified_not_local_min": true,
+  "t": "1/5",
+  "det_after": "381/250"
+ },
+ {
+  "sid": 5,
+  "p": 4,
+  "det": "2",
+  "pairs": 7,
+  "zero_coords": 8,
+  "rank_generic": 7,
+  "milp_min_slope": -1.5,
+  "certified_not_local_min": true,
+  "t": "1/16",
+  "det_after": "14909/8192"
+ }
+]

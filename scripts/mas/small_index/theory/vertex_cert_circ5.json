@@ -1,0 +1,8 @@
+{
+ "case": "circ5",
+ "det": "781/2000",
+ "pairs": 25,
+ "pass": true,
+ "min_mu": "1717/6",
+ "bad": []
+}
