@@ -1,0 +1,33 @@
+n=5 stratum 280 p=16 TH=781/125 = 781/2000 * p  N=1024
+CASES-COVER True (patterns 96, shell 12, maximal columns 16, |Aut| 8, cases 30/30) [8.1s]
+case 0: CHECKED True leaves 121 failures 0 0.2s 
+case 1: CHECKED True leaves 88 failures 0 0.2s 
+case 2: CHECKED True leaves 107 failures 0 0.1s 
+case 3: CHECKED True leaves 275 failures 0 0.4s 
+case 4: CHECKED True leaves 123 failures 0 0.1s 
+case 5: CHECKED True leaves 191 failures 0 0.3s 
+case 6: CHECKED True leaves 280 failures 0 0.4s 
+case 7: CHECKED True leaves 168 failures 0 0.2s 
+case 8: CHECKED True leaves 210 failures 0 0.3s 
+case 9: CHECKED True leaves 120 failures 0 0.2s 
+case 10: CHECKED True leaves 93 failures 0 0.1s 
+case 11: CHECKED True leaves 242 failures 0 0.3s 
+case 12: CHECKED True leaves 496 failures 0 0.7s 
+case 13: CHECKED True leaves 409 failures 0 0.6s 
+case 14: CHECKED True leaves 157 failures 0 0.2s 
+case 15: CHECKED True leaves 210 failures 0 0.2s 
+case 16: CHECKED True leaves 287 failures 0 0.4s 
+case 17: CHECKED True leaves 287 failures 0 0.4s 
+case 18: CHECKED True leaves 83 failures 0 0.1s 
+case 19: CHECKED True leaves 359 failures 0 0.5s 
+case 20: CHECKED True leaves 378 failures 0 0.5s 
+case 21: CHECKED True leaves 222 failures 0 0.3s 
+case 22: CHECKED True leaves 83 failures 0 0.1s 
+case 23: CHECKED True leaves 160 failures 0 0.2s 
+case 24: CHECKED True leaves 508 failures 0 0.7s 
+case 25: CHECKED True leaves 85 failures 0 0.1s 
+case 26: CHECKED True leaves 114 failures 0 0.1s 
+case 27: CHECKED True leaves 212 failures 0 0.3s 
+case 28: CHECKED True leaves 172 failures 0 0.2s 
+case 29: CHECKED True leaves 404 failures 0 0.5s 
+CHECK PASS [13s]

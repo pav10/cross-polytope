@@ -1,0 +1,10 @@
+n=5 stratum 522 p=24 TH=2343/250 = 781/2000 * p  N=1024
+CASES-COVER True (patterns 44, shell 22, maximal columns 14, |Aut| 24, cases 7/7) [52.4s]
+case 0: CHECKED True leaves 1 failures 0 0.0s 
+case 1: CHECKED True leaves 1 failures 0 0.0s 
+case 2: CHECKED True leaves 48 failures 0 0.0s 
+case 3: CHECKED True leaves 28 failures 0 0.1s 
+case 4: CHECKED True leaves 34 failures 0 0.0s 
+case 5: CHECKED True leaves 63 failures 0 0.1s 
+case 6: CHECKED True leaves 64 failures 0 0.1s 
+CHECK PASS [53s]

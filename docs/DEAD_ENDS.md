@@ -127,6 +127,12 @@
 23. **The n = 4 pipeline for n = 5, even with the small-index lemma** (28 Dec 2026, SMALL_INDEX §5, [Num]). The 22
     strata with p ≤ 4 give ≥ 7.6·10⁶ canonical contact sets (Stage A ≈ 4·10¹⁰ nodes) and 10⁸–10¹⁰ B1 nodes per set.
     Stage A ignores T, and its volume rule never fires in n = 5.
+24. **Fixed-list relaxations and box B&B for the hard n = 5 strata with p ≥ 5** (28 Dec 2026, N5_BOUNDS §3).
+    * [P+C] For 40 strata an exact frame (rows of norm 2) satisfies ‖cX‖₁ ≥ 2 for every residue vector with
+      ‖c‖₁ ≤ 3 and has |det X|/p < 781/2000; 30 of these frames have det 0. So no list with r ≤ 3 proves the bound
+      there. The local-minimum strata 45, 47 and 79 fail at r = 5/2 or 2.
+    * [Num] The generic box engine costs ≈ 140 CPU-h per stratum at d = 10 (one Knuth probe), and is out of reach at
+      d ≥ 12 and on the 260 strata with d = 20. R4′ on pattern 1+4 closed 0.02 % of stratum 812 in 90 s.
 
 **Strategy review, 18 Dec 2026 (STRATEGY_REVIEW §3).** Rejected as routes, with measured or proved reasons:
 * box B&B on strata 0, 2, 3, 5, 11 (margin exactly 0 at ζ's frames [P]); unreduced box B&B on 11 and 14 (≈ 10⁸ nodes

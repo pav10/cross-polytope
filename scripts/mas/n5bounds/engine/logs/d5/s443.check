@@ -1,0 +1,9 @@
+n=5 stratum 443 p=20 TH=781/100 = 781/2000 * p  N=1024
+CASES-COVER True (patterns 6, shell 8, maximal columns 6, |Aut| 2, cases 6/6) [28.7s]
+case 0: CHECKED True leaves 1 failures 0 0.0s 
+case 1: CHECKED True leaves 1 failures 0 0.0s 
+case 2: CHECKED True leaves 104 failures 0 0.2s 
+case 3: CHECKED True leaves 1 failures 0 0.0s 
+case 4: CHECKED True leaves 109 failures 0 0.1s 
+case 5: CHECKED True leaves 1 failures 0 0.0s 
+CHECK PASS [29s]
